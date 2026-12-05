@@ -26,19 +26,6 @@
       "version": 7
     },
     {
-      "site_path": "papers/surface-regularization.pdf",
-      "source_repository": "chen-zhijian/psh-exhaustion",
-      "source_path": "papers/paper_v7.pdf",
-      "source_commit": "e69207a671f13e9777f038ee325d72ebe3bc67c9",
-      "source_url": "https://raw.githubusercontent.com/chen-zhijian/psh-exhaustion/e69207a671f13e9777f038ee325d72ebe3bc67c9/papers/paper_v7.pdf",
-      "size_bytes": 293134,
-      "sha256": "34b3581235e4ae9bb9b0773b590bf28dc3fecd3eaa4ed320f3e34046eb203162",
-      "git_blob_sha": "d7f22820096352a7bdd6af531658543e556e1e7e",
-      "pages": 36,
-      "version": 7,
-      "compatibility_alias_for": "papers/psh-exhaustion.pdf"
-    },
-    {
       "site_path": "papers/direct-image-descent.pdf",
       "source_repository": "chen-zhijian/direct-image-descent",
       "source_path": "papers/paper_v2.pdf",
