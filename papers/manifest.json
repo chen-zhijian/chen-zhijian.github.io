@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-21",
+  "updated": "2026-12-05",
   "purpose": "Full manuscript PDFs served directly by the personal website. Source revisions are recorded for maintenance.",
   "files": [
     {
@@ -16,37 +16,27 @@
     {
       "site_path": "papers/psh-exhaustion.pdf",
       "source_repository": "chen-zhijian/psh-exhaustion",
-      "source_path": "papers/paper_v6.pdf",
-      "source_commit": "1b5f01d58e0b29629c64803f38d3d03eea40d6ad",
-      "source_url": "https://raw.githubusercontent.com/chen-zhijian/psh-exhaustion/1b5f01d58e0b29629c64803f38d3d03eea40d6ad/papers/paper_v6.pdf",
-      "size_bytes": 327325,
-      "sha256": "bcd690efa9a9d6922ba3e86522079d4f60f07885e9062beded169ea8f8479f85",
-      "git_blob_sha": "96d09de61a3f238d8508d6202e127390ad542a9c",
-      "pages": 45,
-      "version": 6
+      "source_path": "papers/paper_v7.pdf",
+      "source_commit": "e69207a671f13e9777f038ee325d72ebe3bc67c9",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/psh-exhaustion/e69207a671f13e9777f038ee325d72ebe3bc67c9/papers/paper_v7.pdf",
+      "size_bytes": 293134,
+      "sha256": "34b3581235e4ae9bb9b0773b590bf28dc3fecd3eaa4ed320f3e34046eb203162",
+      "git_blob_sha": "d7f22820096352a7bdd6af531658543e556e1e7e",
+      "pages": 36,
+      "version": 7
     },
     {
       "site_path": "papers/surface-regularization.pdf",
-      "source_repository": "chen-zhijian/surface-regularization",
-      "source_path": "papers/paper_v2.pdf",
-      "source_commit": "7e68bd3e547b20bfeee900f288df12a31240a448",
-      "source_url": "https://raw.githubusercontent.com/chen-zhijian/surface-regularization/7e68bd3e547b20bfeee900f288df12a31240a448/papers/paper_v2.pdf",
-      "size_bytes": 151395,
-      "sha256": "811115ccd86a36d72519f732cdb162decb1a2e53b7d1bce6ced01cfafedb695a",
-      "git_blob_sha": "d6f40a8fda4d3a6492ec9376a5a4445dd35e5785",
-      "pages": 13,
-      "version": 2
-    },
-    {
-      "site_path": "papers/intrinsic-current-methods.pdf",
-      "source_repository": "chen-zhijian/surface-regularization",
-      "source_path": "supporting_notes/intrinsic-current-methods/note.pdf",
-      "source_commit": "7e68bd3e547b20bfeee900f288df12a31240a448",
-      "source_url": "https://raw.githubusercontent.com/chen-zhijian/surface-regularization/7e68bd3e547b20bfeee900f288df12a31240a448/supporting_notes/intrinsic-current-methods/note.pdf",
-      "size_bytes": 412494,
-      "sha256": "93e91c8d1abc6b281c31ef2ac52ab5f8e712c8787c421ccac0433f5ae520203c",
-      "git_blob_sha": "0f56ecd2111f38eee6afa5dc797e6ef590575c18",
-      "pages": 20
+      "source_repository": "chen-zhijian/psh-exhaustion",
+      "source_path": "papers/paper_v7.pdf",
+      "source_commit": "e69207a671f13e9777f038ee325d72ebe3bc67c9",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/psh-exhaustion/e69207a671f13e9777f038ee325d72ebe3bc67c9/papers/paper_v7.pdf",
+      "size_bytes": 293134,
+      "sha256": "34b3581235e4ae9bb9b0773b590bf28dc3fecd3eaa4ed320f3e34046eb203162",
+      "git_blob_sha": "d7f22820096352a7bdd6af531658543e556e1e7e",
+      "pages": 36,
+      "version": 7,
+      "compatibility_alias_for": "papers/psh-exhaustion.pdf"
     },
     {
       "site_path": "papers/direct-image-descent.pdf",
