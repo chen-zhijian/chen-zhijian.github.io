@@ -22,7 +22,7 @@ This responsive academic homepage collects six mathematical research projects, i
 
 ## Keep the manuscripts and website in sync
 
-Each project has a **Read paper** (or **Read survey**) link to its manuscript in the research repository, a **Repository** link, and a **PDF** link that opens a copy hosted on this website. The research repositories remain the source of the manuscripts. Website PDF copies are stored under `papers/`; `papers/manifest.json` records their source files and hashes.
+For each project, **Read paper** (or **Read survey**) opens the PDF hosted on this website. **PDF** opens the manuscript file in its GitHub repository, and **Repository** opens the repository homepage. The research repositories remain the source of the manuscripts. Website PDF copies are stored under `papers/`; `papers/manifest.json` records their source files and hashes.
 
 | Project | Website PDF |
 | --- | --- |
