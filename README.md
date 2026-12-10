@@ -2,7 +2,7 @@
 
 [Visit the website](https://chen-zhijian.github.io/)
 
-This responsive academic homepage collects six mathematical research projects, including a survey and problem collection. It is a static GitHub Pages site: all page content and styling are in `index.html`. No installation or build step is needed to edit or preview it.
+This responsive academic homepage collects eleven mathematical research projects, including a survey and problem collection. It is a static GitHub Pages site: all page content and styling are in `index.html`. No installation or build step is needed to edit or preview it.
 
 ## Research repositories
 
@@ -12,6 +12,11 @@ This responsive academic homepage collects six mathematical research projects, i
 - [Le Potier isomorphisms](https://github.com/chen-zhijian/le-potier-isomorphisms) — with Zhuo Liu and Chenghao Qing
 - [Nadel vanishing](https://github.com/chen-zhijian/nadel)
 - [Some problems in complex variables](https://github.com/chen-zhijian/scv-problem-list) — survey by Zhijian Chen
+- [Finite maps and the Carathéodory distance](https://github.com/chen-zhijian/finite-maps-caratheodory)
+- [Grauert contractions](https://github.com/chen-zhijian/grauert-contractions)
+- [Bergman distance at a Hartogs end](https://github.com/chen-zhijian/hartogs-bergman-distance)
+- [Pluriharmonic functions and ends](https://github.com/chen-zhijian/pluriharmonic-ends)
+- [Transverse growth of Siu-type metrics](https://github.com/chen-zhijian/siu-weights)
 
 ## Preview and edit locally
 
@@ -32,6 +37,11 @@ For each project, **Read paper** (or **Read survey**) opens the PDF hosted on th
 | Le Potier isomorphisms | [papers/le-potier-isomorphisms.pdf](papers/le-potier-isomorphisms.pdf) |
 | Nadel vanishing | [papers/nadel.pdf](papers/nadel.pdf) |
 | Complex variables problem collection | [papers/scv-problem-list.pdf](papers/scv-problem-list.pdf) |
+| Finite maps and the Carathéodory distance | [papers/finite-maps-caratheodory.pdf](papers/finite-maps-caratheodory.pdf) |
+| Grauert contractions | [papers/grauert-contractions.pdf](papers/grauert-contractions.pdf) |
+| Bergman distance at a Hartogs end | [papers/hartogs-bergman-distance.pdf](papers/hartogs-bergman-distance.pdf) |
+| Pluriharmonic functions and ends | [papers/pluriharmonic-ends.pdf](papers/pluriharmonic-ends.pdf) |
+| Transverse growth of Siu-type metrics | [papers/siu-weights.pdf](papers/siu-weights.pdf) |
 
 When a manuscript PDF is updated in its research repository, replace the corresponding website copy with that published PDF and refresh its source/hash record in the manifest. Check that the copy matches the source, commit and push the website changes, and verify the direct PDF link after GitHub Pages deploys. Keep the website paths above stable. The website copies do not update merely because a research repository changes.
 
@@ -43,9 +53,9 @@ When one of these manuscripts changes, the maintenance agent reviews its title, 
 
 Other contributors can follow the research repository's documented build procedure, inspect the PDF, run its verification script, and commit the source, PDF, and build manifest together. Coordinate manuscript revisions with the owner so the original source and repository remain consistent. Refresh and publish the website PDF copy when the manuscript PDF changes, and update the project entry if the corresponding title, author credit, summary, scope, or link path changes. Then check the live page, its research-repository link, and its direct PDF link. A local source edit is not published until the corresponding repository is pushed.
 
-For the Kobayashi project, preserve the existing research-repository PDF path used by **Read paper**. The title and **Read paper** links for **Regularity of plurisubharmonic exhaustions and related problems** point to `papers/paper_v7.pdf` in the research repository. Its current source is `papers/src/main.tex`. The website serves the same PDF at `papers/psh-exhaustion.pdf`. The research repository retains versions 1 through 6.
+For the Kobayashi project, preserve the existing research-repository PDF path used by the title and **PDF**. The title and **PDF** links for **Regularity of plurisubharmonic exhaustions and related problems** point to `papers/paper_v7.pdf` in the research repository. Its current source is `papers/src/main.tex`. The website serves the same PDF at `papers/psh-exhaustion.pdf`. The research repository retains versions 1 through 6.
 
-For the complex variables problem collection, keep the current survey at `papers/scv-problem-list.pdf` and its source at `papers/src/scv-problem-list.tex` in the [research repository](https://github.com/chen-zhijian/scv-problem-list). The website keeps **Read survey** and **Problem statistics** linked to that repository, while **PDF** opens the website copy at `papers/scv-problem-list.pdf`. When the survey changes, update its source, PDF, and statistics together, refresh the website PDF copy and manifest, then review the page count, total number of problems, and status counts on this homepage.
+For the complex variables problem collection, keep the current survey at `papers/scv-problem-list.pdf` and its source at `papers/src/scv-problem-list.tex` in the [research repository](https://github.com/chen-zhijian/scv-problem-list). The website hosts the **Read survey** copy at `papers/scv-problem-list.pdf`. **PDF** and **Problem statistics** open their respective files in the research repository. When the survey changes, update its source, PDF, and statistics together, refresh the website PDF copy and manifest, then review the page count, total number of problems, and status counts on this homepage.
 
 ## Research descriptions
 

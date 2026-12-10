@@ -80,6 +80,61 @@
       "sha256": "3d5b63a35675571258a792802c23a776c2c518841e3c0a4502bcb0c4e71a0e5b",
       "git_blob_sha": "7388ac2dd04e4561f909ec59f323618d5c5365d8",
       "pages": 39
+    },
+    {
+      "site_path": "papers/finite-maps-caratheodory.pdf",
+      "source_repository": "chen-zhijian/finite-maps-caratheodory",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "e016eabda2e0a451ba4af162f2cd3cb63aa4ddc6",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/finite-maps-caratheodory/e016eabda2e0a451ba4af162f2cd3cb63aa4ddc6/papers/paper_v1.pdf",
+      "size_bytes": 369031,
+      "sha256": "f0450e127ed90295b9735ce4434d9e1d9e389e063f1d88aae04ec5b0003236a4",
+      "git_blob_sha": "d4027a48f463dfaeeff287c151def847165ccb32",
+      "pages": 6
+    },
+    {
+      "site_path": "papers/grauert-contractions.pdf",
+      "source_repository": "chen-zhijian/grauert-contractions",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "582a8189226776544398c7117dd6a91b95e4b723",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/grauert-contractions/582a8189226776544398c7117dd6a91b95e4b723/papers/paper_v1.pdf",
+      "size_bytes": 387596,
+      "sha256": "da50fa9ff098538bef9ca4e96c44ac515642b7d55d8f9e0aecdee994638d6b30",
+      "git_blob_sha": "954bf0b01555f4a0c890216a0d9191007c73fdd9",
+      "pages": 6
+    },
+    {
+      "site_path": "papers/hartogs-bergman-distance.pdf",
+      "source_repository": "chen-zhijian/hartogs-bergman-distance",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "a5c401022e4fe468792f567ad52ad56c20274177",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/hartogs-bergman-distance/a5c401022e4fe468792f567ad52ad56c20274177/papers/paper_v1.pdf",
+      "size_bytes": 387798,
+      "sha256": "0215f17f525dfa5e148da8c7ab805716bf30e175414b94e18a3d0cf5d1480ada",
+      "git_blob_sha": "265c9f3de61577a93c1a312c444edf11c4c777ae",
+      "pages": 7
+    },
+    {
+      "site_path": "papers/pluriharmonic-ends.pdf",
+      "source_repository": "chen-zhijian/pluriharmonic-ends",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "c48f718587ce2e73f6519e4d167ffb9653f9ddc8",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/pluriharmonic-ends/c48f718587ce2e73f6519e4d167ffb9653f9ddc8/papers/paper_v1.pdf",
+      "size_bytes": 376507,
+      "sha256": "000ba22eb3b876e95d1ffc60b5ee4d1d194505c66943da8a48de84261f190ed9",
+      "git_blob_sha": "6ad6653a2dbcca6413f4e45ab92b7ad728f82204",
+      "pages": 8
+    },
+    {
+      "site_path": "papers/siu-weights.pdf",
+      "source_repository": "chen-zhijian/siu-weights",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "010265241bdb57afb2eec379e8986b7d1eec53a1",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/siu-weights/010265241bdb57afb2eec379e8986b7d1eec53a1/papers/paper_v1.pdf",
+      "size_bytes": 382809,
+      "sha256": "2ac10201d5eee108cd1de8915671f6d3161d56e074e2b50d55a237388a263c17",
+      "git_blob_sha": "73242edcac66a5f71690d40bf942cb77a8e230f9",
+      "pages": 6
     }
   ]
 }
