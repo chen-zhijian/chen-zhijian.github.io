@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-10",
   "purpose": "Full manuscript PDFs served directly by the personal website. Source revisions are recorded for maintenance.",
   "files": [
     {
       "site_path": "papers/kobayashi-chains.pdf",
       "source_repository": "chen-zhijian/kobayashi-chains",
       "source_path": "preprints/001-kobayashi-chains/paper.pdf",
-      "source_commit": "2e126c2d51d531e94d6e5e9a3d4470d5834c4eea",
-      "source_url": "https://raw.githubusercontent.com/chen-zhijian/kobayashi-chains/2e126c2d51d531e94d6e5e9a3d4470d5834c4eea/preprints/001-kobayashi-chains/paper.pdf",
-      "size_bytes": 613218,
-      "sha256": "02bebdf50cf76ab103a113158896dd0ed9972876abb4f018fdae9505cf81eb1f",
-      "git_blob_sha": "09b416aa4f5e87e4e575c844a4dc8d628d672b6c",
-      "pages": 34
+      "source_commit": "c02546cd9cdd2fc770257423aab43d4066b006d3",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/kobayashi-chains/c02546cd9cdd2fc770257423aab43d4066b006d3/preprints/001-kobayashi-chains/paper.pdf",
+      "size_bytes": 168095,
+      "sha256": "047e2a51d6db5d4d3272e2cdd52a1d793a4bd14159cb1fb610e1ed24a9b0912f",
+      "git_blob_sha": "290baa06e7692fd923fddc41d050f03be2695365",
+      "pages": 13
     },
     {
       "site_path": "papers/psh-exhaustion.pdf",
