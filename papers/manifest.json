@@ -74,12 +74,12 @@
       "site_path": "papers/scv-problem-list.pdf",
       "source_repository": "chen-zhijian/scv-problem-list",
       "source_path": "papers/scv-problem-list.pdf",
-      "source_commit": "08a364d94041c231e3cc7b6ca948ccaca437a2f0",
-      "source_url": "https://raw.githubusercontent.com/chen-zhijian/scv-problem-list/08a364d94041c231e3cc7b6ca948ccaca437a2f0/papers/scv-problem-list.pdf",
-      "size_bytes": 723673,
-      "sha256": "3d5b63a35675571258a792802c23a776c2c518841e3c0a4502bcb0c4e71a0e5b",
-      "git_blob_sha": "7388ac2dd04e4561f909ec59f323618d5c5365d8",
-      "pages": 39
+      "source_commit": "5c45aaa07f3212fda2449bec3553b49ba05ea3ee",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/scv-problem-list/5c45aaa07f3212fda2449bec3553b49ba05ea3ee/papers/scv-problem-list.pdf",
+      "size_bytes": 761493,
+      "sha256": "aa509727727bed80b1164530138d13d55f3f30e68cc6ff0d47ec5442ea65293c",
+      "git_blob_sha": "c08c4709869707659e7e03fdbf8cb8ee8cfcd298",
+      "pages": 74
     },
     {
       "site_path": "papers/finite-maps-caratheodory.pdf",
