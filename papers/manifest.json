@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-12",
   "purpose": "Full manuscript PDFs served directly by the personal website. Source revisions are recorded for maintenance.",
   "files": [
     {
@@ -117,13 +117,13 @@
     {
       "site_path": "papers/pluriharmonic-ends.pdf",
       "source_repository": "chen-zhijian/pluriharmonic-ends",
-      "source_path": "papers/paper_v1.pdf",
-      "source_commit": "c48f718587ce2e73f6519e4d167ffb9653f9ddc8",
-      "source_url": "https://raw.githubusercontent.com/chen-zhijian/pluriharmonic-ends/c48f718587ce2e73f6519e4d167ffb9653f9ddc8/papers/paper_v1.pdf",
-      "size_bytes": 376507,
-      "sha256": "000ba22eb3b876e95d1ffc60b5ee4d1d194505c66943da8a48de84261f190ed9",
-      "git_blob_sha": "6ad6653a2dbcca6413f4e45ab92b7ad728f82204",
-      "pages": 8
+      "source_path": "papers/paper_v2.pdf",
+      "source_commit": "2836ef563d3825c58ba4c91d5cf3dc729a13a5b2",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/pluriharmonic-ends/2836ef563d3825c58ba4c91d5cf3dc729a13a5b2/papers/paper_v2.pdf",
+      "size_bytes": 424437,
+      "sha256": "aec32f33e14012f32ac332130394e645bc4e6e44e5678b927a8ac6ccdbd334a9",
+      "git_blob_sha": "2273a4206e8cc14efe450e2f5448b0828e549e0c",
+      "pages": 9
     },
     {
       "site_path": "papers/siu-weights.pdf",
