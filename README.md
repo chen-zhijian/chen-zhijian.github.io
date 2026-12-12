@@ -2,7 +2,7 @@
 
 [Visit the website](https://chen-zhijian.github.io/)
 
-This responsive academic homepage collects eleven mathematical research projects, including a survey and problem collection. It is a static GitHub Pages site: all page content and styling are in `index.html`. No installation or build step is needed to edit or preview it.
+This responsive academic homepage collects twenty-one mathematical research projects, including a survey and problem collection. It is a static GitHub Pages site: all page content and styling are in `index.html`. No installation or build step is needed to edit or preview it.
 
 ## Research repositories
 
@@ -17,6 +17,16 @@ This responsive academic homepage collects eleven mathematical research projects
 - [Bergman distance at a Hartogs end](https://github.com/chen-zhijian/hartogs-bergman-distance)
 - [Pluriharmonic functions and ends](https://github.com/chen-zhijian/pluriharmonic-ends)
 - [Transverse growth of Siu-type metrics](https://github.com/chen-zhijian/siu-weights)
+- [Sup norm estimates for the d-bar equation](https://github.com/chen-zhijian/dbar-dimension)
+- [Submean inequalities on Kobayashi balls](https://github.com/chen-zhijian/kobayashi-ball-means)
+- [Local convexification at finite-type points](https://github.com/chen-zhijian/local-convexification)
+- [Analytic continuation at the complex locus](https://github.com/chen-zhijian/continuation-complex-locus)
+- [Moving targets for complex Hénon maps](https://github.com/chen-zhijian/moving-targets)
+- [Real trajectories of holomorphic Hamiltonians](https://github.com/chen-zhijian/polynomial-hamiltonians)
+- [Intrinsic diameters of projective hypersurfaces](https://github.com/chen-zhijian/intrinsic-diameter)
+- [Null directions of the Kobayashi metric](https://github.com/chen-zhijian/kobayashi-null-directions)
+- [Local volumes of cones](https://github.com/chen-zhijian/cone-volumes)
+- [Growth of Watanabe’s plurigenera](https://github.com/chen-zhijian/plurigenus-gap)
 
 ## Preview and edit locally
 
@@ -42,6 +52,16 @@ For each project, **Read paper** (or **Read survey**) opens the PDF hosted on th
 | Bergman distance at a Hartogs end | [papers/hartogs-bergman-distance.pdf](papers/hartogs-bergman-distance.pdf) |
 | Pluriharmonic functions and ends | [papers/pluriharmonic-ends.pdf](papers/pluriharmonic-ends.pdf) |
 | Transverse growth of Siu-type metrics | [papers/siu-weights.pdf](papers/siu-weights.pdf) |
+| Sup norm estimates for the d-bar equation | [papers/dbar-dimension.pdf](papers/dbar-dimension.pdf) |
+| Submean inequalities on Kobayashi balls | [papers/kobayashi-ball-means.pdf](papers/kobayashi-ball-means.pdf) |
+| Local convexification at finite-type points | [papers/local-convexification.pdf](papers/local-convexification.pdf) |
+| Analytic continuation at the complex locus | [papers/continuation-complex-locus.pdf](papers/continuation-complex-locus.pdf) |
+| Moving targets for complex Hénon maps | [papers/moving-targets.pdf](papers/moving-targets.pdf) |
+| Real trajectories of holomorphic Hamiltonians | [papers/polynomial-hamiltonians.pdf](papers/polynomial-hamiltonians.pdf) |
+| Intrinsic diameters of projective hypersurfaces | [papers/intrinsic-diameter.pdf](papers/intrinsic-diameter.pdf) |
+| Null directions of the Kobayashi metric | [papers/kobayashi-null-directions.pdf](papers/kobayashi-null-directions.pdf) |
+| Local volumes of cones | [papers/cone-volumes.pdf](papers/cone-volumes.pdf) |
+| Growth of Watanabe’s plurigenera | [papers/plurigenus-gap.pdf](papers/plurigenus-gap.pdf) |
 
 When a manuscript PDF is updated in its research repository, replace the corresponding website copy with that published PDF and refresh its source/hash record in the manifest. Check that the copy matches the source, commit and push the website changes, and verify the direct PDF link after GitHub Pages deploys. Keep the website paths above stable. The website copies do not update merely because a research repository changes.
 

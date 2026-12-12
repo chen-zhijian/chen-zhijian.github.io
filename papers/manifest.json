@@ -135,6 +135,116 @@
       "sha256": "2ac10201d5eee108cd1de8915671f6d3161d56e074e2b50d55a237388a263c17",
       "git_blob_sha": "73242edcac66a5f71690d40bf942cb77a8e230f9",
       "pages": 6
+    },
+    {
+      "site_path": "papers/dbar-dimension.pdf",
+      "source_repository": "chen-zhijian/dbar-dimension",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "f0e69a239b66b0574eed2483e2d84ea385970b76",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/dbar-dimension/f0e69a239b66b0574eed2483e2d84ea385970b76/papers/paper_v1.pdf",
+      "size_bytes": 405616,
+      "sha256": "625631827c8ba011fa3da7f41f376597ad35f6238c73a34c54acfc0fe162b614",
+      "git_blob_sha": "bc509bc5363b453401a4aec013187f73ac712a4a",
+      "pages": 7
+    },
+    {
+      "site_path": "papers/kobayashi-ball-means.pdf",
+      "source_repository": "chen-zhijian/kobayashi-ball-means",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "731d0472b1c77e62ee5dbb4c17d5a767b12099c5",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/kobayashi-ball-means/731d0472b1c77e62ee5dbb4c17d5a767b12099c5/papers/paper_v1.pdf",
+      "size_bytes": 358957,
+      "sha256": "24a1b9be5561dba8e1e660f3d4b5f3005d3cfc5e333be8c928c0a9e6f4f53cd4",
+      "git_blob_sha": "e9b6daaa2516f0fbaf4347d46de9cc87528f23cc",
+      "pages": 5
+    },
+    {
+      "site_path": "papers/local-convexification.pdf",
+      "source_repository": "chen-zhijian/local-convexification",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "0b8c2c84c86fffcd854505c3e4c274e4bbe32a9f",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/local-convexification/0b8c2c84c86fffcd854505c3e4c274e4bbe32a9f/papers/paper_v1.pdf",
+      "size_bytes": 415485,
+      "sha256": "90c41c6c043a8f6814ddbfbfd827be04d4cdd2add70996eebc460d066ff81ede",
+      "git_blob_sha": "fc316eb6e98eefebbb80a92671acb5789e2246c7",
+      "pages": 9
+    },
+    {
+      "site_path": "papers/continuation-complex-locus.pdf",
+      "source_repository": "chen-zhijian/continuation-complex-locus",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "7cc8658472d55f2d81435f6c6b5749cf91b1a26b",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/continuation-complex-locus/7cc8658472d55f2d81435f6c6b5749cf91b1a26b/papers/paper_v1.pdf",
+      "size_bytes": 341561,
+      "sha256": "c2157afa5c81420e3dbb90cc52c124b8ecd3996bab39e6655dd64e5d6d77d495",
+      "git_blob_sha": "cb31e54f5c0fbec041f6987c6dbb86887bdfc005",
+      "pages": 4
+    },
+    {
+      "site_path": "papers/moving-targets.pdf",
+      "source_repository": "chen-zhijian/moving-targets",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "0849dd62eaac93e5191429fb0445c63fe6d529f7",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/moving-targets/0849dd62eaac93e5191429fb0445c63fe6d529f7/papers/paper_v1.pdf",
+      "size_bytes": 364587,
+      "sha256": "7b5a439940bada20d1cfd03d7fa2a15b9ff99c9b996dba7319b6f8146f194cfe",
+      "git_blob_sha": "d958c3560023419f5c58c2c496dead471bc15e03",
+      "pages": 5
+    },
+    {
+      "site_path": "papers/polynomial-hamiltonians.pdf",
+      "source_repository": "chen-zhijian/polynomial-hamiltonians",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "43418fe3a88b5f3ca139b254cd8e4903693f592e",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/polynomial-hamiltonians/43418fe3a88b5f3ca139b254cd8e4903693f592e/papers/paper_v1.pdf",
+      "size_bytes": 359592,
+      "sha256": "8a764feb99444f8a8f1cc3dfb2faffb599530649faa4a8e81441405fec531b6e",
+      "git_blob_sha": "fbc76a7647b26723aa0d541758c9f34240d5be91",
+      "pages": 5
+    },
+    {
+      "site_path": "papers/intrinsic-diameter.pdf",
+      "source_repository": "chen-zhijian/intrinsic-diameter",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "88844e3f46d2d8c827cc3056a50c7fff45191f99",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/intrinsic-diameter/88844e3f46d2d8c827cc3056a50c7fff45191f99/papers/paper_v1.pdf",
+      "size_bytes": 389362,
+      "sha256": "bba1774b9174ca9f40366290e57a91f847c7f4e9a85242bcf0ee55e4267f3065",
+      "git_blob_sha": "4d8ff49e70d0e60f46b8430d5c3efda8a1555534",
+      "pages": 5
+    },
+    {
+      "site_path": "papers/kobayashi-null-directions.pdf",
+      "source_repository": "chen-zhijian/kobayashi-null-directions",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "94b26b24fb80b755eefb267bbf75ae775c7582d9",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/kobayashi-null-directions/94b26b24fb80b755eefb267bbf75ae775c7582d9/papers/paper_v1.pdf",
+      "size_bytes": 403123,
+      "sha256": "57b1a128189cef6a454489ad4ebee10e832203591b7c9e0ecdb0218ab80dec33",
+      "git_blob_sha": "a8fd2f561f488ef60ccfb6a108235ebcfa912348",
+      "pages": 7
+    },
+    {
+      "site_path": "papers/cone-volumes.pdf",
+      "source_repository": "chen-zhijian/cone-volumes",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "29997c4a31f69907077366f40ba786144d1f33d4",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/cone-volumes/29997c4a31f69907077366f40ba786144d1f33d4/papers/paper_v1.pdf",
+      "size_bytes": 425815,
+      "sha256": "ec0d924ad05c1c1a1b06de596e199013ea6a8866b0641fd43f1b20c5450f36f1",
+      "git_blob_sha": "7e1a1eec74c29f7d9f6732e587b15b305fc8cafc",
+      "pages": 9
+    },
+    {
+      "site_path": "papers/plurigenus-gap.pdf",
+      "source_repository": "chen-zhijian/plurigenus-gap",
+      "source_path": "papers/paper_v1.pdf",
+      "source_commit": "3a4a7ad7fb516a1e91ab3be1be68859085acd8e9",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/plurigenus-gap/3a4a7ad7fb516a1e91ab3be1be68859085acd8e9/papers/paper_v1.pdf",
+      "size_bytes": 426697,
+      "sha256": "ba695b9d5399865fb3c799c88cc642ac056c57dd1929ed323d28f5a6c49f4dee",
+      "git_blob_sha": "229ae2ec8bbfd2d6150058ed024f4c8b5d2bb2d9",
+      "pages": 9
     }
   ]
 }
