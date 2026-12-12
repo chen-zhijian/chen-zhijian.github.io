@@ -7,7 +7,7 @@ This responsive academic homepage collects twenty-one mathematical research proj
 ## Research repositories
 
 - [Kobayashi chains](https://github.com/chen-zhijian/kobayashi-chains)
-- [Plurisubharmonic exhaustions](https://github.com/chen-zhijian/psh-exhaustion) — with Bo Xiao
+- [Plurisubharmonic exhaustions](https://github.com/chen-zhijian/psh-exhaustion) — with Bo Xiao · [arXiv](https://arxiv.org/abs/2612.09791) · [Lean 4 (partial)](https://github.com/chen-zhijian/psh-exhaustion/tree/main/verification/lean) · [Proof status](https://github.com/chen-zhijian/psh-exhaustion/blob/main/verification/lean/STATUS.md)
 - [Direct-image descent](https://github.com/chen-zhijian/direct-image-descent) — with Zhuo Liu and Chenghao Qing
 - [Le Potier isomorphisms](https://github.com/chen-zhijian/le-potier-isomorphisms) — with Zhuo Liu and Chenghao Qing
 - [Nadel vanishing](https://github.com/chen-zhijian/nadel)
