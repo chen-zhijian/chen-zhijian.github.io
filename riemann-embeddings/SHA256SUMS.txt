@@ -1,0 +1,3 @@
+ae1c3bbe98c5fbb93ef1e0c8c48a657e13a1256217d8928395ecb6f63c7c03b1  proper-holomorphic-embeddings.pdf
+72af4c58686f898bd08e22fcca1f5d9057dac3ec407e18dc8c590c6f04b76c84  monograph-source.zip
+826271ae235dce057a8af6e4e7fe98e10a4e7ea21ed8e65c1b7ebf496fa3ba62  riemann-embeddings.zip

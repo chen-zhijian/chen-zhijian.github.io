@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={An inner coordinate on the prescribed bordered surface}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}The prescribed bordered surface}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries An inner coordinate on the prescribed\\[3pt] bordered surface\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent The problem addressed here is to turn a compact embedding in the affine plane into one with a proper disc projection, \emph{without changing the conformal type}. The proof uses an exposed boundary arc, a cut by a variable planar domain, and the finite-dimensional Teichm\"uller space of the double. Only the planar cut varies in the final degree argument. The embedding used for all those cuts is the same.
+
+\section{Statement and implications}
+
+Use a compact connected bordered Riemann surface $M$ with nonempty boundary, in its realization as a domain with analytic boundary in its double. Smooth bordered surfaces can also be treated in this model. An inner function is holomorphic on $M^\circ$, continuous on $M$, nonconstant and unimodular on $\partial M$. It extends through the boundary by reflection.
+
+\begin{theorem}\label{thm:main}
+Suppose $M$ admits a $C^1$ embedding into $\C^2$ holomorphic on its interior. There is an embedding of a neighbourhood of $M$ into $\C^2$ whose first coordinate on $M$ is inner.
+\end{theorem}
+
+\begin{theorem}\label{thm:approx}
+Let $F$ be as in Theorem~\ref{thm:main}. There is a fixed unitary affine change of target coordinates in which $F$ is a limit, uniformly on compact subsets of $M^\circ$, of compact embeddings
+\[
+ (R_j u_j,h_j), \qquad u_j\ \mathrm{inner},\quad R_j>0.
+\]
+Under the same convention about the target coordinates it is also a limit of $(R_j u_j,S_j w_j)$, where $u_j,w_j$ are inner and give embeddings of the interior into the bidisc before scaling. Their doubles have only ordinary nodes on the torus, and $S_j>0$ can tend to infinity.
+\end{theorem}
+
+\noindent We will prove the approximation assertion with fixed coordinates first for $F$ holomorphic near $M$. In the $C^1$ case we allow a preliminary approximation and explain how to retain a single affine target change.
+
+\begin{corollary}\label{cor:equiv}
+For the \emph{same} bordered surface the following are equivalent.
+\begin{enumerate}
+ \item Existence of the compact embedding of Theorem~\ref{thm:main}.
+ \item Membership in class $\mathcal F$ of \v Cerne and Forstneri\v c \cite{cf}, requiring a compact lift of an inner function of degree at least $2g+r-1$ for genus $g$ and $r$ boundary circles.
+ \item Existence of two inner functions embedding the interior into $\D^2$. Boundary coincidences are allowed.
+ \item Existence of a model of the double in $\PP^1\times\PP^1$ by two inner functions, with both degrees arbitrarily large and only ordinary nodes on the distinguished boundary $\mathbb T^2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Combine Theorem~\ref{thm:main} with Theorem~1.1 and Corollary~1.2 of \cite{pairs}. In particular, to pass from the third condition to a compact embedding, boundary coincidences can be shifted outward by interpolation of jets in the first coordinate.
+\end{proof}
+
+\heading{Context and scope}
+Theorem~\ref{thm:main} would identify the compact embedding locus with the class $\mathcal F$ locus. Its hypothesis is also the input of the proper embedding theorem of Forstneri\v c and Wold \cite{fw}. Section~6 of their paper uses a Teichm\"uller space and a fixed point argument for a related purpose, producing exposed points. Here we need the entire boundary to project to a circle. The boundary displacement result of Alarc\'on and Forstneri\v c \cite[Lemma~1.1]{af} enters before the conformal correction. We do not know that every compact bordered surface satisfies condition 1. Properness in the bidisc also has to be distinguished from properness in $\C^2$. These are working arguments without a claim of priority or independent verification.
+
+\section{Moving a single arc supplies the conformal parameters}\label{sec:arc}
+
+Write $G=2g+r-1$. Fix a small open arc $I$ in one boundary circle of $M$. Use a slightly larger open surface $X$ obtained by adding short collars, with $M\hookrightarrow X$ a homotopy equivalence. Throughout we use markings coming from a common compact core, a slightly smaller copy of $M$ contained in all the domains considered. We do not mark individual boundary points.
+
+\begin{lemma}\label{lem:variations}
+There are smooth deformations $M_t$ of $M=M_0$ in $X$, supported in a small coordinate neighbourhood of $I$ and moving only a compact subarc of $I$ on the boundary, such that the interiors for distinct small parameters are conformally inequivalent \emph{with the markings}. We may use a small closed parameter ball about $0$ of dimension
+\[
+ k=3G-3\ \ (G\ge2),\qquad k=1\ \ (G=1),\qquad k=0\ \ (G=0).
+\]
+In a fixed boundary graph chart the displacements may be taken linear in the parameters along a fixed transverse direction.
+\end{lemma}
+
+\begin{proof}
+For $G\ge2$ use the double $S$ with its antiholomorphic reflection. We give the tangent calculation. We use the standard description of the cotangent space of closed Teichm\"uller space by holomorphic quadratic differentials and its pairing with Beltrami differentials \cite{fm}. A smooth family of marked Beltrami coefficients gives a differentiable curve in that space. On doubling, reflected deformations pair with the real subspace of quadratic differentials, those satisfying $\overline{\tau^*q}=q$. It has real dimension $3G-3$ since the involution on this complex vector space is antilinear.
+
+Let $V$ be a smooth velocity field in the chart, supported near $I$, moving the boundary in the transverse direction. The infinitesimal Beltrami differential on $M$ is $\bar\partial V$ in the chart. On the other half use its reflection. One can double the markings quasiconformally, using the reflected diffeomorphism on the other half. The common boundary has area zero and the doubled coefficients vary smoothly as $L^\infty$ coefficients, so no matching of the normal derivatives of the two markings is needed.
+
+For a real $q$ the real pairing on $S$ is twice the real part of the integral on $M$. In a local real parameter $z=x+iy$ with $M$ on the upper side and $q=\phi(z)\,dz^2$, Stokes' formula gives
+\[
+ 2\operatorname{Re}\int_{M}\phi\,\bar\partial V\,dx\,dy
+ =\operatorname{Re}\frac1i\int_I \phi(x)V(x)\,dx
+ =\int_I\phi(x)\operatorname{Im}V(x)\,dx .
+\]
+Here $V$ denotes the complex coefficient of the vector field. A fixed transverse direction permits arbitrary smooth compactly supported normal speeds on a smaller open arc. If this pairing vanishes for every such variation, $q$ vanishes there and hence on $S$. Thus one can choose $k$ independent variations. The inverse function theorem in a selection of local coordinates on closed Teichm\"uller space makes the resulting family locally injective there.
+
+A marked conformal equivalence of two interiors would induce equivalence of the marked doubles. Here are details about this topological point. Between bordered surfaces the equivalence extends to their bordered compactifications by boundary correspondence, and to the doubles by reflection in analytic boundary coordinates. In the original markings its underlying map is homotopic to the identity since the surfaces retract to the common core and the induced outer automorphism is trivial. The homotopy can be made to preserve the boundary as a set throughout. For example take an auxiliary hyperbolic metric with geodesic boundary, lift the map so that it commutes with the deck group, and interpolate along the unique geodesic segments in the convex universal cover. Each lifted boundary line is preserved since it is the axis of its stabilizer. This homotopy doubles to a homotopy to the identity. Hence distinct parameters really do give distinct marked interiors.
+
+For $G=1$ the surface is an annulus. Move a nonnegative, nonzero bump on one boundary monotonically with a single scalar parameter. The modulus varies strictly by monotonicity for essential subannuli, or by Schwarz--Pick on the core geodesic of the smaller annulus with strict inequality for a proper inclusion. For a disc there is no parameter.
+\end{proof}
+
+\section{Marked domains and kernel convergence}\label{sec:kernel}
+
+We spell out a continuity argument to allow level curves passing through critical points. In this section $U\subset X$ is an open connected domain containing the common compact core in its interior, with inclusion inducing an isomorphism on $\pi_1$. Fix a base point in that core. Kernel convergence to $U$ means that every compact subset of $U$ eventually lies in the domains and that, for every subsequence, no larger connected open domain containing the base point has that property. Equivalently the kernel of every subsequence is $U$.
+
+\begin{lemma}\label{lem:fricke}
+Near $M^\circ$ in this convergence, there are continuous invariants $b(U)\in\RR^k$ such that equality is equivalent to a marked conformal equivalence of the interiors. If $U_j\to M^\circ$ in this sense and $b(U_j)=b(M^\circ)$, the equivalences $M^\circ\to U_j$ can be chosen to converge to the identity on compact subsets in $X$.
+\end{lemma}
+
+\begin{proof}
+Take the universal covering $p:\D\to X$ with $p(0)$ the base point. The complete inverse image $\widetilde U$ is connected and simply connected by the hypothesis on $\pi_1$. It is invariant under the fixed group of deck transformations. Under kernel convergence the lifted domains converge in the planar kernel sense. Indeed compact subsets lift in the required direction by projection. Conversely the projection of any candidate larger kernel containing $0$ has its compact subsets eventually contained downstairs, by covering each such compact set by finitely many smaller projected coordinate discs with compact lifts in the candidate. Thus that kernel lies in $\widetilde U$.
+
+The normalized Riemann maps $r_U:\D\to\widetilde U$, $r_U(0)=0$, $r_U'(0)>0$, and their inverses on compact subsets converge by the Carath\'eodory kernel theorem. For free generators $\gamma_1,\ldots,\gamma_G$ of the deck group, the tuple
+\[
+ A_i(U)=r_U^{-1}\gamma_i r_U\in\operatorname{Aut}(\D)
+\]
+therefore varies continuously. Equality up to simultaneous conjugacy of the tuples is equivalent to a conformal equivalence with the marking: this follows by descending a conjugating map in the disc, or by lifting a marked equivalence. A change of the base point path can be absorbed by an inner automorphism of the deck group.
+
+For $G\ge2$ choose two generators whose axes have distinct endpoints at $M^\circ$. The group of a compact bordered surface with analytic boundary and negative Euler characteristic is torsion free, without parabolics. For example its complete hyperbolic metric has funnels at its finitely many annular ends of finite conformal height. Equivalently, nontrivial conjugacy classes have positive translation length, which also follows here by comparison with the fixed larger bordered $X$ or a compact hyperbolic double using Schwarz--Pick on the universal covers. For the latter comparison a nontrivial loop stays nontrivial in the double since folding is a retraction. Noncommuting hyperbolic elements of a discrete torsion-free disc group cannot have a common fixed endpoint. Indeed conjugating a common endpoint to infinity and one element to a dilation, a nontrivial commutator would give a translation with conjugates tending to the identity.
+
+Normalize three of the endpoints, two from the first axis and a third from the second, to three fixed points of the boundary in their cyclic order. This gives a unique simultaneous conjugation, continuous near the reference tuple. Coordinates of the normalized tuple consist of the two positive translation lengths and the fourth endpoint, followed by three ordinary real local coordinates on $\operatorname{Aut}(\D)$ for each of the other $G-2$ generators. There are $3G-3$ entries. They constitute $b(U)$. When these entries agree, the conjugating map between the original tuples can be chosen using the two normalizing maps. For converging tuples with the same entries it tends to the identity.
+
+For $G=1$ use the translation length alone and normalize the two endpoints and the foot on the axis of the perpendicular from $0$, equivalently the nearest point to $0$. This gives the same continuity statement for a conjugator. For $G=0$ use the identity on the parameter discs. Finally descend via $p$ the maps $r_{U_j} C_j r_{M^\circ}^{-1}$ with the indicated conjugating maps $C_j$. Their convergence on compact subsets of the lifted domain proves the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:degree}
+Take the family of Lemma~\ref{lem:variations} on a sufficiently small closed ball $T$ centred at $0$. Suppose $U_{j,t}$ are domains as in Lemma~\ref{lem:fricke}, continuous in $t$ for kernel convergence. Assume that whenever $j\to\infty$ and $t_j\to t$, one has $U_{j,t_j}\to M_t^\circ$ in the same sense. Then for all large $j$ there is a $t_j\in T$ such that $U_{j,t_j}$ is marked conformally equivalent to $M^\circ$. These parameters tend to zero and equivalences can be chosen converging to the identity on compact subsets.
+\end{corollary}
+
+\begin{proof}
+For $k>0$ the continuous injection $t\mapsto b(M_t^\circ)$ is a homeomorphism onto its image and is open on the interior by invariance of domain. On shrinking $T$ in a slightly larger parameter ball all the coordinates are well-defined. Compactness gives uniform convergence $b(U_{j,t})\to b(M_t^\circ)$ on $T$. For clarity one can use a slightly larger ball on which the original injection still holds. Apply the inverse chart on the image of its interior to get maps $a_j:T\to\RR^k$ tending uniformly to $t\mapsto t$. Then $t\mapsto t-a_j(t)$ maps $T$ into itself for large $j$. Brouwer's theorem gives $a_j(t_j)=0$. The convergence to the identity forces $t_j\to0$. For $k=0$ no argument is needed. Apply Lemma~\ref{lem:fricke} at the selected parameters.
+\end{proof}
+
+\section{Cutting by a planar domain}\label{sec:cut}
+
+Let $L$ be a smooth compact bordered domain in $X$ between the core and $X$, differing from $M$ only in its boundary collars and of the same topology. Let $(u,v)$ be a holomorphic embedding near $L$. Suppose $\Omega$ is a bounded smooth Jordan domain such that $u$ maps the common core into $\Omega$ and $u(\partial L)$ misses $\overline\Omega$. Let $U$ be the component containing the core of
+\[
+  \{x\in L^\circ:u(x)\in\Omega\}.
+\]
+
+\begin{lemma}\label{lem:level}
+Assume $u$ is nonconstant. Then $U$ has the marking required in Lemma~\ref{lem:fricke}. Its bordered compactification maps homeomorphically onto its closure in $L^\circ$. If $\phi:\Omega\to\D$ is a Riemann map, then $\phi\circ u$ is inner on this compactification and $v$ extends continuously there. The pair is injective up to the boundary. The domain $U$ varies continuously in the kernel sense under smooth variation of $\Omega$ with the indicated strict inclusions.
+\end{lemma}
+
+\begin{proof}
+The full inverse image of $\Omega$ in $L$ is relatively compact in $L^\circ$ and maps properly to $\Omega$. Its boundary has finitely many arcs in local charts. At a critical point over $\partial\Omega$, the local power model gives alternating interior and exterior sectors. Every exterior sector connects in $u^{-1}(\C\setminus\overline\Omega)$ to $\partial L$. Otherwise a component would have compact closure in the interior and the positive harmonic function $\log|\psi\circ u|$, with $\psi$ the exterior conformal map taking infinity to infinity, would have zero boundary values there. This contradicts the maximum principle. A component approaching $\partial L$ can be joined to it since the boundary misses $\overline\Omega$.
+
+No two different interior sectors at one such point can belong to $U$. If they did, join them inside $U$ and close by an arc through the point, making a loop. Pick two exterior sectors alternating with the chosen interior sectors in cyclic order. They give a path from $\partial L$ to $\partial L$ through the point, with the rest of the path in the exterior of the closed target. This relative cycle meets the loop at that point alone with local intersection number $\pm1$, as is seen by straightening or perturbing the two arcs in a small disc. Yet every absolute one-cycle on $L$ is homologous to a cycle in the common core, which is disjoint from that relative path. This is impossible.
+
+Consequently $\overline U$ is a compact topological surface with boundary, with corners allowed at the finitely many critical points over the target boundary. Each boundary point has just one inner sector of $U$, on which $u$ maps locally one-to-one onto the inside of a boundary neighbourhood. The charts $\phi\circ u$ give analytic bordered charts there by boundary correspondence, with topology that of the actual closure. This proves the extension and injectivity assertions, using the original embedding and the injectivity of $\phi$ on $\overline\Omega$.
+
+Every complementary component of $\overline U$ reaches $\partial L$ by the exterior-sector argument, since each is adjacent to an exterior side of a regular arc of $\partial U$. In each of the annular collars outside the core a boundary component of $U$ cannot be contractible there. A contractible component would cut off a complementary disc since $U$ is connected and contains the core. There is exactly one essential boundary circle in each collar, since two disjoint such circles are nested and $U$ lies on the core side. This proves the required homotopy equivalence.
+
+For kernel continuity, any compact connected subset of $U$ containing the base point stays inside the selected components for nearby targets, by strict inclusion. Conversely, any connected open candidate kernel containing the base point maps into $\overline\Omega$ and thus into $\Omega$ by openness of $u$. This proves the assertion for every subsequence.
+\end{proof}
+
+\section{A projection with one adjustable arc}\label{sec:domain}
+
+Assume for now $F$ is holomorphic and embedded on a neighbourhood of $M$. Choose $c\in\C^2$ for which $F(M)$ has a unique farthest point $F(p)$ from $c$. Such choices exist because $\max_{x\in M}\|F(x)-c\|^2$ is locally Lipschitz in $c$ and at each point of differentiability all maximizing squared distances have the same gradient $2(c-F(x))$. Use a unitary affine change moving $c$ to $0$ and $F(p)$ to $(R,0)$ with $R>0$ real. Write $F=(u,v)$ in these coordinates. Then
+\[
+  |u(p)|=R,\qquad |u(x)|<R\quad(x\in M\setminus\{p\}).
+\]
+The maximum principle puts $p$ on the boundary. The Hopf lemma for $\operatorname{Re} u$ shows $du(p)\ne0$, so the projection is a chart near $p$. After restricting the target neighbourhood of $R$, all its preimages on $M$ are in this single chart, by compactness.
+
+\heading{A planar disc with a small indentation}
+In that chart write $z=x+iy=u$, with $M$ locally given by $x\le l(y)$, $l(0)=R$. The round boundary of $D_R$ is $x=r(y)=(R^2-y^2)^{1/2}$ there. We have $l\le r$. In an arbitrarily short interval around $0$ replace $r$ by a smooth graph $s$ with $l\le s\le r$, equal to $l$ on a smaller open interval and equal to $r$ near the outer ends. A smooth cutoff suffices. This defines a smooth Jordan domain $\Omega_0$ with $u(M)\subset\overline{\Omega_0}$. It contains $u(M^\circ)$ and the only possible contacts are in the chosen boundary chart.
+
+Choose a compactly supported outward bump $a(y)\ge0$ inside the interval of equality $s=l$, positive on a smaller open interval. In the source, enlarge $M$ just there to $A$ given by $x\le l(y)+a(y)$, keeping it in the embedding neighbourhood. Apply Lemma~\ref{lem:variations} on a subarc where $a>0$, in the transverse $x$ direction. For $t\in T$ small the domains $M_t$ are given locally by $x\le l(y)+b_t(y)$ where $b_t$ is supported in that subarc and $|b_t|<a$ on the common support. In the target replace $s$ by $s+b_t$ to obtain $\Omega_t$. We now have precisely the inclusions and equality
+\begin{equation}\label{eq:sandwich}
+ M_t^\circ\subset A^\circ,\qquad
+ u(M_t^\circ)\subset\Omega_t,\qquad
+ A\cap u^{-1}(\overline{\Omega_t})=M_t .
+\end{equation}
+In the added bump these statements follow from $s=l$, and elsewhere they follow from the original containment and the localization of the change. The deformations outside the small chart vanish. The core can be fixed inside all the $M_t^\circ$.
+
+\section{Displacing the outer boundary and correcting the type}\label{sec:push}
+
+Take smooth compact domains $L_j$ decreasing to $A$ from outside, all contained in the embedding neighbourhood and inside $X$. They are obtained by small outer collars. We need embeddings $(u_j,v_j)$ on neighbourhoods of $L_j$, converging to $(u,v)$ on $A$, such that
+\begin{equation}\label{eq:out}
+   |u_j|>B\quad\hbox{on }\partial L_j
+\end{equation}
+for a constant $B$ containing all the $\overline{\Omega_t}$ in $D_B$.
+
+Here are the inputs to this step. Increase $B$ so that $F(A)$ lies in the ball of radius $B/2$. On a domain just larger than $L_j$, apply Alarc\'on and Forstneri\v c \cite[Lemma~1.1]{af} with protected set $A$, no interpolation or extra avoidance, and outer boundary target beyond the ball of radius $6(B+1)$. The set $A$ has no holes there. One may take this slightly larger domain as the new $L_j$, shrinking it a little in its boundary collar after the construction if a holomorphic neighbourhood is needed. Keep $A$ in its interior and the domains tending to $A$. The boundary can be taken smooth, either by using the boundary regularity in the lemma or by the indicated small inward shift.
+
+Next apply the boundary shear of \cite[Lemma~5]{dd} to these boundary curves with radius $B+1$, keeping the change arbitrarily small on the ball of that radius. In using that lemma it is important that the smallness hold in the \emph{original} coordinates on the protected ball. If its preliminary projection is chosen by a generic unitary transformation, take that transformation arbitrarily close to the identity. The transversality requirements in the proof there are dense. This gives \eqref{eq:out}, while approximation on $A$ can tend to zero. All these choices are independent of $t$.
+
+For all large $j$ and $t\in T$ let $U_{j,t}$ be the component containing the core of $\{x\in L_j^\circ:u_j(x)\in\Omega_t\}$. Lemma~\ref{lem:level} gives the marking and continuity in $t$. We claim that along any subsequence with $t_j\to t$,
+\[
+ U_{j,t_j}\longrightarrow M_t^\circ
+ \quad\hbox{in the kernel sense}.
+\]
+Indeed compact subsets of $M_t^\circ$ can be enlarged to connected compact subsets there containing the base point. They lie in $U_{j,t_j}$ eventually by uniform approximation and \eqref{eq:sandwich}. Any candidate open kernel is contained in $A^\circ$ since $L_j$ tend to $A$. At each of its points $u$ takes values in $\overline{\Omega_t}$ by the approximation on $A$. The equality in \eqref{eq:sandwich} forces the open kernel to be contained in $M_t^\circ$. This argument also rules out any conformal effect in the limit of pieces attached through vanishingly small passages in the outer collar.
+
+By Corollary~\ref{cor:degree}, for appropriate $t_j\to0$ there are marked conformal equivalences
+\[
+ \sigma_j:M^\circ\longrightarrow U_{j,t_j}
+\]
+tending to the identity on compact subsets. Let $\phi_t:\Omega_t\to\D$ be normalized at $0$ by $\phi_t(0)=0$ and $\phi_t'(0)>0$, taking the modifications near $R$ small enough that $0$ is always inside. The maps
+\[
+   \big(\phi_{t_j}\circ u_j\circ\sigma_j,\ v_j\circ\sigma_j\big)
+\]
+embed the interior and extend continuously and injectively to the closed bordered surface, by Lemma~\ref{lem:level} and extension of bordered equivalences to the boundary. The first coordinate is inner. The second can be approximated uniformly by functions holomorphic on a neighbourhood of $M$ while keeping the first coordinate. Indeed use uniform approximation on a compact bordered surface and separation in the finite unbranched boundary collars, as in the proof of Corollary~1.2 of \cite{pairs}. This proves Theorem~\ref{thm:main} in the neighbourhood case.
+
+\section{Limits and boundary regularity}
+
+With the indentation fixed, the last displayed pairs converge on compact subsets of $M^\circ$ to $(\phi_0\circ u,v)$ by the kernel theorem and approximation on $A$. Now shrink the interval of the indentation to the point $R$. Then $\Omega_0$ tends to $D_R$ in the kernel sense, so $R\phi_0(z)$ tends to $z$ on compact subsets of $D_R$. Taking a diagonal sequence and scaling the first coordinate by $R$ proves the first approximation claim. This order of limits requires no uniform estimate for the size of the parameter ball as the chosen arc shrinks.
+
+For a $C^1$ embedding holomorphic on the interior, approximate in $C^1(M)$ by holomorphic embeddings of neighbourhoods as in \cite[Proposition~6.1]{fw}. Theorem~\ref{thm:main} follows already by applying the argument to one such approximation. For Theorem~\ref{thm:approx} choose the farthest-point centres of the successive approximations in a common bounded ball. Their affine unitary normalizations have a converging subsequence and their radii tend on a further subsequence to a positive number, since $F(M)$ has positive diameter. In the limit use that fixed affine normalization of $F$. Diagonal approximation on increasing compacta of $M^\circ$ yields the asserted first sequence in those coordinates.
+
+Finally, apply \cite[Theorem~6.1]{pairs} to each of the compact lifts after dividing its first coordinate by the scalar. The second coordinate can be approximated on any chosen interior compact set by a scalar times an inner function with the stated nodal property. Absorb the phase of the scalar in the inner function. Taking errors tending to zero gives the second sequence and proves Theorem~\ref{thm:approx}.\hfill$\square$
+
+\heading{What the argument uses}
+The compact embedding is needed on a neighbourhood of the original surface, in particular on the small added bump. The proof obtains no extension across an arbitrarily prescribed bump. Nor does an exhaustion by unrelated bidisc embeddings provide the local bounds and escape control of a proper plane embedding on the union.
+
+\begin{thebibliography}{9}\small
+\bibitem{af} A. Alarc\'on and F. Forstneri\v c, \href{https://arxiv.org/abs/2301.10304}{Embedded complex curves in the affine plane}, Ann. Mat. Pura Appl. \textbf{203} (2024), 1673--1701.
+\bibitem{cf} M. \v Cerne and F. Forstneri\v c, \href{https://arxiv.org/abs/math/0101058}{Embedding some bordered Riemann surfaces in the affine plane}, Math. Res. Lett. \textbf{9} (2002), 683--696.
+\bibitem{fm} B. Farb and D. Margalit, \emph{A Primer on Mapping Class Groups}, Princeton University Press, 2012, in particular the Beltrami pairing in the chapter on Teichm\"uller geometry. See also the \href{https://aif.centre-mersenne.org/item/10.5802/aif.3716.pdf}{discussion of the cotangent pairing in Annales de l'Institut Fourier}.
+\bibitem{fw} F. Forstneri\v c and E. F. Wold, \href{https://arxiv.org/abs/0708.2887}{Bordered Riemann surfaces in $\C^2$}, J. Math. Pures Appl. \textbf{91} (2009), 100--114, especially Section~6.
+\bibitem{dd}\emph{Proper plane embeddings after discrete deletions}, companion working draft, 29 December 2026, Lemma~5.
+\bibitem{pairs}\emph{Inner functions and crossings on the boundary torus}, companion working draft, 29 December 2026.
+\end{thebibliography}
+\end{document}

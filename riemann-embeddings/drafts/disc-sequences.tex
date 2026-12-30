@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A logarithmic energy test for punctured discs}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Punctured discs}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+
+
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries A logarithmic energy test\\[3pt] for punctured discs\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent We give a sufficient condition for proper plane embedding of $\D$ minus a prescribed discrete sequence. The sequence can have the entire circle as its cluster set. The condition characterizes the existence of a univalent planar coordinate taking the sequence to infinity. The image of the disc in our construction has a dense interior in the plane, with boundary made up of outward rays whose directions form a nowhere dense set after truncation. We explain how to displace such a boundary while adding the prescribed punctures. This is a research draft without independent verification or a claim of priority.
+
+\section{Criterion and examples}
+
+Let $(a_j)_{j\ge1}$ be distinct points of $\D$ with $|a_j|\to1$, and set $A=\{a_j:j\ge1\}$. Use
+\[
+ k(a,b)=\log\frac{2}{|1-\bar b a|},\qquad
+ I(\nu)=\iint k(a,b)\,d\nu(a)d\nu(b)
+\]
+for finite probability distributions $\nu$ in the disc. In particular the diagonal values $k(a,a)$ are finite. Define the nondecreasing numbers
+\[
+ e_N=\inf\{ I(\nu):\nu\ \text{a probability distribution with finite support in }
+                         \{a_j:j\ge N\}\}.
+\]
+The condition $e_N\to\infty$ does not depend on the enumeration.
+
+\begin{theorem}\label{thm:main}
+If $e_N\to\infty$, the open Riemann surface $\D\setminus A$ admits a proper holomorphic embedding into $\C^2$.
+\end{theorem}
+
+\begin{theorem}\label{thm:test}
+The following are equivalent.
+\begin{enumerate}
+\item $e_N\to\infty$.
+\item Some finite positive measure $\mu$ on $\mathbb T$ satisfies
+\[
+ \int_{\mathbb T} k(a_j,b)\,d\mu(b)\longrightarrow+\infty.
+\]
+\item There is a starlike univalent function $v$ on $\D$ with $|v(a_j)|\to\infty$.
+\item There is a holomorphic function $v$ on $\D$ taking the sequence to infinity with uniformly bounded valence over the complement of a disc.
+\item There is a holomorphic function $v$ on $\D$ taking the sequence to infinity for which
+\begin{equation}\label{eq:growth}
+ \liminf_{R\to\infty}\frac{1}{(\log R)^2}
+ \int_{\{1<|v|<R\}}\frac{|v'|^2}{|v|^2}\,dA=0 ,
+\end{equation}
+where $dA$ denotes planar Lebesgue measure.
+\end{enumerate}
+\end{theorem}
+
+In condition 5, the integral can equivalently start at a sufficiently large fixed lower radius if one allows that choice in the definition. The statement with lower radius one follows by rescaling $v$. A starlike function here maps $\D$ conformally to a domain starlike about zero and takes zero to zero.
+
+\begin{corollary}\label{cor:sum}
+A sufficient condition, with no restriction on the arguments, is
+\[
+ \sum_{j\ge1}\frac{1}{\log(2/(1-|a_j|))}<\infty .
+\]
+In particular one can take $a_j=(1-e^{-j^2})\exp(2\pi i j\sqrt{2})$.
+\end{corollary}
+
+\begin{proof}
+Choose positive $c_j\to\infty$ slowly enough that the sum is finite after multiplying its terms by $c_j$, by grouping the summable tail into blocks. Put a mass $c_j/\log(2/(1-|a_j|))$ at the direction of $a_j$ for every nonzero $a_j$. Its own contribution at $a_j$ is $c_j$ and all contributions are nonnegative. Apply Theorem~\ref{thm:test}. The irrational rotation in the example is dense, with dense tails.
+\end{proof}
+
+\heading{Comparison with a boundary condition}
+If the cluster set is polar, a measure with potential infinite there gives condition 2 by lower semicontinuity. A construction is in \cite[Section~2]{polar}. Even extremely slow approaches to a single boundary point are allowed. The example in Corollary~\ref{cor:sum} shows that a polar cluster set is unnecessary.
+
+\heading{A limit on the method}
+Consider the union over $n\ge1$ of all $m=2^n$ equally spaced points of modulus $r=1-1/m$. The uniform distribution $\nu_m$ on that circle of points satisfies
+\[
+ I(\nu_m)=\log2-\frac1m\log(1-r^{2m}),
+\]
+by the product over the $m$th roots of unity. Hence the criterion fails on these nets. By Theorem~\ref{thm:test} no univalent change of the disc coordinate takes this whole sequence to infinity. The existence of a proper embedding of the resulting punctured disc is a separate question.
+
+\heading{Comparison with the circle-domain theorem}
+In \cite[Theorem~5.1]{fw} all but finitely many point components must be limits of complementary discs. An infinite sequence of isolated punctures of the unit disc does not satisfy that hypothesis. We use the boundary displacement idea of \cite{wold,fw} together with the order of inserting poles in \cite{polar}. An additional issue here is that the new planar boundary need not contain any relatively open smooth arc.
+
+\section{Proof of the analytic criterion}\label{sec:test}
+
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+\heading{From tail energy to a boundary measure}
+On each finite subset of the $N$th tail minimize $I$ over the probability simplex. Varying a minimizer $\nu$ towards a point mass at any point $a$ in that subset gives
+\[
+ \int k(a,b)\,d\nu(b)\ge I(\nu)\ge e_N.
+\]
+For fixed $a\in\D$, $k(a,b)$ is continuous harmonic in $b$ up to the circle. Replace each mass of $\nu$ by its Poisson measure on the circle. The resulting probability measure on the circle has the same inequalities. Weak compactness of the probability measures on the circle, with the finite intersection property, now gives a single probability $\mu_N$ with potential at least $e_N$ at \emph{all} points of the $N$th tail. When $e_N\to\infty$ take $N_l$ increasing with $e_{N_l}\ge 2^l$ and $\mu=\sum_{l\ge1}2^{-l}\mu_{N_l}$. The potential at $a_j$ is at least the number of $l$ with $N_l\le j$. This proves condition 2.
+
+\heading{A univalent coordinate}
+Multiply $\mu$ by a small positive constant and add a finite positive sum or series of point masses at a countable dense set of directions so that its total mass is $m<1$. The divergence persists. Use
+\begin{equation}\label{eq:map}
+ v(t)=t\exp\left(-\int_{\mathbb T}\log(1-\bar b t)\,d\mu(b)\right)
+\end{equation}
+with logarithm zero at the origin. Then
+\[
+ \log|v(t)|=\log|t|-m\log2+\int k(t,b)\,d\mu(b),\qquad
+ \operatorname{Re}\frac{tv'(t)}{v(t)}\ge1-m/2>0 .
+\]
+The first equality gives escape, and the second inequality gives starlikeness and univalence by the standard criterion. One can also see injectivity by lifting to the left half-plane in the variable $\log t$ and integrating the positive real part of the derivative of $\log v$ along segments. The lift commutes with translation by $2\pi i$.
+
+Condition 3 implies 4. If the valence is at most $d$ for $|v|>R_0$, rescale so that $R_0=1$. By change of variables with multiplicities the integral in \eqref{eq:growth} is at most $2\pi d\log R$, giving 5.
+
+\heading{Lower bounds from an escaping holomorphic function}
+Assume 5. Choose $b_0>1$ large enough that $|v|<b_0$ on $|t|\le1/2$. For $R>b_0$ put
+\[
+ T=\log(R/b_0),\qquad
+ u(t)=\min\{T,\log^+(|v(t)|/b_0)\}.
+\]
+Along a sequence $T\to\infty$ the Dirichlet integral $\mathcal D(u)=\int_{\D}|\nabla u|^2\,dA$ is $o(T^2)$ by \eqref{eq:growth}. For each such $T$ take a tail on which $|v(a)|>R$. We estimate the energy of any finite probability distribution $\nu$ on that tail.
+
+Point evaluation of a general Sobolev function is not controlled by its planar Dirichlet integral. We therefore spread each mass over a continuum where $u=T$. Set $\rho_a=(1-|a|)/4$. The component of $\{|v|>R\}$ containing $a$ cannot be relatively compact by the maximum principle. Take a path in it from $a$ to distance $\rho_a$, stopping at the first such hit. For $0\le s\le\rho_a$ take the point $x_a(s)$ where distance $s$ from $a$ is first attained on that path. The selection is Borel since first hitting times are monotone. Replace the unit mass at $a$ by the pushforward $\lambda_a$ of $ds/\rho_a$ by this selection. Write $\lambda=\sum_a\nu(\{a\})\lambda_a$. Then $\lambda$ is supported on a compact subset of $\D$ and $\int u\,d\lambda=T$.
+
+We have the uniform estimate
+\begin{equation}\label{eq:energy}
+ \iint\log\frac{3}{|x-y|}\,d\lambda(x)d\lambda(y)
+ \le I(\nu)+C .
+\end{equation}
+For $|a-b|\ge2(\rho_a+\rho_b)$ use $|x-y|\ge|a-b|/2$ and
+$|1-\bar b a|\le |a-b|+2(1-|a|)$.
+In the other case suppose $\rho_a\ge\rho_b$. Then $|1-\bar b a|\le C_1\rho_a$. For every $y$,
+\[
+ \int\log\frac{3}{|x-y|}\,d\lambda_a(x)
+ \le \frac1{\rho_a}\int_0^{\rho_a}
+       \log\frac{3}{|s-|a-y||}\,ds
+ \le \log\frac{3}{\rho_a}+C_2 .
+\]
+The last bound uses the uniform upper bound for $\int_0^1\log(1/|s-t|)\,ds$ on the real line. This proves the pair estimate, including diagonal pairs, and summation gives \eqref{eq:energy}.
+
+Extend $u$ to a compactly supported Sobolev function $\widetilde u$ on $|t|<2$ by reflection in the unit circle and a smooth cutoff equal to one on the closed disc. Its Dirichlet integral is at most $C_3\mathcal D(u)$. Indeed reflection preserves the Dirichlet integral on the reflected annulus, and the cutoff error is controlled by the $L^2$ norm on the disc, itself controlled by the Dirichlet integral since $u=0$ on the central half-disc. The reflected functions have the same trace on the circle.
+
+For the Green function $G_2(x,y)=\log|(4-\bar y x)/(2(x-y))|$ of the disc of radius two, the Green energy inequality gives
+\begin{equation}\label{eq:green}
+ T^2\le \frac{\mathcal D(\widetilde u)}{2\pi}
+         \iint G_2(x,y)\,d\lambda(x)d\lambda(y)
+ \le C_4\mathcal D(u)\big(I(\nu)+C_5\big).
+\end{equation}
+For smooth densities this is integration by parts and Cauchy--Schwarz applied to their Green potential, whose negative Laplacian is $2\pi$ times the density. To justify the bound for $\lambda$, convolve it with a smooth radial probability density of sufficiently small support inside the larger disc. Averaging in either variable can only decrease the Green energy by superharmonicity. The integrals of $\widetilde u$ against these densities converge to $T$ since $u$ is continuous near the compact support of $\lambda$. The last inequality uses \eqref{eq:energy} and $G_2(x,y)\le\log(3/|x-y|)$ on the unit disc.
+
+Since $\mathcal D(u)=o(T^2)$ along the chosen sequence, the infimum of $I(\nu)$ on the corresponding tails tends to infinity. The numbers $e_N$ are nondecreasing, proving condition 1.
+\end{proof}
+
+\section{The shape of the new planar domain}\label{sec:rays}
+
+\begin{lemma}\label{lem:dense}
+When the measure in \eqref{eq:map} has a dense set of atoms, $U=v(\D)$ is dense in $\C$. More precisely, a dense open set of directions gives whole rays from zero contained in $U$. Thus $\Sigma=\C\setminus U$ is closed, avoids a disc about zero, and is a union of closed outward radial rays. For every finite radius the directions of the part of $\Sigma$ up to that radius form a compact nowhere dense subset of the circle.
+\end{lemma}
+
+\begin{proof}
+Write $t=r e^{i\theta}$. For fixed $r<1$ lift the argument of $v(t)$ to
+\[
+ \alpha_r(\theta)=\theta-\int_{\mathbb T}\arg(1-\bar b r e^{i\theta})\,d\mu(b),
+\]
+with the arguments in $(-\pi/2,\pi/2)$. Its derivative is at least $c=1-m/2$. At each direction $e^{i\theta}$ which is not an atom, dominated convergence gives the boundary lift $\alpha(\theta)$ by setting $r=1$ in this formula. At an atom $a=e^{i\theta_0}$ of mass $p$ the limiting lift has an upward jump of length $\pi p$ between the two one-sided limits. Indeed the contribution of the measure with that mass removed has a common limit by dominated convergence, while $\arg(1-e^{i(\theta-\theta_0)})$ has one-sided limits $\pi/2$ and $-\pi/2$.
+
+Every angle strictly inside the jump gives an entire ray in $U$. As $r\uparrow1$, the unique $\theta_r$ with that lifted output angle converges to $\theta_0$, by comparison with non-atomic directions on either side. The modulus $|v(re^{i\theta_r})|$ tends to infinity because the atom contributes the factor $|1-\bar a re^{i\theta_r}|^{-p}$ and the other factors have a common positive lower bound. Starlikeness proves the assertion.
+
+The interiors of the jump intervals are dense modulo $2\pi$. For clarity, complete the graph of the monotone boundary lift by its vertical jump intervals. The inverse angle function is continuous and $1/c$-Lipschitz, by the lower slope bound and the translation rule under $2\pi$. If an open interval missed all jump interiors, the inverse could not be constant on any subinterval and its image would contain an open interval of input angles. That interval contains an atom, a contradiction by monotonicity. Hence the directions giving entire rays are dense. All remaining assertions now follow from starlikeness, openness and compactness of each bounded closed truncation of $\Sigma$.
+\end{proof}
+
+\section{Automorphisms for a boundary made up of rays}\label{sec:move}
+
+We state a planar construction independently of the analytic criterion. Put $D_s=\{|\xi|\le s\}\subset\C$ and denote by $B_r$ the closed ball of radius $r$ in $\C^2$. Let $U=\C\setminus\Sigma$ with the properties of Lemma~\ref{lem:dense}. Let $P\subset U$ be finite and $h$ meromorphic on $\C$ with poles precisely at $P$. Put
+\[
+ G(\xi)=(\xi,h(\xi)),\qquad \xi\in\C\setminus P.
+\]
+This is a proper embedding of $\C\setminus P$. We will take $h$ rational.
+
+\begin{lemma}\label{lem:push}
+Let $L\subset\C^2$ be compact and polynomially convex, missing $G(\Sigma)$. Let $K\subset U\setminus P$ be compact, Runge in $\C\setminus P$, and contain $G^{-1}(L)$. Given a compact target set $B$, there is an automorphism arbitrarily close to the identity on $L\cup G(K)$ sending $G(\Sigma)$ off $B$.
+\end{lemma}
+
+\begin{proof}
+We use the following two standard approximation facts, with proofs recorded in \cite[Lemmas~3.2 and 4.1]{holes}.
+\begin{enumerate}
+\item If $G$ properly embeds an open surface and $C$ is Runge and contains $G^{-1}(L)$, then $L\cup G(C)$ is polynomially convex. Indeed the hull can add points only on the closed analytic curve by multiplication of separating polynomials with entire functions vanishing on the curve. Rossi's local maximum modulus principle there and Runge approximation on the surface exclude the remaining points.
+\item A finite family of pairwise disjoint holomorphic closed discs embedded across their boundaries, disjoint from a polynomially convex compact set $Y$, can be moved off a ball by an automorphism arbitrarily close to the identity on $Y$ if the union with $Y$ is polynomially convex. In the holomorphic Anders\'en--Lempert theorem use contractions in disc parameters followed by translations of tiny discs along disjoint paths. The compact unions remain polynomially convex, first by separate holomorphic approximation on the original union and then by polynomial separation around the moving centres.
+\end{enumerate}
+Set $Y=L\cup G(K)$ and take $s$ so large that $D_s^\circ$ contains the first projection of $Y$ and all of $P$.
+
+\heading{Compact part}
+The set $\Sigma_s=\Sigma\cap D_s$ is a compact union of radial intervals in a compact nowhere dense family of directions. It can be covered by the interiors of finitely many disjoint smooth closed discs avoiding $K\cup P$. To see this, each nonempty radial section is a single closed interval, possibly a point. It has a slightly larger radial interval in a thin angular sector avoiding $K\cup P$. By compactness, all sections for sufficiently nearby angles lie in this larger interval. Partition the compact set of directions into sufficiently small clopen pieces using cuts at angles outside that set. On each piece use one radial interval as above, and enclose the corresponding sections in a slightly rounded polar rectangle. The angular intervals can be taken disjoint and the discs may be chosen with real analytic boundaries, for example by taking suitable concentric subdiscs in Riemann charts of slightly larger rectangles.
+
+Call these discs $Q_i$. The set $K\cup\bigcup Q_i$ is Runge in $\C\setminus P$, since removing finitely many disjoint closed interior discs from a complementary component leaves it connected with the same ends. The two facts above therefore give an automorphism $\phi$ close to the identity on $Y$ sending $G(\Sigma_s)$ outside a closed ball containing $B$. Let $Z$ be the inverse image of that ball by $\phi$. We have
+\[
+ G(\Sigma_s)\cap Z=\varnothing .
+\]
+
+\heading{Unbounded part}
+Choose $R>s$ so that the first projection of $Z$ lies in $D_R^\circ$. We construct a continuous function $u$ on $D_s\cup\Sigma_R$, zero on $D_s$, such that
+\begin{equation}\label{eq:avoid}
+ (\xi,h(\xi)+u(\xi))\notin Z\qquad(\xi\in\Sigma_R).
+\end{equation}
+For each direction $\omega$ in the compact set of directions of $\Sigma_R$, the relevant radii in $[s,R]$ form a closed interval ending at $R$. Choose a continuous $u_\omega(t)$ on $[s,R]$, with $u_\omega(s)=0$, satisfying the avoidance condition on that interval at $\xi=t\omega$. If the interval starts at $s$, the initial condition works by the compact displacement. If it starts later, take any avoiding initial value and join it continuously to zero on the preceding interval. Continuation is possible because $\C\setminus Z_{t\omega}$ is path connected, where $Z_\xi$ is the vertical fibre of $Z$. Polynomial convexity of $Z$ implies planar polynomial convexity of this fibre. A choice works on an open interval by continuity and two choices can be joined in a common fibre by a compact path which works for all parameters in a sufficiently short overlap. A finite subdivision gives the desired continuation.
+
+The same function of radius works for all sufficiently nearby directions, even if their radial sections start at different radii. Otherwise pass to a sequence of failing directions converging to $\omega$ and a limit radius in $[s,R]$. Closedness of $\Sigma_R$ and of $Z$ would contradict the choice at $\omega$. Here $h$ is continuous throughout the annulus since $P\subset D_s^\circ$. A finite clopen partition of the compact set of directions subordinate to these neighbourhoods now gives $u$ by taking one such function of radius per piece. It is continuous, including at $s$ where all the choices are zero.
+
+The compact set $D_s\cup\Sigma_R$ has connected complement. Any point of its complement outside $D_s$ can move a short distance to a direction missing $\Sigma_R$ and then radially to infinity. Its interior is just $D_s^\circ$, since the directions are nowhere dense. Mergelyan approximation thus gives a polynomial $p$ arbitrarily close to $u$ there. The shear
+\[
+ \psi(\xi,w)=(\xi,w+p(\xi))
+\]
+is arbitrarily close to the identity on $Y$. It takes $G(\Sigma_R)$ off $Z$ by \eqref{eq:avoid} and compactness. All points of $G(\Sigma\setminus D_R)$ miss $Z$ after shearing by their first coordinate. The composition $\phi\circ\psi$ proves the lemma.
+\end{proof}
+
+\section{Inserting the punctures}\label{sec:construction}
+
+\begin{proposition}\label{prop:ray}
+For $U$ as in Lemma~\ref{lem:dense}, let $P\subset U$ be closed and discrete in \emph{the whole plane}. Then $U\setminus P$ embeds properly and holomorphically into $\C^2$.
+\end{proposition}
+
+\begin{proof}
+Set $X=U\setminus P$. We give the induction explicitly to check particularly the treatment of punctures and returns to earlier balls. Fix an increasing compact exhaustion $T_j$ of $X$. At step $j$ we use a finite set $P_j=P\cap D_{s_j}$, a rational function $h_j$ with simple poles precisely there in the finite plane, and
+\[
+ G_j=(\id,h_j):\C\setminus P_j\longrightarrow\C^2,\qquad
+ F_j=\Phi_j\circ G_j,\qquad L_j=\Phi_j^{-1}(B_j),
+\]
+where $\Phi_j$ is an automorphism. We take $s_j>j$ so that the first projection of $L_j$ and $T_j$ lie in $D_{s_j}^\circ$. Require
+\[
+ G_j(\Sigma)\cap L_j=\varnothing
+\]
+and choose a compact $K_j\subset X\cap D_{s_j}^\circ$ Runge in $\C\setminus P_j$ whose interior contains $T_j,K_{j-1},G_j^{-1}(L_j)$. Initially take $P_0=K_0=L_0=\varnothing$, $h_0=0$, $\Phi_0=\id$, omitting the radius condition at step zero.
+
+\heading{First choose the automorphism}
+Apply Lemma~\ref{lem:push} to $L_j,K_j,G_j$ with target $\Phi_j^{-1}(B_{j+1})$. Denote the automorphism by $\alpha_j$ and set
+\[
+ \Phi_{j+1}=\Phi_j\circ\alpha_j,\qquad L_{j+1}=\Phi_{j+1}^{-1}(B_{j+1}).
+\]
+Thus $G_j(\Sigma)$ misses $L_{j+1}$. Choose the approximation so close on $L_j\cup G_j(K_j)$ that $\Phi_{j+1}G_j$ is as close as desired to $F_j$ on $K_j$ and for $j\ge1$
+\[
+ \Phi_{j+1}^{-1}(B_{j-1/2})\subset\mathring L_j .
+\]
+The latter follows by degree for the near-identity map $\Phi_j\alpha_j\Phi_j^{-1}$ on $B_j$.
+
+\heading{Then choose all new poles over the relevant disc}
+Take $s_{j+1}$ large enough for the required projection bound with $L_{j+1}$ now fixed, and for $T_{j+1},K_j,D_{j+1}$ and the preceding disc to lie in its interior. For the finitely many new $a\in P_{j+1}\setminus P_j$ choose small nonzero residues and put
+\[
+ h_{j+1}(\xi)=h_j(\xi)+\sum_a\frac{\epsilon_a}{\xi-a}.
+\]
+Each new pole is at positive distance from the closed set $\Sigma$ and, for $j\ge1$, from $D_{s_j}$. Thus the change is uniformly small on $\Sigma$, and on the old disc as a difference with removable singularities at old poles. The first estimate leaves $G_{j+1}(\Sigma)$ off $L_{j+1}$, since $G_j(\Sigma)$ is closed. The second gives arbitrary closeness of $F_{j+1}$ to $\Phi_{j+1}G_j$ on $K_j$ and ensures
+\[
+ G_{j+1}\big((\C\setminus P_{j+1})\setminus\mathring K_j\big)
+                         \cap L_j=\varnothing .
+\]
+Indeed the old image outside $\mathring K_j$ was closed by properness of $G_j$ and disjoint from $L_j$. Outside the old disc the first coordinate already suffices.
+
+\heading{Protect all new returns}
+The compact set $G_{j+1}^{-1}(L_{j+1})$ misses $\Sigma$ and has modulus less than $s_{j+1}$. It cannot contain an unprocessed puncture since \emph{all} points of $P$ in that disc have just been processed. The compact union of this preimage with $K_j\cup T_{j+1}$ has Runge hull in $\C\setminus P_{j+1}$ still inside $X\cap D_{s_{j+1}}^\circ$. In fact the hull just fills relatively compact complementary components. Each point of $\Sigma$ can travel along a ray in $\Sigma$ to infinity avoiding the union and $P_{j+1}$, and the maximum modulus principle keeps the hull inside the indicated disc. Take a slightly larger Runge neighbourhood with compact closure there to obtain $K_{j+1}$.
+
+\heading{Pass to the limit}
+Choose the total errors on $K_j$ summably small. After choosing $F_i$ fix a tolerance $\delta_i>0$ on $K_i$ such that any holomorphic map that close to $F_i$ on $K_i$ embeds $K_{i-1}$, by the Cauchy estimates and compact stability. Impose at step $j\ge i$ also the bound $2^{-(j-i+2)}\delta_i$ for the change on $K_i$. The limit on $X$ is holomorphic, immersive and injective. For $x\in K_{j+1}\setminus\mathring K_j$ we have $\|F_{j+1}(x)\|>j-1/2$ by the inverse inclusion and the exclusion of $L_j$. The total subsequent error there tends to zero with $j$. This proves properness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take the univalent $v$ of \eqref{eq:map} with dense atoms. The set $P=v(A)$ is closed and discrete in the plane by escape, and $U=v(\D)$ satisfies Lemma~\ref{lem:dense}. Apply Proposition~\ref{prop:ray} and precompose with $v$.
+\end{proof}
+
+\section{What remains open in this approach}
+
+The energy condition is necessary for this particular use of a univalent auxiliary coordinate. It gives no necessity statement for proper embeddings into $\C^2$. In particular the automorphisms in Section~\ref{sec:construction} may change both coordinates completely. The construction also uses the fact that there is only one entry of the graph over a new pole. For a general Riemann surface the simultaneous treatment of other points of the same fibre can be a separate obstruction.
+
+\begin{thebibliography}{9}\small
+\bibitem{fw} F. Forstneri\v c and E. F. Wold, \emph{Embeddings of infinitely connected planar domains into $\C^2$}, Anal. PDE 6 (2013), \href{https://arxiv.org/abs/1110.5354}{arXiv:1110.5354}.
+\bibitem{wold} E. F. Wold, \emph{Proper holomorphic embeddings of finitely and some infinitely connected subsets of $\C$ into $\C^2$}, Math. Z. 252 (2006), 1--9.
+\bibitem{holes} \emph{Proper embeddings with accumulating complementary components}, companion research draft, 29 December 2026.
+\bibitem{polar} \emph{Prescribed punctures accumulating on a polar boundary set}, companion research draft, 29 December 2026.
+\end{thebibliography}
+\end{document}

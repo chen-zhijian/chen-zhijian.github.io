@@ -3,6 +3,28 @@
   "purpose": "Full manuscript PDFs served directly by the personal website. Source revisions are recorded for maintenance.",
   "files": [
     {
+      "site_path": "papers/riemann-embeddings.pdf",
+      "source_repository": "chen-zhijian/riemann-embeddings",
+      "source_path": "monograph/proper-holomorphic-embeddings.pdf",
+      "source_commit": "095b99d9263eba9341e8c869fd78f9c68520d162",
+      "source_url": "https://github.com/chen-zhijian/riemann-embeddings/blob/095b99d9263eba9341e8c869fd78f9c68520d162/monograph/proper-holomorphic-embeddings.pdf",
+      "size_bytes": 947635,
+      "sha256": "ae1c3bbe98c5fbb93ef1e0c8c48a657e13a1256217d8928395ecb6f63c7c03b1",
+      "git_blob_sha": "24e9fd571dc31730c53f07bb4a9e245d56f6d25e",
+      "pages": 154
+    },
+    {
+      "site_path": "riemann-embeddings/proper-holomorphic-embeddings.pdf",
+      "source_repository": "chen-zhijian/riemann-embeddings",
+      "source_path": "monograph/proper-holomorphic-embeddings.pdf",
+      "source_commit": "095b99d9263eba9341e8c869fd78f9c68520d162",
+      "source_url": "https://github.com/chen-zhijian/riemann-embeddings/blob/095b99d9263eba9341e8c869fd78f9c68520d162/monograph/proper-holomorphic-embeddings.pdf",
+      "size_bytes": 947635,
+      "sha256": "ae1c3bbe98c5fbb93ef1e0c8c48a657e13a1256217d8928395ecb6f63c7c03b1",
+      "git_blob_sha": "24e9fd571dc31730c53f07bb4a9e245d56f6d25e",
+      "pages": 154
+    },
+    {
       "site_path": "papers/dolbeault-steinness.pdf",
       "source_repository": "chen-zhijian/dolbeault-steinness",
       "source_path": "monograph/dolbeault-steinness.pdf",

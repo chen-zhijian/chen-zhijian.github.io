@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proper holomorphic embeddings of open Riemann surfaces in the affine plane | Zhijian Chen</title>
+  <meta name="description" content="A monograph by Zhijian Chen on the plane embedding problem for open Riemann surfaces. Read the main results, browse all 36 sections and download the PDF, LaTeX source and research records.">
+  <meta name="theme-color" content="#f5f7fb">
+  <link rel="canonical" href="https://chen-zhijian.github.io/riemann-embeddings/">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #243047;
+      --muted: #536079;
+      --blue: #284fbf;
+      --line: #dbe1ed;
+      --paper: #fff;
+      --background: #f5f7fb;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; color: var(--ink); background: var(--background);
+      font: 16px/1.65 Arial, "Microsoft YaHei", sans-serif; -webkit-text-size-adjust: 100%; }
+    a { color: var(--blue); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    p, h1, h2, h3, ul, ol { margin: 0; }
+    p + p { margin-top: .8rem; }
+    .container { width: min(100% - 48px, 960px); margin-inline: auto; }
+    .skip { position: absolute; left: 20px; top: -100px; background: white; padding: 9px; }
+    .skip:focus { top: 8px; }
+    header, nav, footer, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.5rem; }
+    header, footer { justify-content: space-between; padding-block: 1.5rem; }
+    header { border-bottom: 1px solid var(--line); }
+    header a, footer a { text-decoration: none; }
+    .name { color: var(--ink); font-weight: 700; }
+    nav, footer { font-size: .91rem; color: var(--muted); }
+    nav a { color: var(--muted); }
+    header a:hover, footer a:hover { text-decoration: underline; }
+    .opening { padding: clamp(2rem, 6vw, 4rem) 0 2.4rem; }
+    .eyebrow { color: var(--blue); font-size: .78rem; letter-spacing: .105em; text-transform: uppercase; font-weight: 700; }
+    h1, h2, h3 { text-wrap: balance; }
+    h1 { font: 400 clamp(2.25rem, 5.7vw, 3.8rem)/1.12 var(--serif); letter-spacing: -.035em; margin: .7rem 0 .65rem; }
+    .byline { color: var(--muted); }
+    .question { max-width: 45rem; margin-block: 1.7rem 1.4rem; border-left: 3px solid var(--blue);
+      padding: .15rem 0 .15rem 1.35rem; font: 1.25rem/1.48 var(--serif); }
+    .formula { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 2.25rem;
+      font-size: 1.32rem; margin: .8rem 0 .55rem; }
+    math { font-family: "Cambria Math", "STIX Two Math", math; }
+    .summary { max-width: 53rem; }
+    .actions { margin-top: 1.35rem; font-size: .94rem; }
+    .primary { background: var(--blue); color: white; text-decoration: none;
+      border-radius: 4px; padding: .7rem 1.1rem; font-weight: 700; }
+    .primary:hover { background: #183d9b; }
+    .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 7px;
+      padding: clamp(1.2rem, 4vw, 2.5rem); }
+    h2 { font: 400 clamp(1.75rem, 3.4vw, 2.28rem)/1.2 var(--serif); letter-spacing: -.018em; margin-bottom: .5rem; }
+    .hint, .group p, .page, .fine { color: var(--muted); font-size: .92rem; }
+    .group { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 3rem;
+      border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.5rem; }
+    h3 { font-size: 1rem; line-height: 1.45; margin-bottom: .45rem; }
+    .toc { padding-left: 1.85rem; font-variant-numeric: tabular-nums; }
+    .toc li { padding-left: .25rem; }
+    .toc li::marker { color: var(--muted); font-size: .9375rem; }
+    .toc li + li, .notes li + li { margin-top: .55rem; }
+    .toc a, .references, .notes li { display: flex; align-items: baseline; justify-content: space-between; gap: .85rem; }
+    .toc a, .references, .notes a { text-decoration: none; }
+    .toc a:hover, .references:hover, .notes a:hover { text-decoration: underline; }
+    .references { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.2rem; font-weight: 700; }
+    .page { white-space: nowrap; font-weight: 400; font-variant-numeric: tabular-nums; }
+    .supplement { margin-top: 2.5rem; }
+    .supplement > p { max-width: 52rem; }
+    .downloads { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; margin-top: 1.1rem; }
+    .downloads a { font-weight: 700; }
+    .notes { list-style: none; padding: 0; margin-block: 1.2rem 1.5rem; }
+    .notes li { border-bottom: 1px solid var(--line); padding-bottom: .58rem; }
+    .fine { max-width: 53rem; }
+    #notes { margin-bottom: 2.8rem; }
+    footer { border-top: 1px solid var(--line); }
+    code { font-size: .95em; }
+    .notes .tools { display: flex; gap: 1.1rem; white-space: nowrap; align-items: baseline; font-size: .91rem; }
+    .notes .paper-name { min-width: 0; }
+    .fine code { overflow-wrap: anywhere; }
+    .record-heading { margin: 1.8rem 0 .7rem; font-family: var(--serif); font-size: 1.4rem; font-weight: 400; }
+    .notes li:target { background: #e6efff; }
+    .jump { margin: 1.3rem 0 0; font-size: .93rem; }
+    .jump a { display: inline-block; text-decoration: none; margin-right: 1rem; }
+    .jump a:hover { text-decoration: underline; }
+    .group h3 { font-size: 1.05rem; }
+    .fine { text-wrap: pretty; }
+    .supplement h2 { margin-bottom: .7rem; }
+    .part-tag { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; display: block; color: var(--muted); margin-bottom: .35rem; }
+    @media (max-width: 740px) {
+      .container { width: calc(100% - 32px); }
+      .group { grid-template-columns: 1fr; gap: .9rem; }
+      header, footer { padding-block: 1.05rem; gap: .45rem .9rem; }
+      nav, .actions { gap: .8rem 1.1rem; }
+      .formula { font-size: 1.28rem; }
+      .question { padding-left: .95rem; font-size: 1.17rem; }
+      .paper { padding: 1.35rem 1rem; }
+      .toc { padding-left: 1.45rem; }
+      .toc a, .notes li { gap: .65rem; }
+    }
+    @media (max-width: 580px) {
+      .notes li { flex-direction: column; gap: .2rem; padding-bottom: .78rem; }
+      .notes .tools { flex-wrap: wrap; gap: .28rem 1rem; }
+      .downloads { gap: .45rem 1.1rem; }
+      .actions { align-items: flex-start; }
+      h1 { font-size: clamp(2rem, 9vw, 2.9rem); }
+      nav { gap: .6rem 1rem; }
+      .toc li + li { margin-top: .8rem; }
+    }
+    @media print {
+      body { background: white; color: #111; }
+      .container { width: 100%; }
+      header, footer, .actions, .skip, .jump { display: none; }
+      .group, .notes li { break-inside: avoid; }
+      .paper { padding: 0; border: 0; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to the monograph</a>
+  <header class="container">
+    <a class="name" href="/#riemann-embeddings">Zhijian Chen <span lang="zh-Hans">陈智健</span></a>
+    <nav aria-label="Monograph">
+      <a href="#chapters">Contents</a>
+      <a href="#source">Source</a>
+      <a href="#notes">Research records</a>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    <section class="opening" aria-labelledby="title">
+      <p class="eyebrow">Research monograph</p>
+      <h1 id="title">Proper holomorphic embeddings of open Riemann surfaces in the affine plane</h1>
+      <p class="byline">Zhijian Chen &nbsp;·&nbsp; 9 parts &nbsp;·&nbsp; 36 sections &nbsp;·&nbsp; 154 pages</p>
+      <div class="actions">
+        <a class="primary" href="/papers/riemann-embeddings.pdf" type="application/pdf">Read the monograph</a>
+        <a href="monograph-source.zip" type="application/zip" download>LaTeX source</a>
+        <a href="riemann-embeddings.zip" type="application/zip" download>Complete archive</a>
+        <a href="https://github.com/chen-zhijian/riemann-embeddings">GitHub repository</a>
+      </div>
+      <p class="question">Does every open Riemann surface, with its given complex structure, admit a proper holomorphic embedding into&nbsp;<math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="complex two-space"><msup><mi>ℂ</mi><mn>2</mn></msup></math>?</p>
+      <div class="summary">
+        <p><strong>The general question remains open.</strong> A proper embedding must separate points and tangent vectors while taking every divergent sequence out of every compact set. The book studies how these requirements interact when one of the two coordinate functions is prescribed.</p>
+        <p>One construction allows additional punctures. Given any dense subset <i>Q</i> of the surface <i>X</i> and any closed discrete subset <i>A</i> of <i>X</i> contained in <i>Q</i>, one can choose a closed discrete set <i>P</i> in <i>X</i> with</p>
+        <div class="formula">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="A is contained in P, which is contained in Q">
+            <mi>A</mi><mo>⊆</mo><mi>P</mi><mo>⊆</mo><mi>Q</mi><mo>,</mo>
+          </math>
+          <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="X minus P embeds properly and holomorphically into complex two-space">
+            <mi>X</mi><mo>∖</mo><mi>P</mi><mo>↪</mo><msup><mi>ℂ</mi><mn>2</mn></msup><mo>.</mo>
+          </math>
+        </div>
+        <p>The arrow denotes a proper holomorphic embedding. The construction chooses <i>P</i> and may need to delete points even when <i>A</i> is empty. Other parts give conditions for prescribed punctures and restrictions on possible projections at isolated ends.</p>
+      </div>
+    </section>
+    <section id="chapters" class="paper" aria-labelledby="contents-title">
+      <h2 id="contents-title">Guide to the monograph</h2>
+      <p class="hint">Each section opens at its first page in the PDF. The PDF bookmarks also list subsections.</p>
+      <p class="jump"><a href="#introduction">Introduction</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#part-3">Part 3</a><a href="#part-4">Part 4</a><a href="#part-5">Part 5</a><a href="#part-6">Part 6</a><a href="#part-7">Part 7</a><a href="#part-8">Part 8</a><a href="#part-9">Part 9</a><a href="#references">References</a></p>
+      <section id="introduction" class="group" aria-labelledby="introduction-heading">
+        <div>
+          <h3 id="introduction-heading"><span class="part-tag">Introduction</span>The problem and its history</h3>
+          <p>Definitions, the main statements and the history of the problem for a fixed conformal structure.</p>
+        </div>
+        <ol class="toc" start="1">
+          <li><a href="proper-holomorphic-embeddings.pdf#page=2" type="application/pdf"><span>Introduction and main results</span> <span class="page">p. 2</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=6" type="application/pdf"><span>Historical development and the scope of the results</span> <span class="page">p. 6</span></a></li>
+        </ol>
+      </section>
+      <section id="part-1" class="group" aria-labelledby="part-1-heading">
+        <div>
+          <h3 id="part-1-heading"><span class="part-tag">Part 1</span>Projections and proper embeddings</h3>
+          <p>An immersion is modified along selected fibers. For a fixed projection the problem splits into separation on finite pieces and escape on the whole surface.</p>
+        </div>
+        <ol class="toc" start="3">
+          <li><a href="proper-holomorphic-embeddings.pdf#page=11" type="application/pdf"><span>A holomorphic projection on an exhaustion</span> <span class="page">p. 11</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=13" type="application/pdf"><span>Proper embeddings after discrete deletions</span> <span class="page">p. 13</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=16" type="application/pdf"><span>Lifts of an almost proper function</span> <span class="page">p. 16</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=21" type="application/pdf"><span>Boundary orders and real differentials</span> <span class="page">p. 21</span></a></li>
+        </ol>
+      </section>
+      <section id="part-2" class="group" aria-labelledby="part-2-heading">
+        <div>
+          <h3 id="part-2-heading"><span class="part-tag">Part 2</span>Compact bordered surfaces and inner functions</h3>
+          <p>An equivalence for a prescribed bordered surface relates compact embeddability to pairs of inner functions and a nodal model of the double.</p>
+        </div>
+        <ol class="toc" start="7">
+          <li><a href="proper-holomorphic-embeddings.pdf#page=27" type="application/pdf"><span>Inner functions and nodes on the boundary torus</span> <span class="page">p. 27</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=33" type="application/pdf"><span>An inner coordinate without changing the surface</span> <span class="page">p. 33</span></a></li>
+        </ol>
+      </section>
+      <section id="part-3" class="group" aria-labelledby="part-3-heading">
+        <div>
+          <h3 id="part-3-heading"><span class="part-tag">Part 3</span>Domains with infinitely many complementary components</h3>
+          <p>Properness and interpolation for accumulating holes depend on an initial embedding after filling all but finitely many holes.</p>
+        </div>
+        <ol class="toc" start="9">
+          <li><a href="proper-holomorphic-embeddings.pdf#page=40" type="application/pdf"><span>Automorphisms and polynomial convexity</span> <span class="page">p. 40</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=43" type="application/pdf"><span>Domains with accumulating complementary components</span> <span class="page">p. 43</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=49" type="application/pdf"><span>Discrete interpolation and properness</span> <span class="page">p. 49</span></a></li>
+        </ol>
+      </section>
+      <section id="part-4" class="group" aria-labelledby="part-4-heading">
+        <div>
+          <h3 id="part-4-heading"><span class="part-tag">Part 4</span>Prescribed punctures on finite covers of the disc</h3>
+          <p>A logarithmic energy condition tests escape under a change of planar coordinate. It also gives embeddings for specified punctures on certain finite covers.</p>
+        </div>
+        <ol class="toc" start="12">
+          <li><a href="proper-holomorphic-embeddings.pdf#page=51" type="application/pdf"><span>Logarithmic energy of prescribed punctures</span> <span class="page">p. 51</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=54" type="application/pdf"><span>Branched covers of slit domains</span> <span class="page">p. 54</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=58" type="application/pdf"><span>Displacing the lifted rays and inserting the poles</span> <span class="page">p. 58</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=61" type="application/pdf"><span>Arbitrary fiber patterns near polar boundary sets</span> <span class="page">p. 61</span></a></li>
+        </ol>
+      </section>
+      <section id="part-5" class="group" aria-labelledby="part-5-heading">
+        <div>
+          <h3 id="part-5-heading"><span class="part-tag">Part 5</span>Finite projections and their limits</h3>
+          <p>Degenerating configurations of sheets lead to restrictions on valence and growth for a compact surface with one puncture.</p>
+        </div>
+        <ol class="toc" start="16">
+          <li><a href="proper-holomorphic-embeddings.pdf#page=67" type="application/pdf"><span>Meromorphic projections and the canonical divisor</span> <span class="page">p. 67</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=70" type="application/pdf"><span>Projection over a long annulus</span> <span class="page">p. 70</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=75" type="application/pdf"><span>Limits of finite projections</span> <span class="page">p. 75</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=79" type="application/pdf"><span>Bounded valence on a punctured compact curve</span> <span class="page">p. 79</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=82" type="application/pdf"><span>Growth of a coordinate at a puncture</span> <span class="page">p. 82</span></a></li>
+        </ol>
+      </section>
+      <section id="part-6" class="group" aria-labelledby="part-6-heading">
+        <div>
+          <h3 id="part-6-heading"><span class="part-tag">Part 6</span>Covering chains on a pointed curve</h3>
+          <p>Maps to varying targets give criteria for factoring through a sequence of coverings, subject to the allowed types of maps.</p>
+        </div>
+        <ol class="toc" start="21">
+          <li><a href="proper-holomorphic-embeddings.pdf#page=88" type="application/pdf"><span>Holomorphic maps to varying open surfaces</span> <span class="page">p. 88</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=92" type="application/pdf"><span>Classification of covering chains</span> <span class="page">p. 92</span></a></li>
+        </ol>
+      </section>
+      <section id="part-7" class="group" aria-labelledby="part-7-heading">
+        <div>
+          <h3 id="part-7-heading"><span class="part-tag">Part 7</span>Algebraic relations at an isolated end</h3>
+          <p>An algebraic relation over the field of local meromorphic functions leads to a rational function of the two coordinates.</p>
+        </div>
+        <ol class="toc" start="23">
+          <li><a href="proper-holomorphic-embeddings.pdf#page=97" type="application/pdf"><span>Stable pointed curves and sections</span> <span class="page">p. 97</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=98" type="application/pdf"><span>Rational functions of the plane coordinates</span> <span class="page">p. 98</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=104" type="application/pdf"><span>Algebraic dependence over the local field</span> <span class="page">p. 104</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=111" type="application/pdf"><span>From the normalized family to a pencil</span> <span class="page">p. 111</span></a></li>
+        </ol>
+      </section>
+      <section id="part-8" class="group" aria-labelledby="part-8-heading">
+        <div>
+          <h3 id="part-8-heading"><span class="part-tag">Part 8</span>Finite order at an isolated end</h3>
+          <p>The local form or ramification of one finite-order coordinate can force both coordinates to become meromorphic after a plane automorphism.</p>
+        </div>
+        <ol class="toc" start="27">
+          <li><a href="proper-holomorphic-embeddings.pdf#page=114" type="application/pdf"><span>Finite-order coordinates and ramification</span> <span class="page">p. 114</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=119" type="application/pdf"><span>An omitted value and the cylinder</span> <span class="page">p. 119</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=121" type="application/pdf"><span>Descent through a Laurent polynomial</span> <span class="page">p. 121</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=123" type="application/pdf"><span>A coordinate with no critical points</span> <span class="page">p. 123</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=126" type="application/pdf"><span>Comparison of inverse branches</span> <span class="page">p. 126</span></a></li>
+        </ol>
+      </section>
+      <section id="part-9" class="group" aria-labelledby="part-9-heading">
+        <div>
+          <h3 id="part-9-heading"><span class="part-tag">Part 9</span>Accumulating punctures and directions at infinity</h3>
+          <p>The final part counts directions at individual meromorphic ends and examines how punctures can accumulate under limits of embeddings.</p>
+        </div>
+        <ol class="toc" start="32">
+          <li><a href="proper-holomorphic-embeddings.pdf#page=131" type="application/pdf"><span>Directions at meromorphic ends</span> <span class="page">p. 131</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=135" type="application/pdf"><span>Sparse punctures and limiting values</span> <span class="page">p. 135</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=138" type="application/pdf"><span>Interlaced sequences of punctures</span> <span class="page">p. 138</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=140" type="application/pdf"><span>Rational pencils on sparsely punctured surfaces</span> <span class="page">p. 140</span></a></li>
+          <li><a href="proper-holomorphic-embeddings.pdf#page=145" type="application/pdf"><span>Limits of embeddings with finitely many punctures</span> <span class="page">p. 145</span></a></li>
+        </ol>
+      </section>
+      <a class="references" id="references" href="proper-holomorphic-embeddings.pdf#page=151" type="application/pdf"><span>References · 109 entries</span> <span class="page">p. 151</span></a>
+    </section>
+    <section id="source" class="supplement" aria-labelledby="source-title">
+      <h2 id="source-title">Source and verification</h2>
+      <p>The source package includes all 32 TeX files, the bibliography, the build script and two PDF checks. With Python and Tectonic installed, run <code>python monograph/build.py</code> from the extracted <code>riemann-embeddings</code> directory. Instructions for rebuilding the edition and checking the printed references are in the <a href="https://github.com/chen-zhijian/riemann-embeddings/blob/main/monograph/README.md">build guide</a>.</p>
+      <div class="downloads">
+        <a href="proper-holomorphic-embeddings.pdf" download>PDF (925 KiB)</a>
+        <a href="monograph-source.zip" download>LaTeX project (236 KiB)</a>
+        <a href="references.tex" download>Bibliography (TeX)</a>
+        <a href="SHA256SUMS.txt">Checksums</a>
+      </div>
+      <h3 class="record-heading">Mathematical review</h3>
+      <p>This work was prepared with AI assistance. The arguments have undergone internal review and await independent scrutiny. No priority claim is made. The <a href="https://github.com/chen-zhijian/riemann-embeddings/blob/main/verification/mathematical-review.md">proof guide</a> records dependencies and limitations. The <a href="https://github.com/chen-zhijian/riemann-embeddings/blob/main/verification/sources-and-attribution.md">source comparisons</a> distinguish the assertions of the manuscript from earlier results.</p>
+      <p class="fine">The bibliography links to publisher pages, repositories and institutional copies. Some publishers require a subscription. The author’s copy of reference 61, David Harbater’s <cite>Riemann’s existence theorem</cite>, can reject automated downloads. The printed citation is in <cite>The Legacy of Bernhard Riemann after One Hundred and Fifty Years</cite>, vol. I, pp. 275–286.</p>
+    </section>
+    <section id="notes" class="supplement" aria-labelledby="notes-title">
+      <h2 id="notes-title">Research records</h2>
+      <p>These working drafts preserve earlier proofs and formulations. Use the monograph for the revised statements. The complete archive contains the finished edition, both original notes, the original index, 23 pairs of PDFs and TeX sources, the earlier consolidated draft and the review materials.</p>
+      <div class="downloads">
+        <a href="riemann-embeddings.zip" download>Complete archive (3.81 MiB)</a>
+        <a href="https://github.com/chen-zhijian/riemann-embeddings/tree/main/records">Guide to the drafts</a>
+        <a href="https://github.com/chen-zhijian/riemann-embeddings/blob/main/records/STATUS.md">Original index</a>
+      </div>
+      <h3 class="record-heading">Two research notes</h3>
+      <p class="fine">The PDF reading copies were typeset from the original Markdown. The original text and the TeX for each reading copy are available separately.</p>
+      <ul class="notes">
+        <li>
+          <a class="paper-name" href="notes/01-bounded-valence.pdf" type="application/pdf">A compactness obstruction for projections on an exhaustion</a>
+          <span class="tools"><span class="page">3 pp.</span><a href="notes/01-bounded-valence.md.txt" aria-label="Original Markdown for A compactness obstruction for projections on an exhaustion" download="01-bounded-valence.md">Markdown</a><a href="notes/01-bounded-valence.tex" aria-label="Reading copy source for A compactness obstruction for projections on an exhaustion" download>TeX</a></span>
+        </li>
+        <li>
+          <a class="paper-name" href="notes/ambient-projections.pdf" type="application/pdf">A restriction on keeping all unassigned vertical lines clear</a>
+          <span class="tools"><span class="page">1 p.</span><a href="notes/ambient-projections.md.txt" aria-label="Original Markdown for A restriction on keeping all unassigned vertical lines clear" download="ambient-projections.md">Markdown</a><a href="notes/ambient-projections.tex" aria-label="Reading copy source for A restriction on keeping all unassigned vertical lines clear" download>TeX</a></span>
+        </li>
+      </ul>
+      <h3 class="record-heading">Working drafts</h3>
+      <p class="fine">Titles open the original PDFs. The section links point to the corresponding part of the monograph.</p>
+      <ul class="notes">
+        <li id="draft-discrete-deletions">
+          <a class="paper-name" href="drafts/discrete-deletions.pdf" type="application/pdf">Proper plane embeddings after discrete deletions</a>
+          <span class="tools"><span class="page">8 pp.</span><a href="drafts/discrete-deletions.tex" aria-label="TeX for Proper plane embeddings after discrete deletions" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=11" aria-label="Monograph sections 3–4 for Proper plane embeddings after discrete deletions">§§ 3–4</a></span>
+        </li>
+        <li id="draft-infinite-projections">
+          <a class="paper-name" href="drafts/infinite-projections.pdf" type="application/pdf">Compactness for infinite holomorphic projections</a>
+          <span class="tools"><span class="page">9 pp.</span><a href="drafts/infinite-projections.tex" aria-label="TeX for Compactness for infinite holomorphic projections" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=16" aria-label="Monograph sections 5 for Compactness for infinite holomorphic projections">§ 5</a></span>
+        </li>
+        <li id="draft-boundary-braids">
+          <a class="paper-name" href="drafts/boundary-braids.pdf" type="application/pdf">A boundary braid test for holomorphic lifts</a>
+          <span class="tools"><span class="page">7 pp.</span><a href="drafts/boundary-braids.tex" aria-label="TeX for A boundary braid test for holomorphic lifts" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=21" aria-label="Monograph sections 6 for A boundary braid test for holomorphic lifts">§ 6</a></span>
+        </li>
+        <li id="draft-inner-pairs">
+          <a class="paper-name" href="drafts/inner-pairs.pdf" type="application/pdf">Inner functions and crossings on the boundary torus</a>
+          <span class="tools"><span class="page">9 pp.</span><a href="drafts/inner-pairs.tex" aria-label="TeX for Inner functions and crossings on the boundary torus" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=27" aria-label="Monograph sections 7 for Inner functions and crossings on the boundary torus">§ 7</a></span>
+        </li>
+        <li id="draft-one-inner-coordinate">
+          <a class="paper-name" href="drafts/one-inner-coordinate.pdf" type="application/pdf">An inner coordinate on the prescribed bordered surface</a>
+          <span class="tools"><span class="page">8 pp.</span><a href="drafts/one-inner-coordinate.tex" aria-label="TeX for An inner coordinate on the prescribed bordered surface" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=33" aria-label="Monograph sections 8 for An inner coordinate on the prescribed bordered surface">§ 8</a></span>
+        </li>
+        <li id="draft-accumulating-holes">
+          <a class="paper-name" href="drafts/accumulating-holes.pdf" type="application/pdf">Proper embeddings with accumulating complementary components</a>
+          <span class="tools"><span class="page">13 pp.</span><a href="drafts/accumulating-holes.tex" aria-label="TeX for Proper embeddings with accumulating complementary components" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=40" aria-label="Monograph sections 9–11 for Proper embeddings with accumulating complementary components">§§ 9–11</a></span>
+        </li>
+        <li id="draft-disc-sequences">
+          <a class="paper-name" href="drafts/disc-sequences.pdf" type="application/pdf">A logarithmic energy test for punctured discs</a>
+          <span class="tools"><span class="page">8 pp.</span><a href="drafts/disc-sequences.tex" aria-label="TeX for A logarithmic energy test for punctured discs" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=51" aria-label="Monograph sections 12 for A logarithmic energy test for punctured discs">§ 12</a></span>
+        </li>
+        <li id="draft-slit-covers">
+          <a class="paper-name" href="drafts/slit-covers.pdf" type="application/pdf">Branched coverings of slit domains and prescribed punctures</a>
+          <span class="tools"><span class="page">9 pp.</span><a href="drafts/slit-covers.tex" aria-label="TeX for Branched coverings of slit domains and prescribed punctures" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=54" aria-label="Monograph sections 13–14 for Branched coverings of slit domains and prescribed punctures">§§ 13–14</a></span>
+        </li>
+        <li id="draft-polar-punctures">
+          <a class="paper-name" href="drafts/polar-punctures.pdf" type="application/pdf">Prescribed punctures accumulating on a polar boundary set</a>
+          <span class="tools"><span class="page">10 pp.</span><a href="drafts/polar-punctures.tex" aria-label="TeX for Prescribed punctures accumulating on a polar boundary set" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=61" aria-label="Monograph sections 15 for Prescribed punctures accumulating on a polar boundary set">§ 15</a></span>
+        </li>
+        <li id="draft-projections">
+          <a class="paper-name" href="drafts/projections.pdf" type="application/pdf">Bounded valence and the plane embedding problem for open Riemann surfaces</a>
+          <span class="tools"><span class="page">14 pp.</span><a href="drafts/projections.tex" aria-label="TeX for Bounded valence and the plane embedding problem for open Riemann surfaces" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=67" aria-label="Monograph sections 16–19 for Bounded valence and the plane embedding problem for open Riemann surfaces">§§ 16–19</a></span>
+        </li>
+        <li id="draft-long-collars">
+          <a class="paper-name" href="drafts/long-collars.pdf" type="application/pdf">Long annular collars and small growth in the plane embedding problem</a>
+          <span class="tools"><span class="page">12 pp.</span><a href="drafts/long-collars.tex" aria-label="TeX for Long annular collars and small growth in the plane embedding problem" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=70" aria-label="Monograph sections 17, 20 for Long annular collars and small growth in the plane embedding problem">§§ 17, 20</a></span>
+        </li>
+        <li id="draft-regular-towers">
+          <a class="paper-name" href="drafts/regular-towers.pdf" type="application/pdf">A restriction on arbitrarily long chains of covers</a>
+          <span class="tools"><span class="page">6 pp.</span><a href="drafts/regular-towers.tex" aria-label="TeX for A restriction on arbitrarily long chains of covers" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=88" aria-label="Monograph sections 21 for A restriction on arbitrarily long chains of covers">§ 21</a></span>
+        </li>
+        <li id="draft-chain-classification">
+          <a class="paper-name" href="drafts/chain-classification.pdf" type="application/pdf">Which pointed compact surfaces occur in chains of covers?</a>
+          <span class="tools"><span class="page">8 pp.</span><a href="drafts/chain-classification.tex" aria-label="TeX for Which pointed compact surfaces occur in chains of covers?" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=92" aria-label="Monograph sections 22 for Which pointed compact surfaces occur in chains of covers?">§ 22</a></span>
+        </li>
+        <li id="draft-rational-pencils">
+          <a class="paper-name" href="drafts/rational-pencils.pdf" type="application/pdf">Rational functions on a once-punctured curve</a>
+          <span class="tools"><span class="page">8 pp.</span><a href="drafts/rational-pencils.tex" aria-label="TeX for Rational functions on a once-punctured curve" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=97" aria-label="Monograph sections 23–24 for Rational functions on a once-punctured curve">§§ 23–24</a></span>
+        </li>
+        <li id="draft-isolated-ends">
+          <a class="paper-name" href="drafts/isolated-ends.pdf" type="application/pdf">Algebraic dependence at an isolated end</a>
+          <span class="tools"><span class="page">9 pp.</span><a href="drafts/isolated-ends.tex" aria-label="TeX for Algebraic dependence at an isolated end" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=104" aria-label="Monograph sections 25–26 for Algebraic dependence at an isolated end">§§ 25–26</a></span>
+        </li>
+        <li id="draft-one-exponential">
+          <a class="paper-name" href="drafts/one-exponential.pdf" type="application/pdf">Algebraization with one common exponential</a>
+          <span class="tools"><span class="page">9 pp.</span><a href="drafts/one-exponential.tex" aria-label="TeX for Algebraization with one common exponential" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=104" aria-label="Monograph sections 25–26 for Algebraization with one common exponential">§§ 25–26</a></span>
+        </li>
+        <li id="draft-exceptional-value">
+          <a class="paper-name" href="drafts/exceptional-value.pdf" type="application/pdf">A finite-order coordinate with an exceptional value</a>
+          <span class="tools"><span class="page">7 pp.</span><a href="drafts/exceptional-value.tex" aria-label="TeX for A finite-order coordinate with an exceptional value" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=114" aria-label="Monograph sections 27–28 for A finite-order coordinate with an exceptional value">§§ 27–28</a></span>
+        </li>
+        <li id="draft-ramified-values">
+          <a class="paper-name" href="drafts/ramified-values.pdf" type="application/pdf">Two ramified values at a properly embedded end</a>
+          <span class="tools"><span class="page">6 pp.</span><a href="drafts/ramified-values.tex" aria-label="TeX for Two ramified values at a properly embedded end" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=114" aria-label="Monograph sections 27–29 for Two ramified values at a properly embedded end">§§ 27–29</a></span>
+        </li>
+        <li id="draft-unramified-ends">
+          <a class="paper-name" href="drafts/unramified-ends.pdf" type="application/pdf">Finite order and a coordinate unramified near the end</a>
+          <span class="tools"><span class="page">9 pp.</span><a href="drafts/unramified-ends.tex" aria-label="TeX for Finite order and a coordinate unramified near the end" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=123" aria-label="Monograph sections 30–31 for Finite order and a coordinate unramified near the end">§§ 30–31</a></span>
+        </li>
+        <li id="draft-end-directions">
+          <a class="paper-name" href="drafts/end-directions.pdf" type="application/pdf">A sharp three-direction bound at infinity</a>
+          <span class="tools"><span class="page">8 pp.</span><a href="drafts/end-directions.tex" aria-label="TeX for A sharp three-direction bound at infinity" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=131" aria-label="Monograph sections 32–33 for A sharp three-direction bound at infinity">§§ 32–33</a></span>
+        </li>
+        <li id="draft-three-ends">
+          <a class="paper-name" href="drafts/three-ends.pdf" type="application/pdf">Three accumulation points and a projection obstruction</a>
+          <span class="tools"><span class="page">4 pp.</span><a href="drafts/three-ends.tex" aria-label="TeX for Three accumulation points and a projection obstruction" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=138" aria-label="Monograph sections 34 for Three accumulation points and a projection obstruction">§ 34</a></span>
+        </li>
+        <li id="draft-sparse-pencils">
+          <a class="paper-name" href="drafts/sparse-pencils.pdf" type="application/pdf">Rational functions on embeddings with sparse punctures</a>
+          <span class="tools"><span class="page">9 pp.</span><a href="drafts/sparse-pencils.tex" aria-label="TeX for Rational functions on embeddings with sparse punctures" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=140" aria-label="Monograph sections 35 for Rational functions on embeddings with sparse punctures">§ 35</a></span>
+        </li>
+        <li id="draft-limits-at-infinity">
+          <a class="paper-name" href="drafts/limits-at-infinity.pdf" type="application/pdf">Limits of embeddings of finitely punctured compact surfaces</a>
+          <span class="tools"><span class="page">7 pp.</span><a href="drafts/limits-at-infinity.tex" aria-label="TeX for Limits of embeddings of finitely punctured compact surfaces" download>TeX</a><a href="proper-holomorphic-embeddings.pdf#page=145" aria-label="Monograph sections 36 for Limits of embeddings of finitely punctured compact surfaces">§ 36</a></span>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="container">
+    <a href="/#riemann-embeddings">All research projects</a>
+    <a href="https://github.com/chen-zhijian/riemann-embeddings/commit/095b99d9263eba9341e8c869fd78f9c68520d162">Source revision</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

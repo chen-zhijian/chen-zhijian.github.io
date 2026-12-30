@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Three accumulation points and a projection obstruction}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Three accumulation points}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries A projection obstruction at three ends\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent Kutzschebauch and Poloni \cite{kp} prove proper embeddability in $\C^2$ for the sphere with a nonempty countable closed set removed having at most two accumulation points. A two-sheeted projection makes their construction possible. Here we test how far this method extends. The result below is an obstruction to certain coordinates, with no conclusion against existence of a general proper embedding.
+
+\section{A lacunary family of deleted sets}
+
+Let $R$ be a compact connected Riemann surface and let $a_1,\ldots,a_k$ be distinct points, $k\ge3$. Choose disjoint coordinate discs with coordinates $u_i$ vanishing at $a_i$ and containing $|u_i|\le1$. Write $i(n)$ for the periodic word
+\[
+ 1,1,2,2,3,3,\ldots,k,k,\quad 1,1,2,2,\ldots
+\]
+starting at $n=1$. Delete the $a_i$ and the points $p_n$ given by
+\[
+ u_{i(n)}(p_n)=\exp(-n!),\qquad
+ X=R\setminus\big(\{a_1,\ldots,a_k\}\cup\{p_n:n\ge1\}\big).
+\]
+One may replace $n!$ by any strictly increasing positive sequence $L_n$ with $L_{n+1}/L_n\to\infty$. The directions in the local coordinates are immaterial.
+
+\begin{theorem}\label{thm:picard}
+If $(f,g):X\to\C^2$ is a proper holomorphic embedding, then at all but at most two of the $a_i$ the function $f$ takes every complex value with at most one exception infinitely often in every neighbourhood of that point in $X$. In particular $f$ cannot extend meromorphically over the compact surface. This holds for either coordinate after any biholomorphic automorphism of $\C^2$.
+\end{theorem}
+
+\noindent Properness forces a nonconstant first coordinate in the theorem. If it were constant the second would map $X$ biholomorphically onto the line by openness and closedness, impossible for this multiply punctured surface. We will use properness at punctures and injectivity on three sheets. The second coordinate is otherwise unrestricted.
+
+\section{Two elementary facts about sparse annuli}
+
+Put $Y=\PP^1\setminus\{0,1,\infty\}$. Write $v_0,v_1,v_\infty$ for the homology classes of small positive peripheral circles in the respective local coordinates. Then $H_1(Y,\Z)=\Z^2$, any two of the classes form a basis, and $v_0+v_1+v_\infty=0$.
+
+\begin{lemma}\label{lem:short}
+If holomorphic maps $\lambda_j$ into $Y$ are defined on annuli $1/R_j<|t|<R_j$ with $R_j\to\infty$, the spherical diameters of the images of $|t|=1$ tend to zero. Eventually each of these loops represents an integral multiple of a single peripheral class, allowing the zero class.
+\end{lemma}
+\begin{proof}
+Any subsequence has a further subsequence converging spherically on compacta of $\C^*$ by Montel. By Hurwitz the limit is constant or omits all three values. The latter case is constant as well by composing with the exponential and applying Picard. This proves the diameter assertion. A sufficiently small spherical ball contains at most one puncture, proving the assertion about homology.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+If a holomorphic function on $X$ takes two distinct finite values only finitely often near $a_i$, it extends meromorphically across a whole neighbourhood of $a_i$ in $R$.
+\end{lemma}
+\begin{proof}
+Send the two values to $0$ and $1$ by an affine change. Shrink the neighbourhood so they are omitted, and use $t=1/u_i$. The deleted sequence there is $t_j$, with $R_j=|t_j|$ and $\log R_{j+1}/\log R_j\to\infty$. At each $t_j$ the function extends meromorphically by great Picard. Denote this meromorphic extension on the exterior by $H$. All its $0,1,\infty$ points are contained in the list $t_j$.
+
+\heading{Two possible behaviours at a deleted point}
+On the fixed annulus $1/2\le|v|\le2$ consider $H(t_jv)$. Any subsequence admits a further subsequence converging on compacta of $\C\setminus\{0,1\}$ by Montel. A nonconstant limit omits $0,1,\infty$, so it extends meromorphically across the three missing points by Picard. It is a M\"obius permutation of $0,1,\infty$. Indeed a rational map of degree $d$ with three values having in total just three preimages has ramification at least $3(d-1)$, so $d=1$ by Riemann--Hurwitz.
+
+Convergence also holds spherically near $v=1$. Choose one of $0,1,\infty$ different from the limit value there and, after a further subsequence, different from every $H(t_j)$ in that subsequence. Such a choice exists by passing to a subsequence on which the membership of $H(t_j)$ in the three special values is fixed. Send the chosen omitted point to infinity. In that coordinate the functions are holomorphic near $1$ and converge on a small surrounding circle to a function holomorphic inside, so use the maximum principle. This also works for a constant limit.
+
+It follows by compactness that at each sufficiently large index the maps on the fixed annulus are uniformly close either to a constant or to one of the six M\"obius permutations, with errors tending to zero. Call the latter indices transitions. The two alternatives are disjoint for large indices. Along transitions the approximation holds on any fixed compact subannulus of $0<|v|<\infty$, by the same subsequence argument.
+
+\heading{Why transitions cannot recur}
+Suppose there are infinitely many transitions and take large consecutive ones $m<n$. Choose a fixed small $\delta\in(0,1/4)$. On the circle $|t|=R_m/\delta$ the first model is near its value at infinity, a puncture of $Y$. Postcompose $H$ by a permutation sending that value to zero, calling the result $h$. The circle lies in $|h|<1/10$ for sufficiently small $\delta$ and large $m$. The winding there is $-1$ and $\log|h|$ is bounded there in terms of $\delta$ alone. These assertions follow from a simple zero at infinity of the resulting model.
+
+We claim that $h$ stays in $|h|<1/2$ all the way to $|t|=\delta R_n$. The circular mean of $h$ is constant across each pole-free annulus by Laurent expansion. We use this fact only up to a possible first exit from the bounded disc.
+
+On a gap $2R_j\le|t|\le R_{j+1}/2$ between two nontransition annuli, all intermediate circular images have uniformly small spherical diameter as $j\to\infty$. Indeed if a sequence of radii is within a bounded factor of an endpoint, the nontransition model on fixed compact subannuli gives the claim. Otherwise the radii have ratios tending to infinity from both ends and Lemma~\ref{lem:short} applies. The same estimate holds in the gap at a transition end cut off at the factor $1/\delta$ or $\delta$, with an additional upper bound tending to zero as $\delta\to0$. This follows by the same subsequence dichotomy and the six explicit models near zero and infinity. Thus, taking $\delta$ sufficiently small, any circle in the interval from $R_m/\delta$ to $\delta R_n$ meeting $|h|=1/2$ has its entire image in a Euclidean disc of radius $1/10$ about a point of $|h|=1/2$. At a first such radius the mean would have modulus at least $2/5$, although the mean up to that radius is unchanged. This is impossible. A pole could only be reached after such a first exit. Therefore $|h|<1/2$ throughout the interval.
+
+At the last circle the model for transition $n$ must consequently take $0$ to $0$ after the same postcomposition. Its winding there is $+1$ and $\log|h|$ is again bounded in terms of $\delta$. The circular mean of $\log|h|$ as a function of $\log|t|$ has derivative equal to the winding away from zeros, and the derivative jumps up by the zero multiplicities. This follows from the argument principle and differentiation of the mean. Thus the slope is at least $-1$ throughout, and is $+1$ from $\max(R_m/\delta,2R_{n-1})$ to $\delta R_n$, since zeros are confined to the deleted sequence. The increase in the mean is at least
+\[
+ \log R_n-2\log R_{n-1}-O_\delta(1),
+\]
+which tends to infinity. This contradicts the two endpoint bounds.
+
+Finally, with only finitely many transitions, every sufficiently large circle has spherical image of diameter tending uniformly to zero, by the nontransition and gap estimates. Choose one late circle, postcompose by a permutation sending its image into a fixed bounded disc, and use the same first-exit argument at a larger fixed radius in the target. Such a uniform initial bound exists by compactness of the sphere and the option to put any of the three separated special points at infinity. The resulting function is bounded on an exterior annulus, hence extends at infinity. Undoing the permutation proves the lemma.
+\end{proof}
+
+\section{Three sheets and the homology obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:picard}]
+Suppose at least three of the $a_i$ fail the stated conclusion. By Lemma~\ref{lem:two}, $f$ extends meromorphically on neighbourhoods of all three. It must have a pole at each. Indeed if $f$ were bounded there, properness would force $|g|\to\infty$ both at the accumulation point and at all nearby isolated punctures. Then $1/g$ would extend holomorphically, by filling the isolated punctures first and then the centre. Infinitely many zeros accumulating at the centre are impossible.
+
+Relabel the chosen points $a,b,c$ in their cyclic order in the word. The local pole orders are $d_a,d_b,d_c$. Let $M$ be a common multiple. Above $f=t^M$ for $|t|$ large one may choose a holomorphic inverse branch $x_i(t)$ tending to each of the three points. This follows by using a local parameter in which $f$ is exactly the reciprocal $d_i$th power. On each chosen branch put $w_i(t)=g(x_i(t))$. At a deleted $p_n$ nearby, $f$ is finite and regular, so properness forces $g$ to have a pole. Hence $w_i$ is meromorphic on the exterior. For an index of type $i$, its poles from $p_n$ lie on the circle with logarithmic radius
+\begin{equation}\label{eq:ring}
+ \frac1M\log|f(p_n)|=\frac{d_i}{M}\,n!+O(1).
+\end{equation}
+Each such circle contains at least one pole of the chosen branch, since the local parameter is a constant times $t^{-M/d_i}$. Ignoring indices of other types retains the repeated word $a,a,b,b,c,c$. The distinct rings in \eqref{eq:ring} are eventually ordered by index with annular moduli between them tending to infinity.
+
+Form the meromorphic ratio
+\[
+ \lambda(t)=\frac{w_a(t)-w_b(t)}{w_a(t)-w_c(t)} .
+\]
+At a regular argument the three entries are distinct by injectivity, so the ratio avoids $0,1,\infty$. On a ring of type $a$ only $w_a$ has poles and at these points $\lambda$ takes the value $1$ with strictly positive multiplicity, since $w_b,w_c$ are finite and distinct. Types $b,c$ give $0,\infty$, respectively. No additional special values occur.
+
+Take circles at the logarithmic midpoints of the gaps and orient them counterclockwise. The classes of their images in $H_1(Y,\Z)$ are eventually on the three lines $\Z v_0,\Z v_1,\Z v_\infty$ by Lemma~\ref{lem:short}. Moving outward past a ring adds a strictly positive multiple of the corresponding peripheral vector, by the argument principle or the boundary relation on an annulus with small holes cut out. Relabel these vectors $A,B,C$ in ring order, so $A+B+C=0$.
+
+Two consecutive positive $A$-steps staying on the union of these three lines force the starting point to be on $\Z A$. Indeed an affine line parallel to it but distinct meets the union in at most two points, while the two steps give three distinct points. Thus the state just after the two $A$-steps is on $\Z A$ and must be on $\Z B$ to start the two $B$-steps, so it is zero. The two $B$-steps now give a nonzero point of $\Z B$ which cannot start two $C$-steps. This contradiction proves the theorem.
+\end{proof}
+
+\heading{What needs only the ring argument}
+To rule out a meromorphic coordinate on $R$ one can start the preceding proof with that assumption. The longer Lemma~\ref{lem:two} is needed only for the stronger statement about the values taken near the accumulation points.
+
+\section{Embeddable examples with the same number of accumulation points}
+
+For any distinct $a_1,\ldots,a_{k-1}\in\C$ let $a_k=\infty$ and put
+\[
+ f(z)=z+\sum_{i=1}^{k-1}\frac{1}{z-a_i},\qquad
+ G(z)=\left(f(z),\frac{1}{z-e^{f(z)}}\right).
+\]
+Delete all the $a_i$ and the solutions of $z=e^{f(z)}$ elsewhere. This is a countable closed set whose accumulation points are exactly the $a_i$. To see that each occurs, the function $e^{f(z)}/z$ has an essential singularity at each pole, including infinity, and on a small punctured neighbourhood it omits $0$ and $\infty$. It takes $1$ infinitely often by Picard.
+
+The map $G$ is a proper holomorphic embedding on the remaining domain. Its inverse there is the restriction of $(x,y)\mapsto e^x+1/y$, giving both injectivity and immersion. At an isolated removed point the second coordinate diverges, and at an accumulation point the first does. Compactness of the sphere proves properness.
+
+Thus the number of accumulation points by itself does not decide whether a rational first coordinate is possible. In particular the preceding obstruction does \emph{not} rule out a proper embedding with two transcendental coordinates on the lacunary example. No solution of the unrestricted problem is claimed here.
+
+\begin{thebibliography}{9}\small
+\bibitem{kp} F. Kutzschebauch and P.-M. Poloni,
+\href{https://arxiv.org/abs/1811.08157}{Embedding Riemann surfaces with isolated punctures into the complex plane}, Theorem 1.1, Proposition 2.2 and Corollary 2.3.
+\end{thebibliography}
+\end{document}

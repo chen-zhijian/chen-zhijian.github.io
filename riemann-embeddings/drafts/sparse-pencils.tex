@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Rational functions on embeddings with sparse punctures}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Sparse punctures and pencils}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Rational functions on plane embeddings\\[3pt] with sparse punctures\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent The issue here is how much of the compact source can be recovered by rational functions of the coordinates of a proper embedding. The proof uses rescaling in a family of pointed curves. It allows punctures on the rescaled annuli and treats passages through a singular fibre explicitly.
+
+\section{Statement and reductions}
+
+On a compact connected Riemann surface $R$ take distinct centres $a_1,\ldots,a_k$, $k\ge2$, with disjoint coordinate discs and local parameters $u_i$. Let
+\[
+ E=\{a_1,\ldots,a_k\}\cup\{p_n:n\ge1\},\qquad
+ |u_{i(n)}(p_n)|=e^{-L_n},\qquad L_{n+1}/L_n\longrightarrow\infty ,
+\]
+where the positive $L_n$ increase strictly and each label $i$ occurs infinitely often. The directions of the $p_n$ in the discs are arbitrary. Set $X=R\setminus E$.
+
+\begin{theorem}\label{thm:sparse}
+Let $F:X\to\C^2$ be a proper holomorphic embedding. Suppose a rational function of its coordinates restricts to a nonconstant meromorphic function extending to $R$. Then after a polynomial automorphism of $\C^2$, one of the coordinates of $F$ extends meromorphically to $R$.
+\end{theorem}
+
+\begin{corollary}\label{cor:word}
+Suppose $k\ge3$ and the labels repeat the word $1,1,2,2,\ldots,k,k$. For every proper holomorphic embedding $F=(F_1,F_2)$ of $X$ the functions $F_1,F_2$ are algebraically independent and
+\[
+ \C(F_1,F_2)\cap\mathcal M(R)=\C
+\]
+inside the field of meromorphic functions on $X$. This holds also after any biholomorphic automorphism of the plane.
+\end{corollary}
+
+\begin{proof}
+A proper embedded image satisfying a nonzero polynomial equation would coincide with an irreducible affine algebraic curve. Indeed the image is a closed smooth analytic curve of the same dimension, and on the connected smooth locus of an irreducible component its intersection is open and closed. Such a curve has finite topological type, contrary to the infinitely many isolated punctures. Thus the image is Zariski dense. Theorem~\ref{thm:sparse} and the projection obstruction \cite[Theorem~1.1]{three} give the intersection statement. Postcomposition preserves the hypotheses.
+\end{proof}
+
+\noindent This is a conditional restriction. We do not know whether the surfaces in Corollary~\ref{cor:word} admit proper embeddings with the stated transcendence properties.
+
+\subsection*{The primitive pencil}
+
+Let $H\in\C(z,w)$ be the given rational function. As in \cite[Section~2]{pencil}, take the relative algebraic closure of $\C(H)$ in $\C(z,w)$. It is a finite extension of $\C(H)$, equal to $\C(h)$ since its curve is dominated by a general line and is rational. Thus $H=Q(h)$ for a finite rational map $Q$ and $h=A/B$ with $A,B$ relatively prime. The general fibre of $h$ on the plane minus its finite base locus is smooth and geometrically integral. The function
+\[
+ f=h(F)
+\]
+extends meromorphically to $R$. Indeed near each point use a small target disc about the extended value of $H(F)$, whose inverse under $Q$ is a union of small disjoint neighbourhoods of a finite fibre. The complementary source disc minus its countable deleted set is connected. Thus the lift stays in one such neighbourhood, and bounded holomorphic extension in a chart follows by removability of countable closed sets. At base points use meromorphic continuation along the source. There are at most finitely many of these by injectivity.
+
+Over an open subset of the base sphere with finite complement we have a smooth family of affine curves with smooth projective compactification and a finite unramified collection of omitted points, called marks. This follows by spreading out the smooth projective model of the generic curve and its missing points. Put $\gamma$ equal to the genus of the compact fibre and $b$ equal to the number of geometric marks. We have $b\ge1$. The affine fibre includes the deletion of any plane base points. Its generic coordinate ring over $K=\C(h)$ is the localization
+\begin{equation}\label{eq:ring}
+ S^{-1}\C[z,w],\qquad S=\langle B,\ A-cB\ (c\in\C)\rangle .
+\end{equation}
+In particular it is factorial.
+
+\heading{A restriction in genus zero}
+When $\gamma=0$ the projective generic curve is $\PP^1_K$. One may use its anticanonical conic model and solve the ternary quadratic over $\C(h)$ by substituting polynomials in $h$ of large degree $N$. There are at most $2N+O(1)$ homogeneous scalar equations in $3N+3$ coefficients, hence a nonzero solution by projective dimension. The Picard group of the affine curve is $\Z$ modulo the degrees of the deleted closed points, by the divisor sequence. Factoriality makes this group zero. In particular, if $b>1$ the geometric marks cannot form one orbit under local monodromy, since even global transitivity would give just one closed point of degree $b$. For $b=2$ both points are rational over $K$.
+
+\section{A hyperbolic fibre cannot occur}\label{sec:hyp}
+
+Assume $2\gamma-2+b>0$. Fix a centre $a_i$. Restrict to a small punctured disc about it, pull the family back by $f$ and discard finitely many initial punctures by shrinking the disc. In the punctured disc the completed family is smooth and its marks are distinct. The image of $F$ gives a section avoiding the marks wherever defined.
+
+\heading{Filling each isolated puncture}
+At an isolated deleted point the section extends to a mark. We spell out the normality argument, which will be used also at the centre. On annuli rescaled multiplicatively about this point, the maps are normal in the projective total space on compact subsets of $\C^*$. Otherwise one obtains a nonconstant entire limit in the fibre, avoiding the marks by Hurwitz. This is impossible for the hyperbolic punctured fibre. The same reasoning for limits on $\C^*$, using its exponential covering, gives constant limits. Hence the images of small circles have diameter tending to zero. This implies extension. Choose a cluster point, a coordinate neighbourhood with the family represented in a ball about zero, and a small circle with image very near zero. A first smaller circle reaching a fixed sufficiently small positive radius would have small diameter and hence its coordinate mean would have norm close to that radius. The mean is constant up to this first exit by Laurent expansion, a contradiction. The section therefore stays in the chart and extends by bounded removability. Its value must be a mark since otherwise $F$ would stay bounded, violating properness.
+
+For the rescaling implication used here, a failure of normality for maps into a relatively compact part of a projective family yields unbounded derivatives in a projective metric on some smaller disc. Maximize the derivative times the distance to the boundary on the closed larger disc and rescale by the reciprocal of the derivative at the maximizing point. On discs of radii tending to infinity the derivatives are then bounded by two, with value one at the centre. A subsequential holomorphic limit is nonconstant. All applications below have base coordinate tending uniformly to the central value on compact subsets.
+
+\subsection*{The stable pointed family}
+
+After a finite power change $u_i=v^M$ label the marks and take stable reduction \cite[Theorems~5.5.1, 5.5.16 and Proposition~5.5.13]{alper}. A finite base change of discs can be written this way in suitable coordinates. Equivalently choose a local algebraic parameter at $a_i$ initially, which changes the logarithmic radii by $O(1)$, and take the cyclic power cover in that parameter after passing to a common multiple of local degrees. Stable models remain stable on further base change. Uniqueness of the stable model gives the action of the deck group, with the corresponding permutation of the marks. In fact the pullback by each deck element, with its labels permuted back, is canonically isomorphic on the punctured base and this isomorphism extends uniquely, giving the group law.
+
+Denote the resulting family by $\mathcal C$ over a disc, its central fibre by $C_0$ and the section by $\sigma$, now holomorphic on the punctured disc. Each normalized component of $C_0$ with its \emph{special points} removed is hyperbolic. These points are the marks and the preimages of nodes. At a node we have analytic coordinates
+\begin{equation}\label{eq:node}
+ xy=v^e,\qquad e\ge1
+\end{equation}
+after absorbing a unit. A mark has a local equation $x=0$ in a smooth chart over the base. The section is equivariant and meets the marked sections exactly at the lifted deleted points. For the rest of this section write $z=1/v$ and denote by $z_j\mu_M$ the successive sets of lifted punctures, where $\mu_M$ is the group of $M$th roots of unity. We use $R_j=|z_j|$, with $\log R_{j+1}/\log R_j\to\infty$, and write $\sigma(z)$ for the section in this coordinate.
+
+\begin{lemma}\label{lem:limits}
+On compact subsets of $\C^*$, the maps $\xi\mapsto\sigma(z_j\xi)$ are normal in the total space. Every nonconstant limiting map factors through a rational map from $\PP^1$ to a normalized rational component of $C_0$. The inverse images of nodes are confined to $0,\infty$, and those of marks to $0,\infty,\mu_M$. Every point of $\mu_M$ maps to a mark. The limit is equivariant for the action of $\mu_M$.
+\end{lemma}
+
+\begin{proof}
+In a node chart neither $x$ nor $y$ vanishes on a rescaled section. A nonconstant limit cannot meet the node at any ordinary point of the domain of convergence, since Hurwitz would make both coordinates identically zero locally. A limit in the central fibre thus lifts to one normalized component. At a mark the local equation and Hurwitz likewise exclude a hit except at limits of the designated punctures. A nonconstant entire limit from further derivative rescaling meets special points at most at one source point, since the $M$ designated points are separated on the fixed scale. The complement of at most one point of $\C$ is covered by $\C$, so this contradicts hyperbolicity. This proves normality including at $\mu_M$.
+
+The two omitted source points $0,\infty$ are removable for a nonconstant limit as a map to the compact normalized component, by the big Picard theorem for a punctured hyperbolic curve. Alternatively use the small-circle normality and first-exit proof above on that fixed component. The component must be rational by Riemann--Hurwitz. The assertions at $\mu_M$ hold by convergence of the marked values, and equivariance passes to the limit.
+\end{proof}
+
+\subsection*{Finitely many limiting maps}
+
+Write $d$ for the degree of a nonconstant limit and $b_0$ for the number of special points on its normalized component. Since each special point has a preimage, Riemann--Hurwitz gives
+\[
+ (b_0-2)d\le M,\qquad b_0\ge3.
+\]
+Indeed ramification over these points is at least $b_0 d-(M+2)$. There are only finitely many possible nonconstant limits. After sending three special points to $0,1,\infty$, the zero and pole divisors come from a finite list, and a point mapping to one fixes the scalar. In particular the maps and all local orders at their two ends range over finite lists.
+
+On $1/2\le|\xi|\le2$ the rescaled maps therefore approach either constants or this finite list. Call an index a transition if its rescaled map is closer to the list of nonconstant limits than to the set of constants, in a fixed metric on the compact portion of the total space. If the list is empty there are no transitions. For all large transition indices the assigned model is unambiguous, and approximation holds on any fixed compact subannulus of $\C^*$ by normality. For the other large indices the diameters on such subannuli tend to zero. At radii whose ratios to all the $R_j$ tend to zero or infinity uniformly in the sense $\min_j|\log(r/R_j)|\to\infty$, rescaling gives constant limits on $\C^*$ by the same proof as Lemma~\ref{lem:limits}, now with no marked hits. 
+
+\subsection*{What happens between transitions}
+
+Assume there are infinitely many transitions. Take consecutive large ones $a<b$. Fix a small $\delta>0$ and use the intervening annulus
+\begin{equation}\label{eq:between}
+ R_a/\delta\le |z|\le\delta R_b .
+\end{equation}
+The images of all its circles have uniformly small diameter, with the bound tending to zero as $\delta\to0$ and the indices tend to infinity. Indeed circles far in ratio from the listed radii have constant rescaling limits. Within bounded ratios use the preceding models, with the only possible nonconstant models being the two end models restricted to $|\xi|\ge1/\delta$ or $|\xi|\le\delta$. More formally, for sequences violating such a bound pass to a subsequence with bounded ratio to some listed radius or with minimum logarithmic distance tending to infinity, and then use the indicated compact convergence.
+
+Consequently the annulus stays in a small neighbourhood of the value of the first model at infinity, by the coordinate-mean first-exit argument. That value must agree with the value of the second model at zero. To see the uniform assertion, take disjoint small chart neighbourhoods of the finitely many possible distinct endpoint values, and choose $\delta$ sufficiently small for all of them. This argument uses the actual holomorphic section across the lifted punctures.
+
+\heading{The common endpoint cannot be a mark}
+In a local chart with the mark $x=0$, let the two endpoint orders be $u,w>0$. The winding of $x\circ\sigma$ on the initial circle is $-u$ and on the final circle it is $w$, by approximation on the fixed end circles of the models. The two circular means of $\log|x\circ\sigma|$ are bounded for fixed $\delta$. Between the circles the slope of that mean in $\log|z|$ increases only at zeros, which can occur only at lifted punctures. Thus the slope is at least $-u$, and is $w$ from $\max(R_a/\delta,2R_{b-1})$ to $\delta R_b$. The increase of the mean is at least
+\[
+ w\log R_b-(u+w)\log R_{b-1}-O_\delta(1),
+\]
+impossible by the growth of the radii and the finite order lists. All sufficiently late transitions therefore have both endpoint values away from the marks.
+
+\heading{A node strictly decreases the order}
+Suppose the common endpoint is a node. Use \eqref{eq:node}, with $x$ nonconstant on the branch of the outgoing model. If the outgoing order is $u$, the winding of $x$ is $-u$ on the first circle and throughout \eqref{eq:between}, since it never vanishes. The next model cannot enter by that same branch, since that would give positive winding. It enters by the other, with incoming order $w$ equal to the winding of $y$. The equation $xy=z^{-e}$ gives
+\begin{equation}\label{eq:decrease}
+ w=u-e<u.
+\end{equation}
+
+\subsection*{Orders at the two ends of one transition}
+
+We verify that smooth endpoints cannot replenish the lost order. Consider a late nonconstant limit, as a map $\phi$ to its normalized rational component $C$. All preimages of nodes lie at $0,\infty$. With neither end hitting a mark, every mark of $C$ must be hit by a point of $\mu_M$ and all those points hit marks. By equivariance the marks of $C$ form one orbit, of size say $l\ge1$. The component has at most two nodal points, counted on its normalization.
+
+If there are no nodes, the entire stable fibre is this smooth rational component, and the general compact fibre also has genus zero. Its marks form one monodromy orbit, impossible by Section~1. Here the deck action on the marked sections gives the same permutation at the special and generic fibres, and the local monodromy is a subgroup of the global one.
+
+If there are two nodal points, each has a unique preimage and both endpoint orders equal $d=\deg\phi$. In the remaining case there is exactly one nodal point, so $l\ge2$ by stability. The cyclic action on $C$ fixes that point, and its image has order $l$ since a nontrivial finite cyclic action on the sphere has two fixed points and every other orbit has full size. The kernel has order $M/l$. Hence $\phi$ factors through $\xi\mapsto\xi^{M/l}$. Each mark has $M/l$ preimages of the same multiplicity $v$, by transitivity on $\mu_M$, so $d=vM/l$.
+
+If the node has just one preimage, the ramification there contributes $d-1$, and the marks contribute $M(v-1)$. Thus
+\[
+ M(v-1)\le d-1=vM/l-1 ,
+\]
+forcing $v=1$. The map after the power quotient has degree one, so both endpoint orders are $M/l$, including the order at the smooth unmarked endpoint. If the node has two preimages the same inequality becomes $M(v-1)\le d$. Now $v=1$ is impossible since the degree-one quotient would identify two points. Thus $v=l=2$, the quotient has degree two and its two preimages of the node are simple. The endpoint orders are both $M/2$.
+
+We conclude that a transition preserves its two endpoint orders. At any smooth unmarked junction both models belong to the same component, which has one nodal point and $l$ marks. Both orders at the junction are $M/l$. Each transition visits a node at least at one of its ends. Hence infinitely many transitions imply infinitely many strict decreases \eqref{eq:decrease} in a sequence of positive integers that never increases. This is impossible.
+
+\heading{Conclusion in the hyperbolic case}
+With finitely many transitions, all large circles have images of diameter tending to zero. The first-exit argument extends the section across the centre on the power cover. But it meets marked sections at infinitely many points converging to the centre. One marked section is met infinitely often, so the identity theorem forces agreement, contradicting avoidance on the original open surface. This excludes a hyperbolic general fibre.
+
+\section{The punctured-line case and ratios of two sheets}
+
+We now suppose $\gamma=0,\ b=2$. By Section~1, over a Zariski open subset of the base the family has a common rational coordinate $T$ identifying it with the product with $\C^*$. The original affine coordinates are Laurent polynomials in $T$ over $K$. We first show that $\deg f$ would have to be one.
+
+\begin{lemma}\label{lem:ratio}
+Let $\lambda$ be meromorphic on an exterior region, omitting one. Suppose its zeros and poles lie in a union of sets $z_j\mu_M$ for a fixed $M$ with $|z_{j+1}|/|z_j|\to\infty$. Then there are only finitely many zeros and poles, unless $\lambda$ is constant.
+\end{lemma}
+
+\begin{proof}
+If necessary invert $\lambda$ so there are infinitely many poles. Then $U=1/(\lambda-1)$ is holomorphic on the exterior and has infinitely many zeros. The only possible values $0,-1$ of $U$ occur at the listed points. Take a subsequence of rings with at least one zero, choosing $z_j$ within its orbit so that $U(z_j)=0$. The functions $U(z_j\xi)$ form a normal family on compact subsets of $\C^*\setminus\mu_M$ by Montel. No subsequence can have a finite holomorphic limit there. Boundedness on the corresponding circles $|z|=2|z_j|$ would give boundedness on the entire exterior by the maximum principle and then removability at infinity, incompatible with the infinitely many zeros. A spherical limit of holomorphic functions is holomorphic or identically infinity, so the functions tend to infinity uniformly on a small circle about $\xi=1$. Rouch\'e now forces a $-1$ point inside as well as the zero at $1$. No other designated point is available there. This proves the lemma.
+\end{proof}
+
+Take a value $c=f(a_i)$ and a base parameter $z$ vanishing at $c$. Near the centre, $|z(f(p_n))|=\exp(-e_i L_n+O(1))$ for points from that centre, with $e_i$ the local degree. Use all centres over $c$. Since the list of local degrees is finite, these moduli are eventually distinct, decreasing with successive ratios tending to zero, even when the centre labels alternate. Other isolated punctures do not project arbitrarily close to $c$.
+
+Label all sheets of $f$ near $c$ on a root cover $z=\xi^{-M}$ for a common multiple $M$ of the local degrees. Work outside a sufficiently large circle, avoiding other exceptional values, critical values and finite base-locus hits. Each entry $T_i=T(F(x_i))$ is holomorphic and nonzero except at the designated punctures. At a designated point the corresponding entry has a zero or a pole. Indeed the nearby base value is in the product chart and properness precludes a sequence with $T_i$ in a fixed compact subannulus of $\C^*$. Connectedness and removability then give the assertion. Only one sheet there is punctured, by the distinct moduli. All other entries are finite and nonzero.
+
+If $\deg f\ge2$, choose a label meeting infinitely many of these designated points and a second different label. The ratio of their entries omits one by injectivity, including at the filled points, and has infinitely many zeros or poles. They lie on the indicated separated rings, with at most the $M$ rotated positions on any one. This contradicts Lemma~\ref{lem:ratio}. Hence $\deg f=1$.
+
+\section{How many exceptional values can permit accumulation?}
+
+For completeness, the algebraic argument here uses the descriptions in \cite[Sections~4, 7 and 8]{pencil} of the primitive pencil on the affine plane. These descriptions depend only on the pencil. We recall the ingredients relevant to accumulation.
+
+\heading{Vertical factors}
+The units of \eqref{eq:ring} modulo $K^*$ are generated by the irreducible factors of all fibres, with relations identifying the full fibres with multiplicities. This follows from unique factorization and the factorization of rational functions on the base. For generic fibre $\C^*$ the group is infinite cyclic. If one fibre is empty, put it at infinity, so $h$ is polynomial. Then precisely one finite fibre has two irreducible factors and all other finite fibres are reduced irreducible. Without an empty fibre the fibre at infinity contributes one rank before counting additional components, so all fibres are irreducible as sets.
+
+\subsection*{The polynomial case}
+After translation $h=P^a Q^b$ for irreducible $P,Q$, with $a,b>0$ coprime. As in \cite[Section~7]{pencil}, after interchange if needed the original affine coordinates are polynomials in $P^{\pm1},Q$. Here is the cancellation argument. One can take $P^m Q^n$ with $bm-an=1$ as the generic coordinate, by the description of units. Thus $P,Q$ are algebraically independent. The original coordinates are Laurent polynomials in $P,Q$ except possibly for denominators $P^aQ^b-c$ with $c\ne0$. These cancel by restriction to the corresponding reduced irreducible fibre, whose image in the torus is dense in the curve of the same equation. Indeed $P$ cannot be constant there by degree, and the torus equation is irreducible by coprimality. At least one of $P,Q$ is nonconstant on the other's zero set, since otherwise mutual divisibility after subtracting constants gives affine dependence. Choose $P$ nonconstant on $Q=0$. Now the denominator powers of $Q$ cancel as well, by the same restriction argument.
+
+No centre can lie over a finite value of $f$. Otherwise $P(F)$ cannot have modulus in $[1,2]$ sufficiently near that centre in $X$, since then $Q(F)$ stays bounded by the monomial relation and both original coordinates stay bounded. By connectedness $P(F)$ or its reciprocal stays bounded and extends holomorphically by countable removability. Consequently $P(F)$ is meromorphic through that neighbourhood, and $Q(F)$ is too, using $Q(F)^b=f/P(F)^a$ and the polynomial growth bound across its isolated poles. This extends both plane coordinates meromorphically across the neighbourhood, impossible at an accumulation of punctures by properness. Thus all centres lie over infinity, impossible for degree one with $k\ge2$.
+
+\subsection*{The case with no empty fibre}
+
+By \cite[Section~8, Lemma on multiple fibres]{pencil}, at most two fibres are multiple. Briefly, the plane minus the finite base locus is simply connected. Removing the exceptional fibres gives a product over a punctured sphere, and restoring them kills the normal subgroup of their meridians, projecting to powers determined by the multiplicities. Three multiple fibres would give a nontrivial triangle-group quotient, impossible. Put the possible multiple values at zero and infinity. We obtain
+\[
+ h=P^a/Q^b,\qquad \gcd(a,b)=1,
+\]
+with $P,Q$ irreducible and all other fibre polynomials reduced irreducible. The same units argument with $bm+an=1$ gives $\C(z,w)=\C(P,Q)$, so $\Psi=(P,Q)$ is birational.
+
+Call a base value contracted when its irreducible fibre curve in the plane is mapped to a point by $\Psi$. There is at most one such value. In fact if two were contracted, let $D_1,D_2$ be the distinct irreducible defining polynomials. Each is a polynomial in $P,Q$ and constant on the other's zero set, so $D_1$ divides $D_2-c$ and $D_2$ divides $D_1-c'$ for constants. Hence the two are affinely dependent. But suitable powers of $D_1,D_2$ are independent linear combinations of $P^a,Q^b$, impossible since $P,Q$ are algebraically independent.
+
+We record exactly where the rational inverse to $\Psi$ can have denominators. Every irreducible denominator factor in a reduced inverse coordinate vanishes on one of the target curves
+\[
+ U=0,\qquad V=0,\qquad U^a-c V^b=0\quad(c\ne0)
+\]
+corresponding to a contracted value. Indeed, for a denominator factor $D(U,V)$ the polynomial $D(P,Q)$ is nonconstant. Each of its irreducible zero curves maps to a point, since a dense image in $D=0$ would force cancellation against the numerator of the inverse coordinate. The point cannot be $(0,0)$ as $P,Q$ have no common factor. The source curve is therefore an entire irreducible fibre of the pencil. To identify $D$ itself, factor $D(P,Q)$ in the plane. All its irreducible factors are, up to constants, $P,Q$ or $P^a-cQ^b$ for contracted fibres. The equality is an identity in the independent variables $P,Q$. Irreducibility of $D$ proves the assertion.
+
+Suppose a centre maps to a noncontracted value. Interchange $P,Q$ and invert $h,f$ if necessary to make this value finite. Near the centre in $X$, $|Q(F)|$ cannot lie in $[1,2]$. Otherwise $P(F)$ would be bounded by the relation $P(F)^a=f Q(F)^b$, and the pair $(P(F),Q(F))$ would stay in a compact set away from every inverse denominator. This contradicts properness. As before, $Q(F)$ or its reciprocal is bounded, giving meromorphic extension of both polynomial entries and then of the two original coordinates by the rational inverse. The inverse denominators do not vanish identically by Zariski density. This is again impossible at an accumulation point. Thus each centre has a contracted value, of which there is at most one. This contradicts $\deg f=1$ and $k\ge2$ and completes the exclusion of punctured-line fibres.
+
+\section{Completion of the reduction}
+
+The sole remaining case is a general affine line. Its ring over $K$ is $K[T]$ by the genus-zero discussion. The unit rank in \eqref{eq:ring} now forces a polynomial pencil after a base change of coordinate by a M\"obius map, with every finite fibre reduced irreducible. Indeed a pencil with no empty fibre contributes at least one unit rank, and a single irreducible fibre of multiplicity greater than one in the polynomial case contributes torsion.
+
+As in \cite[Section~5]{pencil}, clear denominators in $h$ to make the fibre coordinate $T$ polynomial. As long as $T$ is constant $c$ on some $h=a$, replace it by $(T-c)/(h-a)$. It remains polynomial and its degree drops. At termination all denominators in $h$ of the two original coordinates expressed as polynomials in $T$ over $K$ cancel. In fact at a denominator root $a$ the corresponding numerator vanishes for infinitely many $T$-values on $h=a$, so is divisible by $h-a$ as a polynomial in $h,T$. Thus $(h,T)$ is a polynomial automorphism and $h(F)$ is the desired coordinate. This proves Theorem~\ref{thm:sparse}.
+
+\begin{thebibliography}{9}
+\bibitem{alper} J.~Alper, \href{https://sites.math.washington.edu/~jarod/moduli-versions/moduli-11-15-23.pdf}{Stacks and Moduli}, Section~5.5, stable reduction and its uniqueness for marked curves.
+\bibitem{pencil} \emph{Rational functions on a once-punctured curve}, companion working draft, 29 December 2026. We use only statements about the plane pencil and its generic fibre.
+\bibitem{three} \emph{A projection obstruction at three ends}, companion working draft, 29 December 2026. Used only for Corollary~\ref{cor:word}.
+\end{thebibliography}
+
+\noindent\small\emph{Research status.} The arguments above are proposed proofs without a claim of priority or independent verification. In particular the stable limiting argument concerns the specified sparse puncture sets. It does not give a classification of unrestricted proper embeddings.
+\end{document}

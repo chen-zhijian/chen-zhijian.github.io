@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Algebraic dependence at an isolated end}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Isolated ends}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Algebraic dependence at an isolated end\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent This research draft gives a local test at an isolated puncture. It uses the elementary rescaling argument in the companion note \cite{exp} and the extension argument for stable pointed curves in \cite{rat}. No priority or independent verification is claimed.
+
+\section{A local statement}\label{sec:intro}
+
+Write $\mathcal K=\operatorname{Frac}\C\{u\}$ for the field of meromorphic germs at zero. This includes all convergent Laurent series with only finitely many negative powers. The two coordinates below are holomorphic on $0<|u|<\epsilon$ and may have essential singularities.
+
+\begin{theorem}\label{thm:local}
+Let $F=(F_1,F_2)$ be injective on a punctured disc. If $F_1,F_2$ are algebraically dependent over $\mathcal K$, then some rational function $H(z,w)$ with constant complex coefficients has a nonconstant restriction $H(F)$ meromorphic at zero.
+\end{theorem}
+
+\begin{corollary}\label{cor:compact}
+Let $X=R\setminus\{p\}$ for a compact connected Riemann surface $R$. If an injective holomorphic immersion $F:X\to\C^2$ has coordinates algebraically dependent over the meromorphic germs at $p$, then $X$ admits a proper algebraic embedding in $\C^2$.
+\end{corollary}
+\begin{proof}
+The rational expression of Theorem~\ref{thm:local} is meromorphic on $X$ and meromorphic at $p$. Apply \cite[Theorem 1.1]{rat}.
+\end{proof}
+
+\noindent Thus if $K_R\not\sim(2g-2)p$, the coordinates of every possible injective immersion, even after any holomorphic automorphism of the target, must be algebraically independent over the full local field. For example, one cannot obtain such an immersion by taking rational expressions in \emph{one} common function on the punctured disc with coefficients meromorphic at the puncture. The common function in this example is unrestricted. The conclusion allows arbitrary pairs which are algebraically independent over $\mathcal K$.
+
+\heading{Strategy}
+The assumed relation puts the graph of the map in a family of algebraic plane curves parametrized by $u$. For hyperbolic affine normalizations, stable reduction gives extension. Otherwise, after a finite power substitution the family has a polynomial or Laurent polynomial parametrization. If distinct general members meet outside their common base points, two algebraic equations specify the parameters of an intersection as functions of a pair of source points. We prove that the section must then pass through such an intersection twice. In the absence of those intersections the family is a pencil, giving the rational expression in the theorem.
+
+The proof of the simultaneous intersection assertion occupies Sections~\ref{sec:geometry}--\ref{sec:rouche}. There are two different analytic cases. In one, a moving meromorphic value is omitted and a logarithm can be taken. In the other, rescaling at a smaller radius gives two moving values omitted on a larger annulus if there are no intersections. This would force large minimum moduli on suitable circles. A winding argument then gives an intersection.
+
+\section{An intersection lemma for two varying targets}\label{sec:geometry}
+
+Use two local variables $u,v$ at zero. The following formulation refers to algebraic functions over the field of meromorphic germs in \emph{two} variables. A branch will mean a point on a finite unramified cover of the complement of the zero set of finitely many nonzero holomorphic germs, in a sufficiently small bidisc. The functions of that point are specified by algebraic equations over the field, and the branches under consideration can be taken from one finite field extension. We can always delete further analytic curves by including additional nonzero germs.
+
+\begin{lemma}\label{lem:target}
+Let $h$ be holomorphic on a punctured disc and essential at zero. Suppose $S,T$ are a pair of algebraic functions as above, with $S$ transcendental over the one-variable field of meromorphic germs in $u$ alone and $T$ transcendental over the one-variable field in $v$ alone. Then there are points on the cover arbitrarily close to $(0,0)$ in the base with
+\begin{equation}\label{eq:equations}
+ h(u)=S,\qquad h(v)=T .
+\end{equation}
+The solutions can avoid any prescribed finite list of analytic curves in the base given by nonzero germs.
+\end{lemma}
+
+\noindent The transcendence conditions express actual dependence of each target on the other variable. For example they allow $S=v,\ T=u$. To clarify the fields, an algebraic function of $u,v$ can be transcendental over the one-variable field in $u$, just as the element $v$ is. We take the joint branches in the given extension, so the equations in \eqref{eq:equations} are solved on the same sheet.
+
+\subsection*{An omitted meromorphic germ}
+
+First suppose that for some $d\ge1$ there is a germ $a$ meromorphic at zero such that
+\[
+ h(\xi^d)-a(\xi)\ne0\qquad(0<|\xi|\ll1).
+\]
+After removing the integral winding at zero we may write
+\[
+ h(\xi^d)=a(\xi)+\xi^j e^{D(\xi)},\qquad j\in\Z,
+\]
+with $D$ holomorphic on the punctured disc. Its singularity is a pole or essential since $h$ is essential. Pull back the two targets by $u=\xi^d,\ v=\eta^d$ and replace them by
+\[
+ \frac{S-a(\xi)}{\xi^j},\qquad \frac{T-a(\eta)}{\eta^j}.
+\]
+Their algebraic equations have nonzero leading and constant coefficients after clearing denominators and using minimal polynomials. Indeed neither shifted function vanishes identically on any branch, since a one-variable germ after a finite power map is algebraic over the original one-variable field. On a chosen simply connected box avoiding the excluded germs and these coefficients the shifted functions admit holomorphic logarithms.
+
+Apply the local proof of \cite[Lemma 2.2]{exp} to $D$, with these simultaneous branches. For precision, the proof there uses only the following local data. There is a finite unramified cover away from finitely many holomorphic germs, and polynomial equations of the branches have holomorphic coefficients with nonzero leading and constant germs. In the proof, two small parameter discs are chosen where the rescaled exponent tends to $e^{i\theta+\zeta}$ with centres having positive imaginary exponential values. Every excluded germ there is bounded below by a power of the spatial scale divided by the logarithmic derivative scale. Thus the logarithms of the two shifted functions are negligible compared with the size of the exponent. Subtracting suitable multiples of $2\pi i$ gives a system converging to one with a simple common zero. All those steps apply to the present germs. Exponentiating and undoing the shifts gives \eqref{eq:equations}, as required.
+
+\subsection*{When no meromorphic germ is omitted}
+
+For the rest of the proof suppose that for every $d\ge1$ and every meromorphic germ $a$ at zero, $h(\xi^d)-a(\xi)$ has zeros tending to zero. We give details because no estimate on the growth of $h$ is available.
+
+\heading{A region with single-valued branches}
+There are positive integers $e,L$ and a constant $K>1$ such that under
+\[
+ u=z^{-e},\qquad v=w^{-e},\qquad
+ |z|>K,\quad |w|>K |z|^L
+\]
+one pair of branches is holomorphic and has the form
+\begin{equation}\label{eq:wedge}
+ \begin{split}
+ S(z,w)&=z^\alpha w^\beta U(1/z,z^L/w),\\
+ T(z,w)&=z^\gamma w^\delta V(1/z,z^L/w),
+ \end{split}
+\end{equation}
+with integer exponents and $U,V$ holomorphic units near $(0,0)$. The entire region avoids the excluded germs.
+
+To see this, include the nonzero leading and constant coefficients of polynomial equations of both functions among the germs after clearing denominators. Substitute $u=a$, $v=a^L b$. Factor the lowest power of $v$ out of each germ first. Its remaining coefficient at $v=0$ has a finite order in $u$. Taking $L$ larger than all these orders makes each germ a monomial times a unit in $a,b$. On the resulting product of two punctured discs the finite cover is trivialized by $a=\xi^e,b=\eta^e$ for a common $e$, since the two monodromies have finite order. Each branch and its reciprocal are bounded by powers of $|\xi|^{-1},|\eta|^{-1}$ by polynomial root bounds. Clearing such powers gives a holomorphic extension across the axes by removability. Since the functions and their reciprocals have no other poles, they are monomials times units there. Finally set $\xi=1/z$ and $\eta=z^L/w$. This gives \eqref{eq:wedge}.
+
+Put $\phi(z)=h(z^{-e})$, holomorphic outside a disc with an essential singularity at infinity. For each integer $a\ge1$, $\phi(\zeta^a)$ meets every meromorphic germ at infinity arbitrarily far out. Our task is to solve
+\begin{equation}\label{eq:scaledpair}
+ \phi(z)=S(z,w),\qquad \phi(w)=T(z,w)
+\end{equation}
+in this region.
+
+\heading{When $\beta\le0$}
+The first target has a limit $S_\infty(z)$ meromorphic at infinity as $w\to\infty$, equal to zero if $\beta<0$ and to $z^\alpha U(1/z,0)$ otherwise. Choose $z_*$ arbitrarily large with $\phi(z_*)=S_\infty(z_*)$. This zero is isolated since $\phi$ is essential. By Weierstrass preparation with parameter $1/w$, after a finite power substitution $w=\zeta^a$ a branch $z=z(\zeta)$ solving the first equation is holomorphic at infinity with limit $z_*$. This also follows by continuing the roots of the reduced Weierstrass polynomial and removing their finite monodromy. The second target $T(z(\zeta),\zeta^a)$ is meromorphic at infinity. Our assumption gives arbitrarily large $\zeta$ solving the second equation too. By first choosing $z_*$ large enough, both $u,v$ can be as small as required.
+
+\section{The large first target}\label{sec:min}
+
+It remains to prove Lemma~\ref{lem:target} when $\beta>0$ in \eqref{eq:wedge}, still assuming no meromorphic germ is omitted on any power cover. Suppose contrary to the conclusion that \eqref{eq:scaledpair} has no solution in the indicated region after increasing $K$.
+
+\begin{lemma}\label{lem:min}
+For every sequence $R_j\to+\infty$ there is a subsequence on which, for all positive $\rho$ outside a countable set,
+\begin{equation}\label{eq:min}
+ \frac{\min_{|w|=\rho R_j}|\phi(w)|}{R_j^A}\longrightarrow+\infty
+ \qquad\hbox{for every fixed } A>0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first find a scale much smaller than $R_j$ at which the first equation can be solved in at least two ways.
+
+\heading{Two distinct small regions}
+Let $M(r)=\max_{|z|=r}|\phi(z)|$. Since $\phi$ is essential at infinity, $\log M(e^s)$ is convex for large $s$ with slope tending to infinity, by the three-circles theorem and the Laurent coefficients in arbitrarily high positive degrees. Choose $r_j\to\infty$ with
+\begin{equation}\label{eq:r}
+ M(r_j)=r_j^\alpha R_j^\beta,\qquad
+ \log r_j=o(\log R_j).
+\end{equation}
+Indeed $M(r)/r^\alpha$ is eventually strictly increasing to infinity and grows faster than any power of $r$. The functions
+\[
+ G_j(\xi)=\phi(r_j\xi)/M(r_j)
+\]
+tend to zero on compact subsets of $0<|\xi|<1$, by the same convexity, and have maximum modulus one on $|\xi|=1$. In the annulus $1/2<|\xi|<2$ this sequence cannot be normal off any finite set, even after taking a subsequence. Otherwise a subsequential spherical limit there would be identically zero by the identity theorem on the connected complement. Small circles around the omitted points and the maximum principle would then force convergence to zero on the entire unit circle.
+
+We will need a nonzero integer $m$ depending on $T$. Expand
+\[
+ T(z,w)=\sum_{l\ge0}w^{\delta-l}T_l(z),\qquad
+ T_l(z)=z^{\gamma+Ll}V_l(1/z)
+\]
+using the Taylor series of $V$ in its second argument. Some $T_l$ is nonconstant since $T$ is transcendental over the field in $v$ alone. Indeed if all were constant, evaluating at one fixed large $z$ would give a convergent meromorphic germ solely in $1/w$ on this region, algebraic over the field in $v=w^{-e}$. Let $l_0$ be the first such index. The leading nonconstant Laurent term of $T_{l_0}$ is $b_m z^m$ for some $m\in\Z\setminus\{0\}$, $b_m\ne0$, after ignoring a possible constant term.
+
+By the preceding failure of normality and the elementary rescaling principle, there is a subsequence admitting two limits
+\begin{equation}\label{eq:brody}
+ G_j(\xi_{ij}+\epsilon_{ij}\zeta)\longrightarrow G^{(i)}(\zeta)
+ \quad(i=1,2),\qquad
+ \xi_{ij}\to\xi_i,\quad\epsilon_{ij}\to0,
+\end{equation}
+where the limits are nonconstant entire functions and $\xi_1^m\ne\xi_2^m$. In detail, choose a non-normal point in the annulus and rescale there. On the resulting subsequence choose another non-normal point outside the finite set of equal $m$-th powers and rescale again. For the rescaling, unbounded spherical derivatives occur arbitrarily near a non-normal point by Marty's criterion. In successively shrinking discs select indices with spherical derivative times distance to the boundary arbitrarily large, and centre at a maximum of that product. Scaling by the reciprocal derivative gives derivative one at the centre and derivatives bounded by two on discs with radii tending to infinity. The nonconstant spherical limit is entire since the approximants are holomorphic. Isolated poles of a spherical limit are excluded by the maximum principle on surrounding circles. Hence convergence in \eqref{eq:brody} is ordinary locally uniform convergence.
+
+\heading{Solving the first equation}
+Set $w=R_j\eta$, $z=r_j(\xi_{ij}+\epsilon_{ij}\zeta)$. Uniformly for $\zeta$ bounded and $\eta$ on compact subsets of $\C^*$, \eqref{eq:r} gives
+\[
+ \frac{S(z,w)}{M(r_j)}
+ \longrightarrow U(0,0)\,\xi_i^\alpha\eta^\beta.
+\]
+For all $\eta_0\in\C^*$ outside a countable set, both limiting equations
+\[
+ G^{(i)}(\zeta)=U(0,0)\,\xi_i^\alpha\eta_0^\beta,\qquad i=1,2,
+\]
+have a simple solution. Each $G^{(i)}$ omits at most one finite value, and has countably many critical values. Here $\beta>0$ is used. Around each selected solution take a small disc and use Rouch\'e's theorem uniformly for $\eta$ in a small closed disc about $\eta_0$. The unique nearby solution for large $j$ depends holomorphically on $\eta$. Thus on a fixed neighbourhood of $\eta_0$ we have two branches
+\[
+ z_{ij}(\eta)=r_j(\xi_i+o(1)),\qquad
+ \phi(z_{ij}(\eta))=S(z_{ij}(\eta),R_j\eta).
+\]
+
+\heading{Two omitted values of controlled size}
+Write $B_{ij}(\eta)=T(z_{ij}(\eta),R_j\eta)$. By our no-solution hypothesis, $\phi(R_j\eta)$ avoids both. Uniformly on a slightly smaller neighbourhood,
+\begin{equation}\label{eq:separate}
+ B_{1j}-B_{2j}=(R_j\eta)^{\delta-l_0} r_j^m
+ \left(b_m(\xi_1^m-\xi_2^m)+o(1)\right).
+\end{equation}
+The earlier coefficients are constant and cancel. The Taylor remainder after $l_0$, divided by $|R_j^{\delta-l_0}r_j^m|$, is $O(R_j^{-1}r_j^C)$ for a fixed $C$ by the holomorphy of $V$ on a fixed bidisc. This tends to zero by \eqref{eq:r}, including when $m<0$. Consequently $|B_{ij}|$ and $|B_{1j}-B_{2j}|^{-1}$ are bounded by a fixed power of $R_j$ there.
+
+\heading{Propagation around a circle}
+On the specified neighbourhood the holomorphic functions
+\[
+ W_j=\frac{\phi(R_j\eta)-B_{1j}(\eta)}{B_{2j}(\eta)-B_{1j}(\eta)}
+\]
+omit $0,1$. If $\phi(R_j\eta)$ has a polynomial upper bound in $R_j$ along a convergent sequence of points in a smaller disc, it has such a bound on every compact subdisc after passing to a subsequence. Indeed $W_j$ has such a bound at those points by \eqref{eq:separate}. By Montel, extract a locally uniform spherical limit. A finite holomorphic limit immediately suffices, and if the limit is identically infinite, $\log|W_j|$ is positive harmonic on each slightly smaller disc eventually. Harnack's inequality then gives a bound $C\log R_j$ on the desired compact subsets. Returning to $\phi$ proves the propagation statement.
+
+Choose $\rho>0$ so the circle $|\eta|=\rho$ avoids the countable exceptional set of the two limiting equations. If \eqref{eq:min} failed, some subsequence of points of this circle, converging to a point of it, would have a polynomial upper bound for $|\phi(R_j\eta)|$. Propagate it along a finite overlapping chain of the smaller discs covering the circle. At each step use a point of overlap and take a further subsequence as necessary. We obtain $M(\rho R_j)\le R_j^{C'}$ on a subsequence, impossible. The rescaling subsequence was fixed before choosing $\rho$, so this proves \eqref{eq:min} for all the stated radii on that subsequence.
+\end{proof}
+
+\section{Two applications of the argument principle}\label{sec:rouche}
+
+\begin{proof}[Completion of Lemma~\ref{lem:target}]
+Since no meromorphic germ is omitted, $\phi$ has zeros tending to infinity. Let $R_j$ be their moduli. Apply Lemma~\ref{lem:min}, choosing $\rho_-<1<\rho_+$ with \eqref{eq:min} on both circles. Fix $0<\sigma<1/L$, and apply the same lemma again to the sequence $R_j^\sigma$. Passing to a further subsequence, obtain a fixed $\tau>0$ with large minimum modulus on the circle of radius $s_j=\tau R_j^\sigma$. This minimum also dominates every power of $R_j$.
+
+For $K_0>K$ fixed and $j$ sufficiently large the product of annuli
+\[
+ K_0\le |z|\le s_j,\qquad \rho_-R_j\le |w|\le\rho_+R_j
+\]
+lies in the region of \eqref{eq:wedge}. Both targets have modulus bounded by a power of $R_j$ there. On the inner $z$-circle the modulus of $S$ dominates that of $\phi(z)$ since $\beta>0$. Its winding in $z$ there is $\alpha$, since $U$ is a unit on a bidisc. On the outer $z$-circle $\phi(z)$ dominates $S$. Its winding tends to infinity by the argument principle on the exterior annulus, using the infinitely many zeros. Thus for each $w$ the first equation in \eqref{eq:scaledpair} has a fixed positive number $d_j$ of roots in the $z$-annulus, with multiplicity. They form a finite family of roots depending on $w$, staying away from both boundary circles.
+
+For $0\le t\le1$ form
+\[
+ P_t(w)=\prod_{\phi(z)=S(z,w),\ K_0<|z|<s_j}
+                 \big(\phi(w)-tT(z,w)\big)
+\]
+over those roots with multiplicity. This is holomorphic on a neighbourhood of the closed $w$-annulus and continuous in $t$. Locally this follows from Weierstrass preparation and the holomorphic dependence of symmetric products of the roots, also at multiple roots. On both boundary circles $\phi(w)$ dominates $T$ uniformly. Thus $P_1$ has the same difference of windings as $P_0=\phi(w)^{d_j}$, which is strictly positive since the annulus contains a zero with modulus $R_j$. There is a zero of $P_1$, giving a simultaneous solution. Increasing $K_0$ if needed ensures both original points are as close to zero as desired. This contradiction proves the lemma.
+\end{proof}
+
+\section{From the local relation to a pencil}\label{sec:pencil}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+A function meromorphic on a punctured disc and algebraic over $\mathcal K$ is meromorphic at its centre. Indeed a monic polynomial equation excludes poles sufficiently near the puncture and gives a bound by a power of $|u|^{-1}$. Thus if both coordinates are algebraic over $\mathcal K$ the theorem is immediate. Otherwise the function field $\mathcal K(F_1,F_2)$ has transcendence degree one over $\mathcal K$, and $\mathcal K$ is relatively algebraically closed in it by the same observation.
+
+\heading{The normalized family}
+The relation ideal in $\mathcal K[z,w]$ is generated by a geometrically irreducible polynomial $D_u(z,w)$ by unique factorization and characteristic zero. If its projective coefficient vector is constant, the image is in a fixed algebraic curve. Nonconstant linear functions on that curve have bounded valence there, so on the injective parametrization they have no essential singularity by great Picard. This gives the result. Henceforth assume the projective coefficient vector is nonconstant.
+
+For small nonzero $u$ the plane curve $D_u=0$ has constant degree and is irreducible. This follows by avoiding the closed exceptional conditions on its coefficients. Use its smooth projective normalization with the points above the line at infinity marked after a finite field extension. The affine normalization is the complement of these marks. The section defined by $F$ lifts to the normalization after shrinking the punctured disc and making the finite base change. Indeed over the smooth part of the curve the lift is unique. The singular points in the family do not contain the graph generically, since then both coordinates would be algebraic over $\mathcal K$. The lift extends over isolated encounters with the singular locus by finiteness of normalization and removability on the smooth source.
+
+Here are details concerning the use of germs. The fraction field of the convergent power series ring is a discretely valued field. A finite extension needed for the marked normalization is realized inside the convergent Puiseux series by a power substitution. One can see this by continuing the finitely many roots of a primitive polynomial on a small punctured disc, removing the permutation monodromy and using the polynomial root bound. The equations and maps on the generic curve, with finitely many coefficients, give analytic families on a sufficiently small punctured disc after deleting exceptional values. In algebraic terms one spreads them out over the discrete valuation ring and takes convergent representatives. The affine normalization is finite over the original affine curve there. Singular branches of the original plane model therefore cause no extra omitted points.
+
+If the affine normalization is hyperbolic, use stable reduction for its pointed projective completion over the convergent discrete valuation ring \cite[Section 5.5]{alper}. After a finite extension and power substitution its stable model is an analytic family on a disc. The extension proof in \cite[Lemma 3.1]{rat} applies to the lifted section. To recall its mechanism, limits of rescaled punctured sections cannot meet nodes or marks unless constant, by Hurwitz in the local smoothing and marked charts. Nonconstant entire limits would lie in a hyperbolic component of the stable central fibre, which is impossible. Hence shrinking circle images have diameter tending to zero, and the circular mean argument in a coordinate chart gives extension. The rational coordinate maps on the family then restrict meromorphically to the section, by the proper graph argument in that lemma. Descent from a finite power substitution gives the assertion.
+
+\heading{A single parameter}
+It remains to treat a genus-zero normalization with one or two omitted points. There is at least one since the affine curve is not compact. After a common finite power substitution $u=a^d$ the projective normalization is a projective line with the omitted points at infinity, or at zero and infinity. This uses the marked rational point and the genus-zero parametrization. Its two affine coordinate functions are polynomials or Laurent polynomials in the remaining parameter $s$, with coefficients meromorphic at $a=0$. In short,
+\[
+ F(a^d)=\Phi(a,h(a)),\qquad
+ \Phi(a,s)=\sum_{j=-m}^m A_j(a)s^j .
+\]
+On the affine line the negative terms vanish and $s=0$ is allowed. On the punctured line $s\ne0$. The parameter $h$ is holomorphic on a punctured disc by the lift, and essential at zero unless the conclusion already holds. For every sufficiently small nonzero $a$ the parametrization is onto the affine curve $C_a$ defined by $D_{a^d}=0$, since it is the affine normalization. We allow repeated labels $a$ of the same original fibre.
+
+\heading{Removing stationary intersection points}
+Let $B$ be the set of affine points common to all $C_a$ for sufficiently small nonzero $a$. This is finite by distinctness of two irreducible members. It is obtained by intersecting the equations in the complex linear span of the family, a finite-dimensional space. A fixed affine point lying on a generic member lies on every member in this sense, by the identity theorem for the coefficient germs.
+
+Work over the two-variable meromorphic germ field with independent $a,b$. The generic curves $C_a,C_b$ are distinct and irreducible, so have only finitely many intersection points over the algebraic closure. Suppose there is an affine intersection outside $B$. Choose lifts $S,T$ to the two affine normalizations with
+\[
+ \Phi(a,S)=\Phi(b,T)\notin B .
+\]
+The choices belong to a finite extension of the two-variable field. They yield a simultaneous branch on a finite unramified cover away from zero sets of finitely many germs, by a primitive element, its discriminant and denominators. Shrink the open part to keep the stated conditions and $a^d\ne b^d$.
+
+Neither target can be algebraic over its own one-variable germ field. Indeed if $S$ were algebraic over the field in $a$, then $\Phi(a,S)$ after a finite power substitution would depend on $a$ alone and belong to every $C_b$. Its values would therefore be in $B$. More explicitly the identity $D_{b^d}(\Phi(a,S))=0$ in the independent variable $b$ annihilates all the coefficient polynomials of the family in its convergent expansion in $b$. Their common zero set is $B$. This is excluded, and the argument for $T$ is identical. Lemma~\ref{lem:target} applied to $h$ now gives an actual equality $F(a^d)=F(b^d)$ with $a^d\ne b^d$, a contradiction.
+
+\heading{Proportional restrictions}
+Consequently a general pair of affine members meets only in $B$. For clarity, absence of an intersection outside $B$ over the algebraic closure of the two-variable field implies the same for all sufficiently small pairs outside the zeros of finitely many germs. Indeed write the condition of avoiding $B$ as a finite union of principal open conditions. On each use a polynomial inverse variable and the Nullstellensatz, and then clear coefficient denominators. This argument also permits fixing a general small $a_0$ and varying $b$ outside an exceptional discrete set.
+
+Let $C$ be the projective closure of $C_{a_0}$ and let $n$ be the common degree. Restrict the degree-$n$ homogeneous equations of the other members to the smooth compact normalization of $C$. For general $b$ these are nonzero sections of the same line bundle. All their zeros lie over $B$ or over the finitely many points of $C$ at infinity. Only finitely many effective divisors of the fixed degree are supported on that set. Two nonzero sections with the same divisor are proportional by compactness. Thus only finitely many projective restrictions occur, and the holomorphic dependence on $b$ makes the projective restriction constant. Equivalently the image is in a finite union of lines and hence in a single one by the identity theorem.
+
+The kernel of restriction of homogeneous equations of degree $n$ to $C$ is precisely the one-dimensional space of its defining equation. The whole family therefore lies in a pencil. Taking independent affine equations $P,Q$ spanning it gives
+\[
+ D_u(z,w)=A(u)P(z,w)+B_0(u)Q(z,w)
+\]
+for meromorphic coefficient germs $A,B_0$, with nonconstant projective ratio. This is a statement about the original coefficients in $u$, since the spanning plane is constant and the parameter change covers a punctured neighbourhood. The fixed polynomials $P,Q$ can be taken from distinct irreducible members and have only finitely many common affine points. Injectivity prevents the image from being confined to those points. Therefore $P(F)/Q(F)=-B_0/A$ as meromorphic functions, with the right side nonconstant. This proves Theorem~\ref{thm:local}.
+\end{proof}
+
+\section{What this does and does not exclude}
+
+For a non-Weierstrass puncture on any hyperelliptic compact curve of genus at least two, Corollary~\ref{cor:compact} and the canonical class obstruction in \cite{rat} apply. Even a relation given only by convergent meromorphic germs, of arbitrarily high but finite degree in the plane coordinates, is excluded. This does not exclude a holomorphic relation with infinitely many terms in those coordinates. In particular a closed embedded curve in $\C^2$ can be the zero set of an entire function of two variables without any polynomial relation of the kind considered here.
+
+\begin{thebibliography}{9}\small
+\bibitem{exp}\emph{Algebraization with one common exponential}, companion working draft, 29 December 2026. The local scaling and simultaneous box argument are in Section 2.
+\bibitem{rat}\emph{Rational functions on a once-punctured curve}, companion working draft, 29 December 2026. We use Theorem 1.1 and the extension argument of Lemma 3.1.
+\bibitem{alper} J. Alper, \href{https://sites.math.washington.edu/~jarod/moduli-versions/moduli-11-15-23.pdf}{Stacks and Moduli}, November 2023 draft, Section 5.5. Stable reduction for pointed curves.
+\end{thebibliography}
+\end{document}

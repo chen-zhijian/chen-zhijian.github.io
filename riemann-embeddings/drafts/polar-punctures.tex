@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Prescribed punctures accumulating on a polar boundary set}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Polar boundary sets}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+
+
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Prescribed punctures accumulating\\[3pt] on a polar boundary set\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent We give a method of adding infinitely many prescribed isolated punctures to certain bordered Riemann surfaces. It works, in particular, on the disc when the boundary cluster set has logarithmic capacity zero. We first change the planar base so that the new punctures go to infinity. At each step we choose the next automorphism \emph{before} deciding which finite batch of poles to add. This order permits us to check inverse images of entire balls. This is a research draft, without independent review or a claim of priority.
+
+\section{Statements}\label{sec:statements}
+
+Let $M$ be a compact connected bordered Riemann surface with analytic boundary in its double. An inner function $f$ is holomorphic on a neighbourhood of $M$, maps $M^\circ$ properly to $\D$ and maps $\partial M$ to $\mathbb T=\partial\D$. It is unramified on the boundary by the Hopf lemma. A compact lift is a holomorphic function $h$ on a neighbourhood of $M$ for which $(f,h)$ embeds $M$. We use $A\subset M^\circ$ closed and discrete in $M^\circ$ and put
+\[
+ E=\overline A^{\,M}\cap\partial M .
+\]
+Polar on the boundary means logarithmic capacity zero in local analytic coordinates, which is invariant under bi-Lipschitz coordinate changes. A compact planar set is polar exactly when every probability measure it supports has infinite logarithmic energy. Countable compact sets are polar, since every such measure has an atom.
+
+\begin{theorem}\label{thm:disc}
+Let $A$ be closed and discrete in the unit disc. If its cluster set on the circle is polar, then $\D\setminus A$ admits a proper holomorphic embedding into $\C^2$. The same holds for the interior of any compact bordered surface admitting an inner function of degree two. In particular it holds for annuli and for surfaces of genus one with one boundary circle.
+\end{theorem}
+
+No summability or separation of the punctures approaching the polar set is assumed. For example, one may take points $a_n=(1-1/\log(n+2))\,\exp(i/\sqrt{\log(n+2)})$, $n\ge1$. They do not satisfy the Blaschke condition.
+
+\begin{theorem}\label{thm:main}
+Suppose an inner function $f$ of degree $d$ on $M$ admits a compact lift $h$, and $E$ is polar.
+\begin{enumerate}
+\item If each fibre meeting $A$ is wholly contained in $A$, or has only one point left outside $A$ and $df$ is nonzero there, then $M^\circ\setminus A$ admits a proper plane embedding. The alternatives may vary between fibres.
+\item For arbitrary $A$ there is a finite subset $A_0\subset A$ such that $M^\circ\setminus(A\setminus A_0)$ admits a proper plane embedding. In this assertion one can choose a neighbourhood $V$ of $E$ in $M$ depending only on $f,h,E$, and allow any $A\subset V$ clustering only on $E$, with $A_0$ empty.
+\end{enumerate}
+\end{theorem}
+
+The finite exceptions in part 2 are \emph{left in} the surface. We do not infer that they can then be punctured. The first assertion includes removing a union of arbitrary whole fibres accumulating over a polar set of the base circle. The second applies also to any compact bordered surface admitting a compact plane embedding if one uses the inner projection construction of the companion draft \cite{inner}.
+
+\begin{proof}[Deduction of Theorem~\ref{thm:disc}]
+Use $f$ the identity in the disc case. In degree two the fibre hypothesis is automatic, since a ramified fibre is a single point. There is always a lift. In fact with $b_\nu$ the finitely many branch values, the surface is the double cover
+\[
+ h^2=\prod_\nu(f-b_\nu).
+\]
+Over the punctured base the monodromy of both covers is the transposition around each branch value, so they are isomorphic there. The isomorphism extends at the simple branch points by the local power coordinates and across the boundary by the unbranched collars. This gives an embedding by $(f,h)$. Finally Gabard's bound \cite{gabard} for a bordered surface of genus $g$ with $r$ boundary components gives an inner function of degree at most $g+r$. For the two listed topological types the degree cannot be one.
+\end{proof}
+
+\heading{Why the hypotheses differ from those for earlier results}
+Forstneri\v c and Wold \cite[Theorem~5.1]{fw} allow all but finitely many point components of a generalized circle domain to be limits of complementary discs. Here the prescribed punctures are isolated and there need be no other hole near any of them. Kutzschebauch and Poloni \cite[Proposition~2.2]{kp} use modifications in a fibre coordinate over a projection. We adapt this idea to an unbounded base with a boundary that must be displaced repeatedly. The argument does not answer the approximation question \cite[Question~1.2]{fw} with arbitrary prescribed compact obstacles. The initial projection and the obstacles generated by the induction are coordinated.
+
+\section{An unbounded change of the disc coordinate}\label{sec:evans}
+
+We may take a nonempty compact polar $S\subset\mathbb T$ containing $f(E)$, taking a singleton if $E$ is empty. This is possible since $f$ is a local diffeomorphism on the boundary. We use arbitrarily small positive masses $m<1$ below.
+
+\begin{lemma}\label{lem:univalent}
+There is a positive measure $\mu$ of mass $m$ on $S$ such that
+\[
+ \varphi(t)=t\exp\left(-\int_S\log(1-\overline a t)\,d\mu(a)\right)
+\]
+is univalent and starlike in $\D$, is holomorphic and injective with nonzero derivative on $\overline\D\setminus S$, and tends in modulus to infinity as $t$ approaches $S$. Use the logarithms zero at $t=0$. For $U=\varphi(\D)$, the finite boundary $\partial U$ is a locally finite disjoint union of smoothly and properly embedded lines, the images of the open circle intervals complementary to $S$.
+\end{lemma}
+
+\begin{proof}
+We include the potential construction. Use the nonnegative kernels on $S\times S$
+\[
+ k_N(a,b)=\min\{\log(2/|a-b|),N\}.
+\]
+The minimum energies $e_N$ over probability measures tend to infinity. Otherwise a weak limit of a subsequence of minimizing measures would have bounded energy for every fixed continuous truncation and hence finite energy by monotone convergence. If $\nu_N$ minimizes, first variation towards each point mass gives $\int k_N(a,b)\,d\nu_N(a)\ge e_N$ for all $b\in S$. Take $N_j$ with $e_{N_j}\ge 2^j$ and $\mu=m\sum_{j\ge1}2^{-j}\nu_{N_j}$. The logarithmic potential with kernel $\log(2/|a-t|)$ is infinite on $S$, and tends to infinity on approaching $S$ in $\overline\D$ by lower semicontinuity and compactness. This proves the blowup statement.
+
+Since $\operatorname{Re}(1/(1-\bar a t))>1/2$ in the disc,
+\[
+ \operatorname{Re}\frac{t\varphi'(t)}{\varphi(t)}
+ =1-m+\int_S\operatorname{Re}\frac1{1-\bar a t}\,d\mu(a)
+ \ \ge\ 1-m/2=:c>0 .
+\]
+The usual starlike criterion gives univalence. We give a quantitative version also covering boundary points. In logarithmic coordinates $T=\log t$ take the lift
+\[
+ \Psi(T)=T-\int_S\log(1-\overline a e^T)\,d\mu(a).
+\]
+For any two points of the closed left half-plane with the excluded boundary points removed,
+\begin{equation}\label{eq:lips}
+ |\Psi(T_1)-\Psi(T_2)|\ge c|T_1-T_2|.
+\end{equation}
+Integrate $\operatorname{Re}\Psi'\ge c$ along a segment in the open half-plane and take limits to the boundary. The lift commutes with translation by $2\pi i$ and \eqref{eq:lips} therefore gives injectivity after exponentiation as well. The point zero has no other preimage. Analytic extension off $S$ follows from the integral, and the derivative bound persists. A sequence whose images tend to a finite boundary point must accumulate on $\mathbb T\setminus S$ by the blowup. Conversely no such boundary image is interior by injectivity. Each complementary interval maps to a proper smooth line, and any compact set meets only finitely many such images since its boundary preimages are a compact subset of the open intervals. The set $S$ has zero length, as positive length would give a finite-energy normalized length measure.
+\end{proof}
+
+Write
+\[
+ z(x)=\varphi(f(x)),\qquad M_* = M\setminus f^{-1}(S).
+\]
+The map $z$ is proper on the surface \emph{including its remaining boundary}, with $z(A)$ a closed discrete subset of the plane. Each boundary circle of $M$ covers the base circle and has at least one point removed. Hence $\partial M_*$ consists of proper arcs. The holomorphic pair $(z,h)$ embeds $M_*$, but its boundary arcs usually have coincident $z$ projections. We next arrange a projection that separates all the tails.
+
+\section{Separating the sheets near infinity}\label{sec:separate}
+
+\begin{lemma}\label{lem:tails}
+The lift $h$ may be replaced by $h+q(f)$ for a polynomial $q$, and the mass in Lemma~\ref{lem:univalent} chosen small enough, so that for a polynomial $P$ the coordinate
+\[
+ u=z e^{P(h)}
+\]
+is injective with nonzero derivative on a neighbourhood of $f^{-1}(S)$ in $M_*$, and $|u|\to\infty$ there as $f$ approaches $S$. In particular every sufficiently large value that occurs has a unique preimage in $M_*$.
+
+The same conclusions near $f^{-1}(S)$ hold with $h$ replaced by
+\begin{equation}\label{eq:newh}
+ h'(x)=a(z(x))h(x)+b(z(x)),\qquad a(\infty)=1,\qquad b(\infty)=0 ,
+\end{equation}
+where $a,b$ are holomorphic germs at infinity. In this latter assertion we only claim separation \emph{near that boundary set}. In particular, if $h'$ is meromorphic on $M_*$ with no boundary poles, $(z,h')$ has proper boundary projection with disjoint regular tails under the ambient coordinate $\pi(z,w)=z e^{P(w)}$.
+\end{lemma}
+
+\begin{proof}
+Partition $S$ into finitely many clopen parts lying in disjoint short closed arcs $I_l$ whose total angular length is arbitrarily small. This is possible by zero length, taking an open finite interval cover, merging overlaps and leaving the endpoints off $S$. Use slightly larger disjoint simply connected small neighbourhoods of the arcs over which $f$ has $d$ inverse branches. They can be chosen so that the $d$ holomorphic values of $h$ over each neighbourhood lie in mutually disjoint small closed discs with some space to spare, by compactness and separation at boundary fibres. Adding $q(f)$ makes these discs disjoint also between different neighbourhoods. Indeed choose separate large translations for the finitely many groups and approximate these constants by a polynomial on disjoint compact disc neighbourhoods or short curved rectangles with connected complement. We continue to call the resulting lift $h$.
+
+Choose branch determinations of $\arg t$ on the small neighbourhoods. Since $|\operatorname{Im}\log(1-\overline a t)|\le\pi/2$, the arguments of $z$ over any one arc near $S$ range within its angular interval enlarged at either end by $m\pi/2$ and an arbitrarily small fixed margin from the neighbourhood. Start with total arc length much less than $2\pi/d$, and then take the margins and $m$ small. All these intervals, each repeated $d$ times, can be rotated to have pairwise disjoint closures modulo $2\pi$, each of length less than $\pi$. On the corresponding discs of $h$-values approximate the purely imaginary logarithms of the chosen rotations by a single polynomial $P$, as closely as desired with the first derivative, using slightly enlarged discs. Thus $u$ has its arguments in disjoint intervals for different labels $(l,\hbox{sheet})$. The same holds with \eqref{eq:newh} for large $|z|$.
+
+For equal labels and two points with $|z_i|>R$ put $T_i=\log f(x_i)$ on the common chart and $Z_i=\Psi(T_i)$. We have
+\[
+ |h(x_1)-h(x_2)|\le C|T_1-T_2|\le (C/c)|Z_1-Z_2|.
+\]
+The first bound uses a convex small rectangle in the logarithmic variable. Also
+\[
+ |1/z_1-1/z_2|\le R^{-1}|Z_1-Z_2|
+\]
+by integrating $e^{-Z}$ on the segment. Holomorphicity in $1/z$ in \eqref{eq:newh} therefore gives
+\[
+ |h'(x_1)-h'(x_2)|
+ \le (2C/c+C'/R)|Z_1-Z_2|
+\]
+for $R$ sufficiently large, where $C'$ may depend on the changed lift. Take the derivative of $P$ small enough on the value discs relative to the original $C/c$, then take $R$ sufficiently large. The change in $P(h')$ is at most half the change in $Z$. Hence the logarithm of the projected coordinate is injective on this label and has nonzero derivative, also by the infinitesimal version of the same estimates. The argument interval bound makes exponentiation injective. Properness at the indicated boundary set follows from boundedness of the second coordinate there. For the original lift all other points are in a compact part of $M_*$ with bounded $u$, yielding the assertion about large values.
+\end{proof}
+
+\section{Polynomial convexity and moving proper arcs}\label{sec:hull}
+
+Use $B_r$ for the closed ball in $\C^2$ and $D_r$ for the closed planar disc, both centred at zero. We need two auxiliary facts.
+
+\begin{lemma}\label{lem:hull}
+Let $Y$ be a connected Riemann surface with boundary, possibly noncompact, every boundary component a proper line. Let $G:Y\to\C^2$ be a proper holomorphic embedding extending holomorphically across the boundary, locally as an immersion. Let $L$ be a polynomially convex compact set missing $G(\partial Y)$, and $K\subset Y^\circ$ a Runge compact domain there with real analytic boundary, possibly disconnected, with $G^{-1}(L)\subset\mathring K$. Then $L\cup G(K)$ is polynomially convex.
+\end{lemma}
+
+\begin{proof}
+Every component of $Y^\circ\setminus K$ reaches either infinity in $Y$ or a boundary line. In the latter case it can continue along that whole line through the boundary collar, and so its image too is unbounded. In more detail, a boundary point in its closure has a local half-disc disjoint from $K$. The part of that half-disc in the interior belongs to the component. This propagates along every compact subarc of the line. Properness then yields unboundedness. If it had compact closure in $Y$ and missed the boundary in its closure, the Runge assumption would fail.
+
+Put $C=G(\partial K)$. By the maximum principle the hull of $L\cup C$ contains $G(K)$. By Stolzenberg's theorem \cite{stol,is}, the part of that hull outside $L\cup C$ is empty or a closed pure one-dimensional analytic subvariety there. Assume an irreducible component $V$ contains a point outside $L\cup G(K)$. It cannot contain an open piece of the continuation of the embedded surface outside $K$ at a point of $C$. Otherwise by identity and closedness it contains the image of the whole corresponding component of $Y^\circ\setminus K$, contradicting boundedness. Nor can it contain a piece on the inside. The part $G(\mathring K)\setminus L$ is itself a closed analytic curve off $L\cup C$, so that would put $V$ entirely in $G(K)$.
+
+For completeness we explain removability across $C$ in this situation. In local holomorphic coordinates $(s,t)$ about a point of $C$, the surface is $t=0$ and $C$ is the real diameter in that line. This uses real analyticity. Centre at zero and work away from $L$. We may make a generic change $s\mapsto s+\lambda t$, keeping the diameter, so the vertical fibre meets $V$ discretely away from $t=0$. Indeed only countably many lines through the point can contain a local open piece of $V$, by second countability of its regular part. Choose a small radius in $t$ with no intersection on that vertical circle and then a small base disc so that the side of the cylinder stays free of $V$, by closedness off $C$.
+
+Over either open half of the base disc, projection to $s$ inside this cylinder is finite and proper, with multiplicities, allowing degree zero. The finite fibre products
+\[
+ \prod_{\nu}(1-t_\nu(s)X)
+\]
+have holomorphic coefficients in $s$ on each half. At a real parameter their limits from either side agree. All nonzero roots $t_\nu$ persist there with their multiplicities by ordinary local finite projection, and entries tending to zero make no contribution. To make this precise, any finite selection of nonzero entries over the real parameter persists to both sides, so their total multiplicity is bounded by each of the two finite degrees. There are therefore only finitely many such entries. Compactness of the closed vertical disc, with its outer circle free of the curve, forces all remaining entries to approach zero. The coefficients thus extend continuously, and holomorphically by Morera's theorem. Neither side has a sheet $t=0$ by the preceding paragraph, so the generic degrees of the two products agree. Reversing the common polynomial now extends $V$ analytically across the real diameter by the usual monic polynomial in $t$. There is no extra curve confined to that diameter. This also proves the assertion when one side was empty, by identity.
+
+It follows that the closure of $V$ outside $L$ is a bounded closed analytic curve in $\C^2\setminus L$. A polynomial separating any of its points from $L$ would attain a larger modulus at an interior maximum on the curve than on $L$, impossible by the maximum principle and the absence of compact positive-dimensional analytic sets in $\C^2$. This contradiction proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:move}
+Let $\Gamma$ be a closed locally finite disjoint family of smooth properly embedded real lines in $\C^2$. Suppose some ambient holomorphic coordinate $\pi$ projects $\Gamma$ properly to $\C$, injectively and regularly outside a large projected disc. If $Y$ is compact polynomially convex and misses $\Gamma$, an automorphism arbitrarily close to the identity on $Y$ sends all of $\Gamma$ outside any prescribed compact set.
+\end{lemma}
+
+\begin{proof}
+This is the proper-arc argument of Wold and Forstneri\v c--Wold \cite{wold,fw,af}. We give details permitting a locally finite family and projected arcs which can go back and forth in radius. Work in ambient coordinates with $\pi$ the first coordinate. Choose a closed disc $D_s$ containing $\pi(Y)$ in its interior and with the tail properties outside. Only finitely many lines meet the cylinder over $D_s$. On each such line take the closed subarc from its first to its last hit, lengthening slightly at both ends if needed. In taking $s$ we may choose a regular radius for all the curves. The two outer endpoints of each subarc are in the injective projection region. Call their union of compact subarcs $C$. Let $Q$ be the planar polynomial hull of $D_s\cup\pi(C)$. Each remaining open tail projects off this hull since it is connected, unbounded and disjoint from the initial planar compact set. The same holds for every line that did not meet the cylinder.
+
+The union $Y\cup C$ is polynomially convex by the disjoint-arc theorem \cite[Theorem~1.5]{is}. A smooth isotopy in the complement of $Y$ can move the finitely many compact arcs outside the prescribed compact set, keeping polynomial convexity of the union. Shrink the arcs towards interior points along themselves and then move tiny copies along disjoint paths. The theorem of Forstneri\v c and L{\o}w \cite[Theorem~2.1]{fl} gives an automorphism $\alpha$ close to the identity on $Y$ making that displacement. Put $Z$ equal to the inverse image of a closed ball containing the prescribed compact, choosing that ball already in the arc displacement.
+
+We precompose $\alpha$ with a shear $(\xi,w)\mapsto(\xi,w+u(\xi))$. Prescribe $u=0$ on $Q$. Outside $Q$ only finitely many further projected compact arc pieces need attention. On each attached tail take a finite segment from its attachment past its last visit to a disc containing $\pi(Z)$, and on the finitely many other relevant lines take a compact interval covering every such visit. These projected arcs are disjoint and meet $Q$ at most at one endpoint each. Their union with $Q$ has connected complement. Along each choose $u$ continuously so that the shifted curve misses $Z$. At an attached endpoint zero already works. The complement of each compact fibre $Z_\xi$ is path connected by polynomial convexity. A choice at one point works on a small interval, and consecutive choices can be joined in a common fibre on an overlap, traversing a compact avoiding path in a sufficiently short subinterval by openness. Mergelyan approximation gives one polynomial $u$ preserving all strict avoidance inequalities and arbitrarily small on $Q$. Projections beyond the selected pieces already miss $\pi(Z)$. The resulting composition proves the lemma.
+\end{proof}
+
+\section{Two ways to insert a finite batch of poles}\label{sec:insertion}
+
+We describe parallel applications of the same induction. Use $(v,w)$ for the two coordinates of the initial embedded surface.
+\begin{enumerate}
+\item[(a)] For the fibre hypothesis of Theorem~\ref{thm:main}, take $(v,w)=(z,h)$. The first projection is fixed throughout. Boundary displacement uses the auxiliary ambient coordinate $\pi(v,w)=v e^{P(w)}$ from Lemma~\ref{lem:tails}. It is a coordinate since the inverse change multiplies the first coordinate by $e^{-P(w)}$.
+\item[(b)] For the assertion up to finitely many exceptions, take $(v,w)=(u,h)$. Choose $V$ in $M$ so close to $E$ that all the values $v(x)$ on $V\cap M^\circ$ are large enough to have unique simple preimages in $M_*$. Leave in $M^\circ$ the finitely many points $A_0=A\setminus V$ and rename $A\cap V$ as $A$ for the rest of the proof. For boundary displacement use $\pi=v$.
+\end{enumerate}
+In both cases $v$ on $M_*$ is proper, $v(A)$ is closed discrete in the plane, and the initial pair gives a proper embedding including the noncompact boundary. Properness follows from the first coordinate. After processing finitely many values in $v(A)$ we write $A_j$ for the associated punctures, $X_j=M_*\setminus A_j$, and $G_j=(v,w_j)$ for our embedding of $X_j$. It extends across the remaining boundary, is meromorphic at the processed punctures with poles there in the second coordinate and is proper on $X_j$ including its boundary.
+
+In case (b), for a new value $a\in v(A)$ simply add a small nonzero multiple of $1/(v-a)$ to the second coordinate. This produces the desired pole and preserves the embedding elsewhere since it is a translation on each ordinary fibre of $v$. In particular the projection of the boundary has not changed.
+
+In case (a) we need a multiplier tending to one at infinity for the change \eqref{eq:newh}. The following observation permits simultaneous approximation on a compact region and on the relevant parts of the boundary.
+
+\begin{lemma}\label{lem:compact}
+For $U$ as in Lemma~\ref{lem:univalent} and any $R>0$ there is a planar polynomially convex compact $Q_R\supset D_R$ with the following property. For each $R'>R$ one can include $\partial U\cap D_{R'}$ in a larger polynomially convex compact $Q'$ containing $Q_R$, without adding any point of $U\setminus Q_R$.
+\end{lemma}
+
+\begin{proof}
+Each component of $\partial U$ is a properly embedded line and these are disjoint and locally finite. On each of the finitely many meeting $D_R$ take one compact interval covering all its visits to the disc, and let $Q_R$ be the polynomial hull of the disc with those intervals. As in Lemma~\ref{lem:move}, every remaining open tail or unselected line is in the unbounded complement of the original compact set. To cover the further portion use a longer interval on each old line and a compact interval on each further relevant line. The extra arcs are disjoint, attached to $Q_R$ at most at one endpoint each. Hence no further filling is needed and the only additions are boundary points.
+\end{proof}
+
+\heading{A fibre with a survivor}
+In case (a) suppose $a\in v(A)\setminus Q_R$ is a value to be processed. If the whole fibre is to be punctured, use a translation as in (b). Otherwise let $y$ be its unique surviving point and $\kappa=w_j(y)$, using the current lift even when successive insertions are done in the same batch. Choose $\beta$ outside $\overline U\cup Q'$. Such points exist arbitrarily far out since the finite boundary has a smooth unbounded arc and an exterior side. There is a function
+\[
+ m_a(\xi)=\frac{\xi-\beta}{\xi-a}
+            \exp\big(p(1/(\xi-\beta))\big)
+\]
+holomorphic except at the indicated exceptional points, with $p$ a polynomial, $p(0)=0$, such that $m_a$ is arbitrarily close to $1$ on $Q'$. Indeed neither $a$ nor $\beta$ is in $Q'$, and its complement is connected. A logarithm of $(\xi-a)/(\xi-\beta)$ exists near $Q'$ by joining $a$ to $\beta$ outside it. Approximate that logarithm on $Q'$ with value zero at infinity by polynomials in $1/(\xi-\beta)$ vanishing at infinity. This is ordinary Runge approximation after inversion since adjoining the single point corresponding to infinity preserves connectedness of the complement. The choice ensures $m_a(\infty)=1$, and $m_a$ has a simple pole at $a$ and no zeros on $\overline U$.
+
+Use the new second coordinate
+\begin{equation}\label{eq:mult}
+ \kappa+m_a(v)(w_j-\kappa).
+\end{equation}
+At the survivor the product is holomorphic since $dv(y)\ne0$. The first coordinate gives immersion and there is no other remaining point in this fibre. Every other original entry has $w_j\ne\kappa$ and acquires a pole. On all other fibres we used a nonsingular ambient affine change in the second coordinate, varying holomorphically with the base. This preserves injectivity and immersion. The same reasoning applies to translations at whole fibres, with no condition on branch multiplicities of the deleted entries.
+
+\heading{Summary of the controls}
+After finitely many insertions in case (a) the second coordinate near infinity still has form \eqref{eq:newh} with $v=z$. In case (b) the first coordinate used for boundary displacement is unchanged. Hence at every finite stage $G_j(\partial X_j)$ satisfies Lemma~\ref{lem:move}. The embedded surface $G_j(X_j)$ is proper with the stated boundary since $v$ is proper on $M_*$ and the new punctures are poles. On the region over $Q_R$ and the boundary over $D_{R'}$ the change of $w_j$ can be taken of the form $a_* w_j+b_*$ with $a_*$ uniformly as close to one and $b_*$ as close to zero as desired. For (b) use $Q_R=D_R$ and the fact that the new values have no boundary preimages, so the simple translations can be made small on the indicated compact boundary part. The uniform affine estimates imply ordinary uniform smallness on bounded parts of the old image, and keep large second coordinates large. These assertions hold for any specified finite batch of projected values outside $Q_R$, by taking sufficiently accurate individual approximations.
+
+\section{Choosing the batch after the automorphism}\label{sec:induction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Continue in either case above. The desired open surface is $X=M^\circ\setminus A$ in the notation after the possible finite exceptions. Take a fixed compact exhaustion $T_j$ of $X$. Use $\Phi_j\in\operatorname{Aut}(\C^2)$ for the accumulated automorphisms and write $L_j=\Phi_j^{-1}(B_j)$ for $j\ge1$. Start with $\Phi_0=\id$, $L_0=\varnothing$, $A_0^{\rm proc}=\varnothing$ and $G_0=(v,h)$, where the empty processed set is distinct from the possible finite exception set in the statement.
+
+At step $j$ we require
+\begin{enumerate}
+\item $G_j(\partial X_j)$ misses $L_j$.
+\item A compact $Q_j$ as in Section~\ref{sec:insertion} has been chosen, containing a closed disc which has $\operatorname{pr}_1 L_j$, $v(T_j)$ and $D_j$ in its interior. All values of $v(A)$ in $Q_j$ have been processed. Here $\operatorname{pr}_1$ always means the fixed first coordinate $v$ and is independent of the auxiliary projection $\pi$.
+\item $K_j\subset X$ is a compact domain with real analytic boundary, Runge in $X_j^\circ=M^\circ\setminus A_j$, and its interior contains $T_j$, the preceding $K_{j-1}$ and $G_j^{-1}(L_j)$.
+\end{enumerate}
+The requirements involving $Q_j$ and the processed values will start at step one. Take $K_0=\varnothing$.
+
+\heading{Select the automorphism}
+Suppose these data are in hand. By Lemma~\ref{lem:hull},
+\[
+ Y_j=L_j\cup G_j(K_j)
+\]
+is polynomially convex. It misses $\Gamma_j=G_j(\partial X_j)$. By Lemma~\ref{lem:move} choose $\alpha_j$ arbitrarily close to the identity on $Y_j$ and moving $\Gamma_j$ outside $\Phi_j^{-1}(B_{j+1})$. Set
+\[
+ \Phi_{j+1}=\Phi_j\circ\alpha_j,\qquad
+ L_{j+1}=\Phi_{j+1}^{-1}(B_{j+1}).
+\]
+In particular the \emph{old} boundary image misses the \emph{new} compact $L_{j+1}$. For $j\ge1$ we arrange also
+\begin{equation}\label{eq:inverse}
+ \Phi_{j+1}^{-1}(B_{j-1/2})\subset\mathring L_j .
+\end{equation}
+Indeed $\Phi_j\alpha_j\Phi_j^{-1}$ is arbitrarily close to the identity on $B_j$, so its image of the interior contains the smaller ball by degree. We also make $\Phi_{j+1}G_j$ arbitrarily close to $\Phi_jG_j$ on $K_j$.
+
+\heading{Now select the poles}
+Choose the next radius $R$ so large that the interior of $D_R$ contains
+\[
+ \operatorname{pr}_1 L_{j+1},\quad v(T_{j+1}),\quad
+ v(K_j),\quad D_{j+1},\quad Q_j
+\]
+with the last set omitted initially. Choose $Q_{j+1}\supset D_R$ as in Lemma~\ref{lem:compact} in case (a), using $D_R$ itself in case (b). Process \emph{all} the still unprocessed values of $v(A)$ in $Q_{j+1}$. This is a finite batch. If $j\ge1$ these values are outside $Q_j$, so the insertion procedure of Section~\ref{sec:insertion} applies with $Q_j$ as its old compact, extending the approximating compact on the boundary up to $D_R$. At the first step use an empty old compact. For that step the boundary approximation in (a) works by taking a finite disjoint family of compact subarcs of $\partial U$ covering its intersection with $D_R$ in place of $Q'$. It is polynomially convex and contains no point of $U$.
+
+The resulting $G_{j+1}$ still sends the boundary off $L_{j+1}$, since its part over $D_R$ was compact and disjoint before the insertions. For $j\ge1$ we can arrange
+\begin{equation}\label{eq:old}
+ G_{j+1}(X_{j+1}\setminus\mathring K_j)\cap L_j=\varnothing .
+\end{equation}
+Indeed $G_j(X_j\setminus\mathring K_j)$ is closed by properness and disjoint from $L_j$. Points with first coordinate outside $Q_j$ remain outside $L_j$ automatically. Over $Q_j$ use the uniform affine estimates in Section~\ref{sec:insertion}. Large entries stay too large to hit $L_j$, and bounded entries keep their positive distance by sufficiently close approximation. This also permits arbitrary closeness of $\Phi_{j+1}G_{j+1}$ to $\Phi_{j+1}G_j$ on $K_j$. The crucial separation here is from $L_j$. We allow new returns to $L_{j+1}$ in the interior, and include all of them in the next protected core.
+
+\heading{The next compact domain}
+The compact
+\[
+ T_{j+1}\cup K_j\cup G_{j+1}^{-1}(L_{j+1})
+\]
+lies in $X_{j+1}^\circ$ and has $|v|<R$. Its Runge hull in $X_{j+1}^\circ$ still has $|v|<R$ by the maximum principle on filled holes. It therefore contains no unprocessed puncture, by our choice of the batch. Choose a slightly larger Runge compact domain with real analytic boundary still in $|v|<R$ and in $X_{j+1}^\circ$, using a smooth Runge neighbourhood and real analytic boundary approximation. This gives $K_{j+1}\subset X$ satisfying (3). The inclusion of the fixed exhaustion sets ensures that the $K_j$ exhaust $X$.
+
+\heading{Limit}
+The maps $F_j=\Phi_j G_j$ restrict to injective holomorphic immersions on $X$. We can choose the errors on $K_j$ in passing from $F_j$ to $F_{j+1}$ summable and sufficiently small that the limit is an embedding on each $K_{j-1}$. Indeed choose a uniform tolerance on $K_j$ preserving embedding on $K_{j-1}$ by Cauchy estimates and compact stability, and bound the sum of later errors by that tolerance, allocating a geometric series at successive steps. The limit $F$ is then holomorphic, injective and immersive on $X$. By \eqref{eq:inverse} and \eqref{eq:old},
+\[
+ \|F_{j+1}(x)\|>j-\tfrac12
+ \qquad (x\in K_{j+1}\setminus\mathring K_j,\ j\ge1).
+\]
+The total later error on this shell tends to zero. Thus $F$ is proper and is the desired embedding.
+\end{proof}
+
+\section{What the construction uses}
+
+The two projections play different roles. The fixed coordinate determines which new punctures can be inserted beyond the previous compact obstacle. The auxiliary coordinate only has to separate the remaining boundary arcs near infinity to displace them. It need not behave well on the puncture ends. In particular essential behaviour there under an ambient coordinate change is harmless.
+
+Without the polar hypothesis the initial unbounded univalent base change need not be available. For example if the punctures form finer and finer angular nets on circles with radii increasing to one, they may approach every boundary point nontangentially. The present proof makes no assertion about that case. More generally it still requires a compact lift and does not yield an initial compact embedding for every bordered surface.
+
+\begin{thebibliography}{9}\small
+\bibitem{af} A. Alarc\'on and F. Forstneri\v c, \emph{Embedded complex curves in the affine plane}, \href{https://arxiv.org/abs/2301.10304}{arXiv:2301.10304}, especially Lemma~2.2.
+\bibitem{fw} F. Forstneri\v c and E. F. Wold, \emph{Embeddings of infinitely connected planar domains into $\C^2$}, Anal. PDE 6 (2013), \href{https://arxiv.org/abs/1110.5354}{arXiv:1110.5354}.
+\bibitem{fl} F. Forstneri\v c and E. L{\o}w, \emph{Global holomorphic equivalence of smooth submanifolds in $\C^n$}, Indiana Univ. Math. J. 46 (1997), \href{https://users.fmf.uni-lj.si/forstneric/papers/1997IndianaUniv.Math.J.pdf}{Theorem~2.1}.
+\bibitem{gabard} A. Gabard, \emph{Sur la repr\'esentation conforme des surfaces de Riemann \`a bord et une caract\'erisation des courbes s\'eparantes}, \href{https://ems.press/content/serial-article-files/43111?nt=1}{Comment. Math. Helv. 81 (2006), 945--964}.
+\bibitem{is} A. J. Izzo and E. L. Stout, \emph{Polynomially convex arcs in polynomially convex simple closed curves}, \href{https://arxiv.org/abs/2103.17214}{arXiv:2103.17214}, Theorem~1.5 and references there.
+\bibitem{kp} F. Kutzschebauch and P.-M. Poloni, \emph{Embedding Riemann surfaces with isolated punctures into the complex plane}, \href{https://arxiv.org/abs/1811.08157}{arXiv:1811.08157}.
+\bibitem{stol} G. Stolzenberg, \emph{Uniform approximation on smooth curves}, Acta Math. 115 (1966), 185--198.
+\bibitem{wold} E. F. Wold, \emph{Proper holomorphic embeddings of finitely and some infinitely connected subsets of $\C$ into $\C^2$}, Math. Z. 252 (2006), 1--9.
+\bibitem{inner} \emph{An inner coordinate on the prescribed bordered surface}, companion research draft, 29 December 2026.
+\end{thebibliography}
+\end{document}

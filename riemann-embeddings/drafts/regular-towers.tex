@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A restriction on arbitrarily long chains of covers}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Chains of covers}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries A restriction on arbitrarily long\\[3pt] chains of covers\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent A double cover of an embedded curve has embedded compact pieces, by lifting into its normal bundle and shrinking the transverse coordinate. Can one put a given compact surface into an iterated double cover of a planar domain? The obstruction below allows arbitrarily many steps and no degree bound for regular quotients. It uses the intermediate step at which the projected fundamental group first becomes cyclic.
+
+\section{Results}
+
+Fix a compact connected Riemann surface $R$ of genus $g\ge2$, a point $p$, and $X=R\setminus\{p\}$. Write $X_j$ for an exhaustion by complements in $R$ of decreasing closed coordinate discs about $p$. Each $X_j$ is open. An open surface below means a connected noncompact Riemann surface.
+
+\begin{theorem}\label{thm:rigid}
+There is a finite set $E\subset R$ with the following property for $p\notin E$. Given a compact $K\subset X$, for every sufficiently large $j$, every holomorphic map
+\[
+ u:X_j\longrightarrow Y
+\]
+into any open surface $Y$ with noncyclic image of $\pi_1$ embeds a neighbourhood of $K$ and satisfies
+\[
+ A(u(K))\cap u(K)=\varnothing
+ \qquad\hbox{for every nonidentity } A\in\operatorname{Aut}(Y).
+\]
+The same $j$ works for all the target surfaces and maps.
+\end{theorem}
+
+The source may be taken to be any domain containing $X_j$ as long as noncyclicity is tested on $X_j$. We count the trivial group as cyclic.
+
+\begin{corollary}\label{cor:regular}
+For $p\notin E$ there is a compact bordered piece of $X$ that does not admit a holomorphic embedding into any surface obtained from a planar open surface by a finite sequence of the following operations in any order.
+\begin{enumerate}
+ \item Take a subdomain or an unbranched covering.
+ \item Take a regular branched cover, meaning a quotient map in the reverse direction by a properly discontinuous group of holomorphic automorphisms, with stabilizers allowed.
+\end{enumerate}
+In particular the length of a proposed tower of branched double covers is unrestricted.
+\end{corollary}
+
+\begin{corollary}\label{cor:liftable}
+After enlarging the finite set $E$, given any positive integer $D$, the conclusion of Corollary~\ref{cor:regular} still holds with one more operation available at every step. Take a nonconstant holomorphic map $q:Z\to Y$ of valence at most $D$ for which some $v\in\OO(Z)$ makes
+\[
+ (q,v): Z\longrightarrow Y\times\C
+\]
+an injective immersion, and pass from $Y$ to $Z$. Here the excluded compact piece can depend on $D$.
+\end{corollary}
+
+\noindent This includes chains of finite projections of uniformly bounded individual degrees which lift over their own bases. The total degrees can grow at any rate. We use the bounded-valence obstruction of \cite[Section~3]{proj} for Corollary~\ref{cor:liftable}. The first two results are independent of any plane embedding obstruction.
+
+\section{The finite exceptional set}\label{sec:exceptional}
+
+Take $E$ to consist of fixed points of nonidentity holomorphic automorphisms of $R$ and points totally ramified in a holomorphic map of degree $m\ge2$ from $R$ onto a compact surface $B$ of positive genus. Total ramification means the fibre consists of one point. The first set is finite by finiteness of the automorphism group and isolation of the fixed points.
+
+For the second set, Riemann--Hurwitz gives $m\le2g-1$. The pullback under such a map $b$ gives a subspace of $H^1(R,\RR)$ whose Hodge-orthogonal projection is $P=m^{-1}b^*b_*$. Indeed $b_*$ is the adjoint for the intersection pairings, integral by unimodularity, with $b_*b^*=mI$. The pullback space is invariant under the Hodge star, so its intersection-orthogonal complement is its Hodge-orthogonal complement. The integral matrices $mP$ have bounded operator norm in one fixed norm. Only finitely many occur. Each complexified range meets $H^{1,0}(R)$ in a nonzero space, precisely the pullback of holomorphic differentials. At a point of total ramification they all vanish. Each such space has a finite common zero set.
+
+\section{Compactness of disc groups}\label{sec:groups}
+
+Use the topology of locally uniform convergence on $\operatorname{Aut}(\D)$. Automorphisms taking $0$ into a fixed compact subset form a compact set. In a discrete group acting freely, every nonidentity element is hyperbolic or parabolic.
+
+\begin{lemma}\label{lem:uniform}
+Suppose $\Gamma_j$ are discrete groups acting freely on $\D$, each containing two noncommuting elements in a fixed compact subset of $\operatorname{Aut}(\D)$. Then one neighbourhood of the identity meets all the $\Gamma_j$ only in the identity. Given finitely many sequences $A_{i,j}\in\Gamma_j$ converging to $A_i$, the group generated by the limits is discrete and acts freely. A relation in the limits holds for all sufficiently large $j$ for the corresponding word.
+\end{lemma}
+
+\begin{proof}
+We give the commutator argument, related to the uniform discreteness estimates of J\o rgensen \cite{jo}. Within any one of these groups, if $C\ne1$ and $HCH^{-1}$ commutes with $C$, then $H$ commutes with $C$. For a hyperbolic $C$, the conjugating element preserves the pair of endpoints, and an interchange would be an elliptic involution. For parabolic $C$ the conjugating element fixes its unique endpoint. A hyperbolic element fixing that point would give arbitrarily small nontrivial translations by conjugation of $C$, impossible. The centralizer of a nonidentity element is abelian.
+
+Two noncommuting elements cannot both be sufficiently close to the identity. Indeed for matrix lifts near $I$ in $\mathrm{SL}_2(\RR)$ a fixed submultiplicative norm gives
+\[
+ \|[U,V]-I\|\le C\|U-I\|\|V-I\|.
+\]
+Use $UV-VU=(U-I)(V-I)-(V-I)(U-I)$ and bounded inverses. For $U,V$ close enough to $I$, repeatedly replacing $V$ by $[U,V]$ gives a sequence tending to the identity. None of these commutators commutes with $U$ by the preceding conjugation observation, contradicting discreteness.
+
+If some nonidentity $C_j\in\Gamma_j$ tended to the identity, at least one of the bounded noncommuting elements, say $H_j$, would fail to commute with $C_j$. Then $C_j$ and $H_j C_j H_j^{-1}$ would violate the last conclusion. This proves uniform discreteness. Word convergence now gives both the relation assertion and discreteness of the limit group, using a smaller identity neighbourhood. A nonidentity elliptic element in a discrete group has finite order, excluded by the relation assertion and torsion freeness in the approximants.
+\end{proof}
+
+\begin{lemma}\label{lem:cusp}
+If a discrete group $\Gamma$ acting freely on $\D$ contains a parabolic $P$, the end in $\D/\langle P\rangle$ corresponding to its fixed point projects to a punctured disc end of $\D/\Gamma$, by a finite covering on sufficiently small such neighbourhoods.
+\end{lemma}
+
+\begin{proof}
+Work in the upper half-plane and conjugate the fixed point to infinity. Its stabilizer consists of translations by the integer multiples of a primitive translation which we take to be $T(z)=z+1$. We verify the horodisc estimate. If a determinant-one real group matrix $A$ has lower left entry $c\ne0$ with $|c|<1$, the successive matrices $A_{k+1}=A_kTA_k^{-1}$ starting at $A$ have lower left entries $c_{k+1}=-c_k^2$. Their upper left entries satisfy $a_{k+1}=1-a_k c_k$, hence stay bounded and tend to one. The upper right entries $a_k^2$ and lower right entries $1+a_k c_k$ of the successive matrices tend to one. This would give distinct group elements tending to $T$. Consequently $|c|\ge1$. By the formula for the imaginary part, the horodisc $\operatorname{Im}z>1$ misses every translate by an element outside the stabilizer. The quotient by the primitive translation is a punctured disc and $P$ is a nonzero power of that translation.
+\end{proof}
+
+\section{Limits for varying targets}\label{sec:limit}
+
+Take $p\notin E$. Let $u_j:X_j\to Y_j$ be any sequence with noncyclic images of the fundamental group, passing to a subsequence of indices if desired. By uniformization all the targets are hyperbolic, since an open surface covered by $\C$ has cyclic or trivial fundamental group. Write $P:\D\to X$ for the universal cover with base point $P(0)$ in $X_1$. Then $V_j=P^{-1}(X_j)$ are connected, simply connected and increasing to $\D$, since $\pi_1(X_j)\to\pi_1(X)$ is an isomorphism. Let $\Pi$ be the deck group of $P$ with a fixed finite set of free generators.
+
+Use universal covers $P_j:\D\to Y_j$ with $P_j(0)=u_j(P(0))$ and deck groups $\Gamma_j$. Lift $u_jP$ to $U_j:V_j\to\D$ with $U_j(0)=0$. The lifts satisfy
+\begin{equation}\label{eq:equivariant}
+ U_j(\gamma z)=\rho_j(\gamma)U_j(z),\qquad
+ \rho_j:\Pi\longrightarrow\Gamma_j.
+\end{equation}
+By normality, after passing to a subsequence $U_j$ tends to a holomorphic $U:\D\to\D$ uniformly on compact subsets. The limit lies in the open disc since it fixes zero. For each generator $\gamma$, the points $\rho_j(\gamma)0=U_j(\gamma 0)$ stay in a compact subset, so pass again to limits $\rho(\gamma)$ of the transformations.
+
+Some pair of the finite list does not commute along a subsequence. Indeed discrete abelian groups acting freely on the disc are cyclic or trivial by the fixed point description in Section~\ref{sec:groups}. Lemma~\ref{lem:uniform} shows that this pair still does not commute in the limit. In particular $\Lambda=\rho(\Pi)$ is discrete and acts freely, and $U$ is nonconstant by \eqref{eq:equivariant} since its constant value would have been fixed by the whole group.
+
+\begin{lemma}\label{lem:peripheral}
+A simple loop about $p$ maps under $\rho$ to a nontrivial parabolic element.
+\end{lemma}
+
+\begin{proof}
+Write $\delta$ for the corresponding element of $\Pi$, up to conjugacy. Its image cannot be hyperbolic. A holomorphic map from the punctured neighbourhood to $\D/\Lambda$ shortens hyperbolic lengths by Schwarz--Pick and the punctured disc contains peripheral loops of arbitrarily small hyperbolic length.
+
+Suppose $\rho(\delta)=1$. By Lemma~\ref{lem:uniform}, $\rho_j(\delta)=1$ for all large $j$. On a punctured neighbourhood of $p$ the map given by the limit thus lifts to a single-valued disc map and extends into $\D$ at $p$ by boundedness and the maximum principle. Denote its value there by $b$. Take the lift specified by a fixed path from the base point, and the corresponding lifts on truncated neighbourhoods for the $j$th maps. On each fixed circle about $p$ these latter lifts converge to the former. This follows by lifting the path and one turn of the circle to the fixed $\D$ over $X$ and using compact convergence on that path.
+
+There is a small closed hyperbolic disc about $b$ projecting injectively under all $P_j$ for large $j$. Otherwise nonidentity elements with displacement tending to zero at $b$ have a subsequence converging to an element fixing $b$, necessarily the identity by Lemma~\ref{lem:uniform} applied with this additional sequence. That contradicts uniform discreteness. Choose a fixed small circle so that the lifted circle images for large $j$ lie in the interior of this disc. The compact surface obtained by deleting the smaller coordinate disc bounded by that circle from $R$ lies in $X_j$. Its boundary therefore maps into an embedded closed disc in $Y_j$.
+
+The entire compact surface must map into that disc. The intersection of its image with the complement of the closed disc would be open by the open mapping theorem and relatively closed by compactness. The complement is connected, and containing it would force a compact set to contain the noncompact surface outside one compact disc. The map on this core would have trivial image of the fundamental group, contradicting the choice of $u_j$ since the core carries all of $\pi_1(X_j)$.
+\end{proof}
+
+\begin{lemma}\label{lem:onto}
+The map induced by $U$ identifies $X$ conformally with $\D/\Lambda$. Moreover, every convergent sequence of elements of $\Gamma_j$, also along any further subsequence, has its limit in $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda'$ be $\Lambda$ or the group generated by it and the limit of one such additional sequence. It is discrete and acts freely by Lemma~\ref{lem:uniform}. Then $U$ induces a nonconstant holomorphic map $X\to\D/\Lambda'$. At the puncture it first lifts to the cylinder $\D/\langle\rho(\delta)\rangle$, conformally a punctured disc since $\rho(\delta)$ is parabolic. The lifted map has nonzero winding and is bounded, hence extends with value zero at $p$. By Lemma~\ref{lem:cusp} there is a puncture filling of the target at the corresponding cusp and the map extends holomorphically to $R$ with value that added point.
+
+The extended map is open and has compact image. Thus the filled target is compact and the map is onto. The target before filling had a nonabelian fundamental group, so the filled target has positive genus, being compact with only one point removed before filling. The added point has just $p$ over it. By the definition of $E$ this finite map has degree one. Taking first $\Lambda'=\Lambda$ proves the identification, and then any larger group gives the same degree-one conclusion. Since the map to the latter target factors through $\D/\Lambda$, this forces $\Lambda'=\Lambda$.
+\end{proof}
+
+\section{Injectivity and automorphisms}\label{sec:auto}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+If a conclusion failed for arbitrarily large indices, use the preceding argument on a sequence of failures. By Lemma~\ref{lem:onto} the limit lift $U$ is a disc automorphism. It follows that the $u_j$ are immersive on any fixed compact subset for large $j$. They are injective there as well. Otherwise lift the two colliding points to $x_j,y_j$ in a fixed compact subset of $\D$, taking converging subsequences. The sets admit such lifts by a finite covering by compact coordinate neighbourhoods. There are $\beta_j\in\Gamma_j$ with $U_j(x_j)=\beta_j U_j(y_j)$. Pass to a convergent subsequence, possible since both sides involve points in a fixed compact set. By Lemma~\ref{lem:onto}, $\lim\beta_j=\rho(\gamma)$ for a fixed $\gamma\in\Pi$. Uniform discreteness gives $\beta_j=\rho_j(\gamma)$ eventually. Thus $U_j(x_j)=U_j(\gamma y_j)$, and the two arguments converge to the same point since $U$ is injective. Local uniform univalence near that point forces $x_j=\gamma y_j$, a contradiction. Working on a slightly larger compact neighbourhood gives the asserted embedding.
+
+Suppose now nonidentity automorphisms of $Y_j$ take some point of $u_j(K)$ into $u_j(K)$. Choose lifts $B_j$ normalizing $\Gamma_j$ with $B_j U_j(x_j)=U_j(y_j)$ for arguments in a fixed compact subset. After passing to a subsequence $B_j\to B\in\operatorname{Aut}(\D)$. For each generator $\gamma$, the sequences
+\[
+ B_j^{\pm1}\rho_j(\gamma)B_j^{\mp1}\in\Gamma_j
+\]
+have limits in $\Lambda$. Hence $B$ normalizes $\Lambda$ and induces an automorphism of $X$. Any such automorphism extends to $R$ fixing the unique puncture, by properness and removability. It is the identity by $p\notin E$. Hence $B\in\Lambda$. Multiplying $B_j$ by a suitable $\rho_j(\gamma_0)$ we obtain other lifts tending to the identity. For these lifts the commutators with our two bounded noncommuting generators belong to $\Gamma_j$ and tend to the identity. Thus they are trivial eventually. No nonidentity element of $\operatorname{Aut}(\D)$ can centralize two such generators: for a hyperbolic or parabolic element the centralizer is abelian and for a nonidentity elliptic element a commuting transformation must preserve its centre. This contradicts the nontriviality of the given automorphisms.
+\end{proof}
+
+\section{Applying the rigidity to chains}\label{sec:chain}
+
+\heading{One-boundary cores}
+Take a compact core $K$ of genus $g$ with one boundary circle. An embedding of a neighbourhood of $K$ in an open surface induces an injection of $\pi_1(K)$. Indeed the complement on the other side of this circle is connected and noncompact. The boundary circle is incompressible there since it does not bound a disc on that side. It is also incompressible in $K$ since $g>0$. Van Kampen's theorem for the union along the boundary collar gives the injection. In particular the image is noncyclic. No planar domain admits such an embedded core, by genus.
+
+\begin{proof}[Proof of Corollary~\ref{cor:regular}]
+Suppose there are embeddings for arbitrarily large $X_j$ into the top surfaces of the indicated chains. Compose the embedding successively with the maps going down the chain. At the start the induced fundamental group image is noncyclic by the core observation. At the bottom it must be cyclic for sufficiently large $j$, by Theorem~\ref{thm:rigid} and planarity. Look at the \emph{first} step at which it becomes cyclic. Denote the preceding map by $u:X_j\to Z$ and the step by $q:Z\to Y$. This selection has no dependence on a uniform bound on the chain lengths.
+
+Unbranched covering maps preserve noncyclicity by injectivity on fundamental groups. An inclusion of a subdomain would preserve the embedding of the core, since the preceding map embeds its neighbourhood by Theorem~\ref{thm:rigid}. The composite would then still have noncyclic image. For a regular branched cover, all identifications and all nontrivial stabilizers come from holomorphic automorphisms of $Z$. Theorem~\ref{thm:rigid} rules them out on $u(K)$, so the composite again embeds a neighbourhood of $K$, giving the same contradiction. Passing from an excluded open piece to a compact one only requires enlarging it slightly.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:liftable}]
+Add to $E$ the finite exceptional set in \cite[Section~3]{proj}. Fix $D$ and use a core $K$ large enough to contain a compact piece having no plane embedding with a nonconstant coordinate of valence at most $D$, as guaranteed there. Repeat the first-step argument. It remains to consider $q:Z\to Y$ of bounded valence admitting a lift $(q,v)$. Since $qu$ has cyclic fundamental group image, it lifts to the covering $\widetilde Y$ corresponding to that cyclic subgroup. The covering surface is conformally planar. By uniformization it is a disc, plane, punctured plane, punctured disc or annulus. Let $s$ be a univalent plane coordinate on this surface and $\widetilde u$ the lift of $qu$. The pair
+\[
+ (s\circ\widetilde u,\ v\circ u)
+\]
+embeds a neighbourhood of $K$. Indeed $u$ embeds such a neighbourhood, and after passage back to the base the pair is $(q,v)\circ u$. On that neighbourhood the first coordinate has valence at most $D$, since the projected fibre of $q$ has at most that valence and $u$ is injective. This contradicts the choice of $K$.
+\end{proof}
+
+\heading{Relation to the embedding question}
+A degree-two finite map onto an open surface admits a holomorphic lift to the product of the base with $\C$. The trace-free part of its direct image sheaf is a holomorphic line bundle and is trivial on the open surface. A generating section gives the second coordinate, locally a unit times the square root parameter at a branch. Whenever the base has a plane embedding near the relevant compact set, a holomorphic normal tube and a small transverse scaling embed the compact piece upstairs. A chain of such steps is therefore a natural construction to consider. Corollary~\ref{cor:regular} obstructs this construction even on compact pieces, with no bound on the product of the degrees.
+
+A general embedding in $\C^2$ has no such chain given. Its maps to the coordinate lines have trivial fundamental group image from the outset and their valences can be arbitrarily large. This leaves the original question open. These are research arguments without a claim of priority or independent verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{jo} T. J\o rgensen, \href{https://doi.org/10.2307/2373814}{On discrete groups of M\"obius transformations}, Amer. J. Math. \textbf{98} (1976), 739--749. Context for the elementary group estimates.
+\bibitem{tube} F. Forstneri\v c and E. F. Wold, \href{https://arxiv.org/abs/1801.07645}{Runge tubes in Stein manifolds with the density property}, for a global tube theorem when the base is properly embedded.
+\bibitem{proj}\emph{Bounded valence and the plane embedding problem for open Riemann surfaces}, companion working draft, 29 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue!55!black]{hyperref}
+\title[Research note]{A compactness obstruction for projections on an exhaustion}
+\author{Zhijian Chen}
+\date{}
+\hypersetup{pdftitle={A compactness obstruction for projections on an exhaustion},pdfauthor={Zhijian Chen}}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{center}
+\small\itshape Archival reading copy. The monograph contains the revised treatment.
+\end{center}
+Working result. No assertion of priority. The issue is the prescribed conformal structure.
+
+Let $R$ be a compact connected Riemann surface, $p\in R$, and $X=R\setminus\{p\}$. Suppose there are holomorphic embeddings $(f_j,g_j)$ on an exhaustion of $X$, with the valence of $f_j$ bounded by an integer $N$ independent of $j$. Valence counts points of a general fibre, or equivalently bounds the number of distinct points of every fibre. No compatibility is assumed.
+
+\textbf{Conclusion.} If $R$ has positive genus there are finite maps $q:R\to Y$ and $r:Y\to\mathbb P^1$ of compact connected surfaces with $\deg q=m\ge 2$, $m\deg r\le N$, $(r q)^{-1}(\infty)=\{p\}$, a divisor $E_0$ on $Y$ and an integer $k$ such that
+\[
+K_R\sim q^*E_0+k p.
+\]
+For a fixed $R$ of genus at least two and all but finitely many $p$, this is impossible.
+
+\section*{The limiting projection}
+
+Normalize $f_j$ by affine transformations so it vanishes at a fixed point and its maximum absolute value on a fixed compact coordinate disc about that point is one. Passing to a subsequence the sets of preimages of $0,1$ have only a finite set of limit points in $X$ (take limits of padded lists in $R$). On the connected complement Montel gives a spherical limit. It is finite at some point by the normalization, and holomorphic everywhere there by Hurwitz. Around each exceptional point, converge on a small circle and use the maximum principle to get ordinary uniform convergence on its disc. Thus $f_j\to f$ locally uniformly with $f$ nonconstant. Valence is at most $N$ by Rouché, so the great Picard theorem gives a meromorphic extension to $R$ with its unique pole at $p$. Write $d=\deg f\ge2$.
+
+For each fixed disc in the base of radius $T$ with regular boundary, use nested somewhat larger discs with regular boundaries. On the fixed compact part $f^{-1}(\overline D_{T'})$, $T'>T$, the components of $f_j^{-1}(D_T)$ there form a proper finite map of total degree $d$ by uniform convergence on the outer boundary and Rouché. Other possible faraway sheets are ignored. Above compact subsets of $U=\mathbb C\setminus\{\text{finite branch values of }f\}$ the selected sheets identify with the $f$-sheets by nearby inverse branches. The identifications are compatible on fixed compact overlaps for large $j$. No claim is made that branching over the deleted values is unchanged.
+
+\section*{An invariant family of configurations}
+
+At a regular base point on a labelled sheet cover write $w_{j,a}=g_j(x_{j,a})$ and consider every ordered triple ratio
+\[
+\frac{w_{j,a}-w_{j,b}}{w_{j,a}-w_{j,c}}.
+\]
+On a connected component of the finite covering of $U$ which labels all sheets these functions omit $0,1,\infty$. They are defined on each compact for all sufficiently large $j$. By Montel and diagonal extraction the limits either omit the three values or are constant, possibly one of them. In particular a ratio tending to $0$ at one regular value tends to $0$ everywhere on that component. All statements transform by permutation under continuation. These limits extend meromorphically over the compactification of the labelling cover by great Picard.
+
+Take a closest pair at a fixed regular value, passing to a subsequence to keep its labels fixed. Take its group $B$ consisting of the points whose distances from one member divided by the pair distance stay bounded. All distances inside $B$ are comparable to the pair distance there, and all distances to outside sheets dominate them by a factor tending to infinity. These two properties persist on compact subsets under continuation, by the triple limits. For $d=2$ just take the two sheets. Any two groups with these properties meeting at a point coincide. Indeed a common point sees every other member at its own smallest scale. The monodromy translates thus partition the sheets since monodromy is transitive.
+
+The blocks define an intermediate covering over $U$, hence a factorization $f=r q$ after filling the punctures by the ordinary local power maps. In particular $q^{-1}(q(p))=\{p\}$. For each block the limits give $m$ distinct points of an affine line modulo translations and nonzero scalings, meromorphically in the labels. One may use two entries as $0,1$ and the ratios for the others.
+
+Choose one meromorphic function $h$ on $R$ realizing the limiting differences up to a common factor on each generic block. Here is a descent argument. Center the normalized entries $v_a$ by subtracting the block mean. Choose a meromorphic $u$ on $R$ with prescribed values at a single regular block so that $\sum_{a\in B} u(a)v_a$ is nonzero there (Riemann-Roch). Put
+\[
+h(a)=v_a\big/\sum_{b\in B}u(b)v_b.
+\]
+This expression is invariant under choice of affine normalization and relabelling that keeps the given sheet. It descends and is meromorphic on $R$, since the ratios are meromorphic on the compact labelling surface. On generic sheets define
+\[
+D_h(a)=\prod_{b\in B,\ b\ne a}(h(a)-h(b)),\qquad \omega=df/D_h.
+\]
+Symmetry gives a nonzero meromorphic differential on $R$.
+
+\section*{The winding argument}
+
+For the selected finite cover above $D_T$ define
+\[
+P_j(z,w)=\prod_a(w-w_{j,a}(z)),\qquad
+ \omega_j=\frac{df_j}{P_{j,w}(f_j,g_j)}.
+\]
+The coefficients extend holomorphically through the branch values by boundedness. The differential is holomorphic and nonvanishing even there. At a ramification point of index $e$ use $f_j=z_0+s^e$, $g_j=g_j(0)+c s+O(s^2)$ with $c\ne0$. The $e-1$ nontrivial factors in the same local fibre each have a simple zero and all others are nonzero by injectivity. Thus the numerator and denominator vanish to the same order. This argument permits simultaneous ramification and changes in the number and positions of branch values.
+
+Fix $y\in Y$ over a finite $z_0$. Take a small base circle about $z_0$ with collar avoiding all critical values, zeros, poles and exceptional fibres in the preceding descriptions, except possibly at the centre of the disc it bounds. On the collar identify the selected sheets as above. Form the nonzero functions $H_j=\omega_j/\omega$, pulling back $\omega_j$ by the identification, so $H_j=D_h/P_{j,w}$. Uniformly there,
+\[
+H_j(a)/H_j(b)\longrightarrow 1\quad (qa=qb).
+\]
+Indeed within the block the products of differences agree in ratio by construction, and the outside factors cancel asymptotically since the block diameter divided by each outside distance tends to zero. Hence the arithmetic mean of $H_j$ along each $q$-fibre is a nonzero function on the lifted circle about $y$, and its pullback has ratio to $H_j$ uniformly close to one.
+
+For $x\in q^{-1}(y)$ the lifted circle about $x$ winds $e_x(q)$ times around the circle about $y$. The winding of $H_j$ there is $-\operatorname{ord}_x\omega$. To check the sign and use of trivializations, choose a coordinate $s$ on a fixed disc about $x$. The identified loop is $C^1$ close to the original and its coordinate derivative as a map of collars tends to one. The perturbed loop bounds the local piece of the selected $f_j$-cover in this disc, where the coefficient of $\omega_j$ in $ds$ is holomorphic and nonzero. Thus its winding, including the near-identity derivative, is zero. The denominator coefficient winds by $\operatorname{ord}_x\omega$. Comparing with the mean gives
+\[
+\operatorname{ord}_x\omega=e_x(q)n_y
+\]
+for one integer $n_y$ independent of $x$.
+
+Allowing an arbitrary order at the unique point $p$ over infinity, this proves
+\[
+K_R\sim q^*E_0 + k p,\qquad
+E_0=\sum_{y\ne q(p)} n_y y,\qquad k=\operatorname{ord}_p\omega.
+\]
+No divisibility of $k$ by $m$ is asserted. For example $y^2=x^5-1$ has a single point at infinity, genus two and a plane embedding with first coordinate $y$ of degree five. For $Y=\mathbb P^1$ we have $K_R\sim(2g-2)p$ by linear equivalence on the sphere.
+
+\section*{General marked points}
+
+Any quotient of degree at least two onto a positive genus curve that is totally ramified at $p$ forces $p$ into a finite exceptional set. Indeed Riemann-Hurwitz bounds $m\le 2g(R)-1$. On $H^1(R,\mathbb R)$ the Hodge-orthogonal projection onto the pullback of $H^1(Y,\mathbb R)$ is $P=q^*q_*/m$, with $q_*$ the integral adjoint for the intersection pairing. The pairing is unimodular, $q_*q^*=m I$, and the image of $q^*$ is stable under the Hodge star since a holomorphic map pulls harmonic one-forms back to harmonic one-forms and commutes with star. Hence the intersection-orthogonal complement is also the Hodge-orthogonal complement, as claimed. The operators $mP$ are integral and bounded in a fixed norm, so only finitely many arise. The range complexified and intersected with $H^{1,0}(R)$ is exactly the pullback of the holomorphic differentials on $Y$. These differentials have a common zero at $p$, and their common zero set is finite for each nonzero subspace. The other possibility $Y=\mathbb P^1$ forces $K_R\sim(2g-2)p$, which also holds only at finitely many points for $g\ge2$ by Abel-Jacobi and finiteness of multiplication by $2g-2$ on the Jacobian.
+
+Thus for such a marked surface and each fixed valence bound one compact subset of $X$ rules out all embeddings with this bound for any coordinate, including coordinates obtained by a biholomorphic automorphism of the target. This says nothing about unbounded valence on an exhaustion.
+\end{document}

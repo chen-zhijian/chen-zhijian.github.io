@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Rational functions on a once-punctured curve}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Rational functions}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Rational functions on a once-punctured curve\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent We investigate a restriction on a hypothetical plane embedding of a compact Riemann surface minus one point. The restriction applies even when both coordinates are essential and no ambient automorphism giving a finite projection has been specified. The following is a working argument without a claim of priority or independent verification.
+
+\section{Statement}
+
+Let $R$ be a compact connected Riemann surface of genus $g$, $p\in R$, and $X=R\setminus\{p\}$. Algebraic functions on $X$ below mean regular functions for the algebraic structure induced by $R$, namely meromorphic functions on $R$ with no poles outside $p$.
+
+\begin{theorem}\label{thm:pencil}
+Let $F=(F_1,F_2):X\to\C^2$ be an injective holomorphic immersion. Suppose a nonconstant rational function $H\in\C(z,w)$ has a well-defined meromorphic restriction $H(F)$ which extends meromorphically across $p$. Then $X$ admits a proper algebraic embedding in $\C^2$.
+\end{theorem}
+
+\noindent In particular the result includes polynomials such as $zw$ and ratios such as $z/w$. We allow a base point of the rational function to lie on the image, using meromorphic continuation along the source. A constant value of the composition places the image in an algebraic curve and is included.
+
+\begin{corollary}\label{cor:consequence}
+If $K_R\not\sim(2g-2)p$, every nonconstant rational function of the two coordinates of any injective holomorphic immersion $F$ has an essential singularity at $p$. Equivalently, for such a pair
+\[
+ \C(F_1,F_2)\ \cap\ \mathcal M(R)=\C
+\]
+inside the field of meromorphic functions on $X$, and $F_1,F_2$ are algebraically independent over $\C$.
+\end{corollary}
+\begin{proof}
+For a smooth closed affine plane curve $D=0$, the algebraic differential $dz/D_w=-dw/D_z$ is nonvanishing and regular. Its pullback under an algebraic embedding as in the theorem has divisor supported at $p$, giving the canonical class condition. If the image satisfies a polynomial relation it is contained in an irreducible algebraic curve. Two independent linear forms nonconstant there have bounded valence on $X$ by injectivity and intersection with lines. Great Picard gives meromorphic extensions of both coordinates. Such a pair is itself a proper algebraic embedding, as explained below.
+\end{proof}
+
+\heading{Outline}
+Replace the pencil by one with geometrically irreducible general fibre. If that affine fibre is hyperbolic, a stable reduction argument forces the section defined by $F$ to be meromorphic. The two other cases are a line and a punctured line. We describe their algebraic coordinates using unique factorization. For a punctured line the ratios of the sheet values extend at the missing point. A common exponential factor in the fibre coordinate can then be removed. We check the exceptional fibres, including the case of a pencil with a finite base point.
+
+\section{Reduction to a primitive pencil}\label{sec:primitive}
+
+We may suppose $g\ge1$, since a sphere minus one point is an affine line. If both coordinates extend meromorphically, at least one has a pole at $p$ and their pair is proper. An injective algebraic immersion proper in the analytic topology here is an algebraic embedding. Its analytic image is closed, and it contains a Zariski open part of the irreducible curve which is its algebraic closure. Thus it is the whole curve. It is smooth by the proper immersion and injectivity, and the generically one-to-one map in characteristic zero is birational, with regular inverse on the smooth curve.
+
+Assume, therefore, that some coordinate is essential. Then the image is Zariski dense by the linear projection argument in Corollary~\ref{cor:consequence}. The relative algebraic closure of $\C(H)$ in $\C(z,w)$ is a finite extension of $\C(H)$ and is a rational function field $\C(h)$. Indeed its smooth projective curve is dominated by the plane and thus by a general line, hence is rational by Riemann--Hurwitz. The finite extension assertion is the usual finiteness of the relative algebraic closure in a finitely generated field extension. Write
+\[
+ h=A/B,\qquad \gcd(A,B)=1,\qquad H=Q(h)
+\]
+with $A,B\in\C[z,w]$ and $Q$ rational on the sphere. We call $h$ primitive. Its generic fibre is geometrically integral, by relative algebraic closedness and characteristic zero. Since $Q(h(F))$ extends meromorphically at $p$, so does $h(F)$ by finiteness of $Q$ or great Picard. This gives a nonconstant finite map $f_0:R\to\PP^1$.
+
+Remove the finite base locus $A=B=0$ from the plane, obtaining a smooth surface $U$ with a morphism $h:U\to\PP^1$. The immersion $F$ hits the base locus only finitely often. The general fibre is a smooth connected affine curve. Over an open subset of the base it forms a smooth family admitting a smooth projective compactification with the omitted points a finite unramified multisection. This follows by taking the smooth projective model of the generic curve and spreading it out, shrinking the base to preserve smoothness, the open inclusion and the distinct omitted points. We work with the affine fibre in $U$, so its omitted points include any needed to remove the base locus.
+
+\section{Extension for hyperbolic general fibres}\label{sec:hyperbolic}
+
+\begin{lemma}\label{lem:hyperbolic}
+If the smooth general fibre has compactification genus $\gamma$ and $n$ omitted points with $2\gamma-2+n>0$, the coordinates of $F$ extend meromorphically at $p$.
+\end{lemma}
+
+\begin{proof}
+Pull the family back along $f_0$ near $p$. Outside the centre of a sufficiently small coordinate disc we have a smooth family of punctured curves and a holomorphic section given by $F$. After a finite base change label the omitted points, and apply stable reduction for pointed curves \cite[Section 5.5]{alper}. The base change may be made algebraically on curves and then restricted to a disc at a point over $p$. Locally in the base parameter it has the form $s\mapsto s^m$ in suitable coordinates. We obtain a proper family of stable pointed curves $\mathcal C\to\D$, with a section $\sigma$ on the punctured disc avoiding the marked points. The central fibre has only nodes, and each normalized component minus the nodes and marked points is hyperbolic by stability. Use a projective embedding of the family locally over the base. We show that $\sigma$ extends as a map to the total space.
+
+\heading{Rescaled sections}
+For any $r_j>0$ tending to zero, $\sigma(r_j\zeta)$ is a normal family on compact subsets of $\C^*$. Otherwise, in a fixed parameter disc compactly contained there, projective derivatives become unbounded on an interior compact. Centre at a point maximizing the derivative times distance to the boundary and rescale by the reciprocal derivative. On discs of radii tending to infinity the new derivatives are bounded by two and the derivative at zero is one. Compactness and local convergence in projective charts give a nonconstant entire map into the central fibre.
+
+Any nonconstant limit of these maps must avoid all nodes and marks. At a mark use a local equation of the marked section and Hurwitz's theorem. At a node use the local model $xy=s^a$ with $a\ge1$ and a possible unit absorbed into one coordinate. Both $x$ and $y$ are nonvanishing on the approximating maps. At a limiting point with both zero, Hurwitz would make both identically zero near the point, forcing a constant limit. Thus a nonconstant limit lies in one of the hyperbolic open components. This is impossible for an entire map by lifting to the disc. This proves normality. The same argument for a limit on $\C^*$ shows it is constant, by precomposing with the exponential covering. In particular the diameters of the images of circles $|s|=r$ tend to zero.
+
+\heading{Extension at the centre}
+Choose a cluster point and a neighbourhood represented as an analytic subset in a coordinate ball about zero. On some small circle the section lies in a ball of radius $\epsilon$, with the concentric ball of radius $5\epsilon$ compactly inside the chart. Take the circle so small that any smaller circle meeting the radius-$3\epsilon$ sphere while contained in its closed ball has coordinate diameter less than $\epsilon$. If the section reaches that sphere on moving inward, at the first such circle the coordinate mean has norm at least $2\epsilon$. It has norm at most $\epsilon$ on the initial circle. This contradicts constancy of the circular mean of a holomorphic vector on the intervening annulus. Hence the map stays in the chart and extends there by bounded removability.
+
+The two original affine coordinates are rational functions on the algebraic family, regular on its original affine open part. Their restrictions to the extended section are meromorphic. For detail, take the closure of the graph of either rational coordinate with target $\PP^1$, and pull it back along the extended section. The component containing the ordinary graph over the punctured disc is proper and generically one-to-one over the disc, hence gives the meromorphic extension after normalization. Extension after a finite power map implies extension in the original parameter, for example by the Laurent series. This proves the lemma.
+\end{proof}
+
+\section{Units on the generic affine curve}\label{sec:units}
+
+By Lemma~\ref{lem:hyperbolic} we may suppose $\gamma=0$ and $n=1$ or $2$. The general fibre is not compact, being positive dimensional and affine. Over $K=\C(h)$ the coordinate ring of the generic affine fibre is
+\begin{equation}\label{eq:ring}
+ \mathcal B=S^{-1}\C[z,w],\qquad
+ S=\langle B,\ A-cB\ (c\in\C)\rangle
+\end{equation}
+with nonzero scalars understood. Indeed one can work on $B\ne0$ and invert all nonzero polynomials in $h$. In particular $\mathcal B$ is factorial.
+
+The smooth projective genus-zero generic curve is a projective line over $K$. To recall the argument, its anticanonical model is a plane conic. Over $\C(h)$ clear denominators of its equation and let the coefficient degrees be at most $a$. Substituting three polynomials of degree at most $N$ gives at most $2N+a+1$ homogeneous equations in $3N+3$ unknowns. For $N$ large they have a nonzero complex solution by the projective dimension theorem. Thus the conic has a $K$-point. If the two geometric omitted points formed a single closed point of degree two, the affine Picard group would be $\Z/2$ by the divisor sequence on the projective line. This contradicts factoriality. Therefore in our two cases respectively
+\begin{equation}\label{eq:generic}
+ \mathcal B=K[T]\quad\hbox{or}\quad\mathcal B=K[T,T^{-1}].
+\end{equation}
+Both descriptions hold over a nonempty Zariski open base after clearing denominators in the mutually inverse coordinate expressions. In particular the general affine fibres actually have the indicated coordinate $T$.
+
+\heading{Vertical factors}
+For a value $c\in\PP^1$, let $r_c$ be the number of distinct irreducible factors of the corresponding polynomial $A-cB$, using $B$ at infinity. A constant polynomial gives an empty fibre. Each factor belongs to only one fibre. If there is an empty fibre, change the base coordinate to put it at infinity, so $h$ is a polynomial and we take $B=1$. Otherwise we call the pencil surjective. The units of $\mathcal B$ modulo $\C^*$ are the free abelian group generated by the irreducible factors of the polynomials in \eqref{eq:ring}. To obtain $\mathcal B^*/K^*$ divide by the relations identifying each full fibre, with multiplicities, with the fibre at infinity. These are all the relations, since the units of $K$ are products of powers of $h-c$ and constants. Thus
+\begin{equation}\label{eq:rank}
+ \operatorname{rank}(\mathcal B^*/K^*)=
+ \begin{cases}
+ \sum_{c\in\C}(r_c-1)&\text{for a polynomial},\\
+ 1+\sum_{c\in\PP^1}(r_c-1)&\text{for a surjective pencil}.
+ \end{cases}
+\end{equation}
+Only finitely many terms are nonzero by geometric integrality on an open base. The group is zero or infinite cyclic by \eqref{eq:generic}. In the polynomial case each fibre's multiplicities have greatest common divisor one, since otherwise the corresponding summand has torsion.
+
+\section{The affine line case}\label{sec:line}
+
+Suppose $\mathcal B=K[T]$. By \eqref{eq:rank} the pencil is polynomial and every finite fibre is reduced and irreducible. Multiply the coordinate $T$ by a nonzero polynomial in $h$ to make it a polynomial in $z,w$. Whenever its restriction to some fibre $h=c$ is a constant $a$, replace it by $(T-a)/(h-c)$. This is polynomial by irreducibility and reducedness, and remains a generic coordinate. Its degree in $z,w$ decreases. Hence we reach a polynomial $T$ nonconstant on every finite fibre. Then $\C[z,w]=\C[h,T]$. Indeed $z,w$ are polynomials in $T$ over $K$, and after clearing denominators in $h$ any factor $h-c$ of the denominator forces the numerator to vanish identically at $h=c$ since $T$ takes infinitely many values on that fibre. Cancel all such factors. Thus $(h,T)$ is a polynomial coordinate system on the plane.
+
+In these coordinates write the immersion as $(f,v)$, with $f$ meromorphic on $R$ and its only pole at $p$. Here is the elementary argument for removing the essential part of $v$. Set $d=\deg f\ge2$. On each regular fibre take the mean $\bar v(z)$ of the $d$ values of $v$ and the product $\Delta(z)$ of squared pairwise differences. These are entire by local boundedness and symmetry. The discriminant has only finitely many zeros, all at the branch values, by injectivity. Write $\Delta=P e^{d(d-1)L}$ with $P$ polynomial and $L$ entire. The coordinate
+\[
+ v_0=(v-\bar v(f))e^{-L(f)}
+\]
+is obtained by an ambient automorphism. Its discriminant is $P$. In a coordinate $u$ near $p$ with $f=u^{-d}$, the $d$ values are labelled by multiplying $u$ by roots of unity. For $d\ge3$ all ratios of differences of three distinct values extend meromorphically by great Picard since they omit $0,1,\infty$. Relative to one chosen difference, every difference therefore has meromorphic ratio, by subtraction if needed. This is automatic for $d=2$. The product identity for $P$ now makes the $d(d-1)$-st power of that chosen difference meromorphic, so the difference itself is meromorphic. The mean is zero, giving meromorphic extension of $v_0$. This proves the assertion in the affine line case.
+
+\section{Normalization on punctured line fibres}\label{sec:normalize}
+
+Suppose $\mathcal B=K[T,T^{-1}]$. We may choose as $T$ any unit whose class generates $\mathcal B^*/K^*$, since a change of generator is a rescaling over $K$ with possible inversion. We first establish a normalization valid for any such choice.
+
+\begin{lemma}\label{lem:scale}
+Let $s=f_0(p)$, with $f_0=h(F)$ meromorphically extended. If $F$ has an essential coordinate, $f_0^{-1}(s)=\{p\}$. Write $f=L(f_0)$, where the fractional linear transformation $L$ sends $s$ to infinity. There exists an entire $E$ such that
+\[
+ T_0=T(F)e^{-E(f)}
+\]
+is meromorphic on $R$. For each polynomial vertical factor $P$ with $P=b(h)T^m$ in $\mathcal B$, the function
+\begin{equation}\label{eq:regular}
+ P_0=P(F)e^{-m E(f)}
+\end{equation}
+is then algebraic on $X$.
+\end{lemma}
+
+\begin{proof}
+On a sufficiently small punctured base disc about $s$, all fibres of the plane family are in the algebraic product chart of \eqref{eq:generic}. Exclude also critical values of $f_0$ other than possibly the centre, and values from points where $F$ hits the base locus. On a common root cover the $T(F)$-values of distinct sheets are nonzero and pairwise distinct. Their ratios omit $0,1,\infty$, so extend meromorphically to the centre. If any sheet limits to a point of $X$, its value is already meromorphic there by rationality of $T$ in the plane coordinates and Zariski density. It follows that all the sheet values are meromorphic. Since $z,w$ are Laurent polynomials in $T$ over $K$, both coordinates of $F$ then extend at $p$, contrary to the hypothesis. This proves the unique-fibre assertion.
+
+Set $d=\deg f\ge2$ and use a coordinate $u$ at $p$ with $f=u^{-d}$. Near $p$ on the punctured disc write $T(F)=u^j e^{D(u)}$ with $D$ holomorphic there. For each $d$-th root of unity $\zeta$, the quotient of the values at $\zeta u$ and $u$ is meromorphic by the preceding argument. It has winding zero since it equals $\zeta^j e^{D(\zeta u)-D(u)}$. Hence it extends holomorphically and without zeros. Taking a local logarithm shows $D(\zeta u)-D(u)$ has no negative Laurent terms. The negative part of $D$ therefore contains only powers $u^{-kd}$, $k>0$, and equals $E(f)$ for an entire $E$. This gives $T_0$ meromorphic at $p$ and on $R$. Now $P_0=b(f_0)T_0^m$ extends meromorphically across $p$, and \eqref{eq:regular} is holomorphic everywhere on $X$ because $f$ has its only pole at $p$.
+\end{proof}
+
+\section{A polynomial with punctured line fibres}\label{sec:poly}
+
+For a polynomial $h$, \eqref{eq:rank} gives exactly one reducible fibre with two components and all other finite fibres reduced and irreducible. Translating the base and absorbing a constant, write
+\[
+ h=P^a Q^b,\qquad a,b>0,\qquad \gcd(a,b)=1
+\]
+with $P,Q$ irreducible. Choose $T=P^mQ^n$ with $bm-an=1$, a generator modulo $K^*$. The classes of $P,Q$ have exponents $b,-a$ in this generator. Indeed the group on those two factors is $\Z^2/\Z(a,b)$ and the functional $(v_1,v_2)\mapsto bv_1-av_2$ identifies it with $\Z$.
+
+\heading{Polynomial coordinates}
+We give the details of the normal form needed here. First
+\begin{equation}\label{eq:torus}
+ \C[z,w,1/(PQ)]=\C[P^{\pm1},Q^{\pm1}].
+\end{equation}
+The two polynomials are algebraically independent since $h,T$ are and the exponent matrix is unimodular. Express $z,w$ as Laurent polynomials in $T$ over $K$. The only denominators still to consider in the right side of \eqref{eq:torus} are factors $h-c$ with $c\ne0$. On that fibre $P$ cannot be constant since its total degree is smaller than that of the irreducible polynomial $h-c$. Hence $(P,Q)$ has dense image there in the irreducible torus curve $U^a V^b=c$, which is irreducible by coprimality. Any numerator vanishing on this fibre must therefore be divisible by $U^aV^b-c$ in the Laurent polynomial ring. Cancelling these factors proves \eqref{eq:torus}.
+
+After interchanging $P,Q$ and $a,b$ if necessary, $P$ is nonconstant on $Q=0$. Otherwise each polynomial would be constant on the zero set of the other. The resulting divisibilities would force equal degrees and affine dependence. Thus denominators $Q$ can be cancelled from expressions for $z,w$ in \eqref{eq:torus} by restricting to $Q=0$. This gives
+\[
+ \C[z,w,1/P]=\C[P^{\pm1},Q].
+\]
+As long as the second polynomial is constant on $P=0$, subtract that constant and divide it by $P$. Degrees decrease and the displayed localized ring stays the same. With the final second polynomial $Y$, nonconstant on $P=0$, all remaining denominators $P$ cancel by restriction. Thus $P,Y$ are polynomial coordinates and
+\begin{equation}\label{eq:normal}
+ Q=P^\ell Y+D(P),\qquad \ell\ge0,\quad \deg D<\ell
+\end{equation}
+where $D=0$ for $\ell=0$. We use the labels $a,b,T$ in this final ordering.
+
+\heading{Lifting the rescaling across the exceptional fibre}
+In Lemma~\ref{lem:scale} we can take $f=h(F)$, since $h$ is polynomial. In independent variables $U,V$ use the automorphism
+\begin{equation}\label{eq:autom}
+ (U,V)\longmapsto
+ (U',V')=\big(Ue^{-bE(U^aV^b)},\,Ve^{aE(U^aV^b)}\big).
+\end{equation}
+The monomial $U^aV^b$ is unchanged and the inverse uses $-E$. At $(U,V)=(P(F),Q(F))$ the new coordinates are meromorphic on $R$ by Lemma~\ref{lem:scale}. For $\ell=0$ this is already the required algebraization.
+
+Suppose $\ell>0$. At $U=0$ the graph $V=D(U)$ is sent to a holomorphic graph in $U'$, since there $dU'/dU=e^{-bE(0)}\ne0$ along the graph. Let $D_0(U')$ be its Taylor polynomial through order $\ell-1$. In coordinates $(U,Y)$ put $V=U^\ell Y+D(U)$, apply \eqref{eq:autom} and take as second output
+\begin{equation}\label{eq:lift}
+ Y'=\frac{V'-D_0(U')}{(U')^\ell}.
+\end{equation}
+This is holomorphic through $U=0$. Indeed $V'-D_0(U')$ vanishes modulo $U^\ell$ on the graph $V=D(U)$, and changing $V$ by $U^\ell Y$ leaves that congruence unchanged. Also $U'/U$ is a unit. The inverse extends by the same reasoning. The inverse image of $V'=D_0(U')$ agrees to order $\ell-1$ with $V=D(U)$, since it agrees to that order before applying the inverse change and both base parameters have nonzero derivative on the graphs. Thus \eqref{eq:lift} and the first output give an entire automorphism in coordinates $(U,Y)$. Its restriction to $F$ has both coordinates meromorphic on $R$ by the rational formula \eqref{eq:lift}. This proves the polynomial case.
+
+\section{Surjective rational pencils}\label{sec:surj}
+
+By \eqref{eq:rank}, if no fibre is empty and the generic affine fibre is a punctured line, every fibre is irreducible as a set. Some may have multiplicity greater than one.
+
+\begin{lemma}\label{lem:multiples}
+There are at most two multiple fibres.
+\end{lemma}
+\begin{proof}
+The surface $U$ is simply connected since it is the plane minus finitely many points. Remove a finite set of base values containing the exceptional fibres so that the remaining family is a product as in \eqref{eq:generic}. The fundamental group of its total space maps onto that of the punctured sphere. Restoring the removed curves kills the normal subgroup generated by their meridians. Indeed any bounding disc in $U$ can be perturbed relative to its boundary to miss the finitely many singular points and meet smooth pieces transversely in finitely many points, yielding precisely the normal generation assertion. A meridian maps to the corresponding base meridian raised to the fibre multiplicity. Consequently the group of the punctured sphere modulo those powers is trivial.
+
+Three multiple fibres with multiplicities $j,k,l\ge2$ would give a quotient
+\[
+ \langle a,b,c:\ a^j=b^k=c^l=abc=1\rangle
+\]
+by killing the other meridians. This group is nontrivial. In $\operatorname{PSL}_2(\C)$ take the images of
+\[
+ A=\begin{pmatrix}q&0\\0&q^{-1}\end{pmatrix},\qquad
+ B=\begin{pmatrix}x&1\\x(v-x)-1&v-x\end{pmatrix},\quad
+ q=e^{\pi i/j},\quad v=2\cos(\pi/k).
+\]
+Choose $x$ so $qx+q^{-1}(v-x)=2\cos(\pi/l)$. The three determinant-one matrices $A,B,(AB)^{-1}$ have distinct reciprocal eigenvalues giving exactly the indicated orders in the projective group. This contradiction proves the claim.
+\end{proof}
+
+Choose the base coordinate so that the possible multiple fibres are at $0,\infty$, completing with ordinary values as necessary. Absorbing constants, we have
+\[
+ h=P^a/Q^b
+\]
+with $P,Q$ irreducible, $a,b>0$ coprime by primitivity. Every other fibre is reduced and irreducible. In the units of $\mathcal B$ modulo $K^*$ all these other factors are accounted for by $Q^b$ since $P^a-cQ^b=(h-c)Q^b$. Thus this group is generated by $P,Q$ with relation $(a,-b)$. Choose $T=P^mQ^n$ with $bm+an=1$. In this generator $P,Q$ have exponents $b,a$. We have
+\[
+ \C(z,w)=\C(h,T)=\C(P,Q)
+\]
+by unimodularity, so $\Psi=(P,Q)$ is a birational polynomial map of the plane. By Lemma~\ref{lem:scale}, the functions
+\begin{equation}\label{eq:star}
+ P_0=P(F)e^{-bE(f)},\qquad Q_0=Q(F)e^{-aE(f)}
+\end{equation}
+are algebraic on $X$, with $f=L(h(F))$ having its only pole at $p$.
+
+\heading{A finite base point}
+Suppose $P=Q=0$ has a solution in the plane. The map $\Psi$ contracts no curve to a point. A curve contracted to the origin is impossible by coprimality, and any curve contracted to a different point lies in a single fibre of $h$. Since the entire fibre polynomial is a power of an irreducible polynomial, the curve is its zero set and contains every base point. Its image would therefore contain the origin, a contradiction. A birational polynomial map of the affine plane contracting no curve is an automorphism here, by the following denominator argument. If a reduced rational inverse coordinate has an irreducible denominator factor $D$, then $D(P,Q)$ is nonconstant and vanishes on a curve whose image is dense in $D=0$. The numerator must vanish there as well, contradicting reducedness.
+
+Use these plane coordinates. At image points different from the origin the value $f$ is determined by the ratio $P_0^a/Q_0^b$ via $L$. Thus the exponential rescaling in \eqref{eq:star} is locally invertible there and preserves distinction between all such points. More explicitly it preserves the ratio, so the inverse uses the opposite exponent depending on that same ratio. An image point at the origin stays at the origin and no other point goes there. At its source the derivative in \eqref{eq:star} is just the old derivative multiplied by two nonzero constants in the two respective coordinates, since $f$ is holomorphic there. Hence $(P_0,Q_0)$ is an injective algebraic immersion.
+
+\heading{No finite base point}
+Suppose $P,Q$ never vanish together. Write $L(t)=(\alpha t+\beta)/(\gamma t+\delta)$. The polynomial $\gamma P^a+\delta Q^b$ has no zero along $F$ since $f$ is finite on $X$. Therefore
+\[
+ \gamma P_0^a+\delta Q_0^b
+ =e^{-abE(f)}(\gamma P(F)^a+\delta Q(F)^b)
+\]
+is algebraic, holomorphic and nowhere zero on $X$. It is a nonzero constant, since its divisor on $R$ is supported at one point and of degree zero. The pair $(P_0,Q_0)$ is generically injective on $X$. Indeed it recovers $f$, then $P(F),Q(F)$, and the birational map $\Psi$ is invertible off a proper algebraic subset. The excluded points in the source may a priori be infinite, but they are discrete by Zariski density. On a general fibre of the algebraic pair avoiding their countably many images this argument gives injectivity, so its algebraic degree onto its image is one.
+
+The affine curve $\gamma u^a+\delta v^b=\mathrm{const}\ne0$ is smooth, also when one coefficient vanishes, in which case the components are lines. The pair maps into one component and is nonconstant since it recovers $f$. It is proper on $X$ since at least one coordinate must have a pole at $p$. It therefore maps onto that smooth component and has degree one. A degree-one proper holomorphic map between connected smooth curves is biholomorphic. We again obtain a proper algebraic embedding. This completes the proof of Theorem~\ref{thm:pencil}. \hfill$\square$
+
+\section{Boundary of the result}
+
+The theorem gives no reason for an arbitrary properly embedded holomorphic curve to have a meromorphically extending rational function of the ambient coordinates. Even algebraic independence over $\C$ does not imply the stronger intersection condition in Corollary~\ref{cor:consequence}. The original embedding problem therefore remains unresolved by this obstruction.
+
+\begin{thebibliography}{9}\small
+\bibitem{alper} J. Alper, \href{https://sites.math.washington.edu/~jarod/moduli-versions/moduli-11-15-23.pdf}{Stacks and Moduli}, lecture notes, Section 5.5 on stable reduction for marked curves. We use the existence of stable reduction after a finite base change and the standard local form of a node in a one-parameter smoothing.
+\bibitem{fw} F. Forstneri\v c and E. F. Wold, \href{https://arxiv.org/abs/0708.2887}{Bordered Riemann surfaces in $\C^2$}, J. Math. Pures Appl. \textbf{91} (2009), 100--114. Background on the unrestricted embedding problem.
+\end{thebibliography}
+\end{document}

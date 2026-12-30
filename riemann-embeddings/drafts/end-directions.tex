@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A sharp three-direction bound at infinity}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Directions at infinity}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries A sharp three-direction bound at infinity\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent A proper holomorphic embedding at a puncture can have two essential coordinates. When the image has a limiting direction in the projective line at infinity, both coordinates are meromorphic. We study how many different directions of this type can occur on the same embedded surface.
+
+\section{Statements}
+
+Let $R$ be a compact connected Riemann surface, $E\subset R$ a nonempty closed countable set and $X=R\setminus E$. For a proper holomorphic embedding $F=(f,g):X\to\C^2$, call an isolated point of $E$ a \emph{meromorphic end} if both entries extend meromorphically there. At least one has a pole. Its direction is the limiting value $[f:g]\in\PP^1$. Conversely the existence of this limit implies meromorphicity. Indeed in a direction chart where $f/g$ stays bounded, properness forces $|g|\to\infty$, and one uses the removable singularity theorem for $1/g$ and $f/g$.
+
+\begin{theorem}\label{thm:directions}
+Unless $E$ is finite and both coordinates are meromorphic on $R$, the meromorphic ends of $F$ have at most three distinct directions. If $E$ is finite and at least one coordinate is nonmeromorphic, there are at most two.
+\end{theorem}
+
+\begin{theorem}\label{thm:sharp}
+For every $R$ and any three different points $p_0,p_1,p_\infty$ on it, there is a closed countably infinite set $E$ containing them, with sole accumulation point $p_\infty$, such that $R\setminus E$ has a proper holomorphic embedding with exactly three meromorphic end directions. The two points $p_0,p_1$ have different directions and every other isolated puncture has the third direction.
+\end{theorem}
+
+\noindent These results concern the behaviour of embeddings and give no nonexistence assertion for an unrestricted surface. The set in Theorem~\ref{thm:sharp} is chosen as part of the construction. Section~\ref{sec:lac} gives a stronger obstruction for prescribed very sparse sequences. The methods are the island count of Ahlfors, intersection with a fixed branch at infinity, and a small matrix factorization on a circle. These are research arguments without a claim of priority or independent verification.
+
+\section{A branch forces a puncture in each island}\label{sec:force}
+
+Translate the origin off the image and keep the notation $F$. Write $t=[f:g]$ for the holomorphic direction map. Translation does not change the limiting directions.
+
+Fix a meromorphic end $a$ with direction $b$. Use linear coordinates so $b$ is finite in the coordinate $t=f/g$ and work near $a$. Write $v=1/g=\zeta^m$ in a local coordinate $\zeta$ and $t=T(\zeta)$ with $T(0)=b$. Thus
+\begin{equation}\label{eq:local}
+ H(t,v)=\prod_{\zeta^m=v}(t-T(\zeta))
+\end{equation}
+is holomorphic for $|v|$ small and satisfies $H(t,0)=(t-b)^m$. On escaping source regions disjoint from a fixed neighbourhood of $a$, wherever $t$ lies in a fixed small disc about $b$, $v$ is uniformly small by properness. There $H(t,v)$ cannot vanish on $X$ by injectivity. Indeed $v\ne0$ and a zero would give another preimage on the fixed branch.
+
+Suppose now we work on an annulus in $R$ far out towards a different end, filling any isolated punctures on the annulus where $F$ has meromorphic extensions. The direction is then holomorphic into the sphere, and $v$ extends by zero at filled punctures over the small disc. By an \emph{island} over that disc we mean a connected component of its inverse image relatively compact in the open annulus.
+
+\begin{lemma}\label{lem:island}
+For sufficiently far out annuli as above, every island over a sufficiently small fixed disc about $b$ contains a pole of $F$ with direction $b$.
+\end{lemma}
+
+\begin{proof}
+Use the coordinate disc $|t-b|<\delta$. On its inverse boundary the difference between $H(t,v)$ and $(t-b)^m$ is strictly smaller than $\delta^m$, by making $|v|$ small. On an island $t$ maps properly onto the disc. Rouch\'e's theorem gives a zero of $H$, which by injectivity can occur only at a filled puncture and then $t=b$. One may use a slightly smaller regular radius in the outer half of the disc and an island inside the original one. The same reasoning works for any small neighbourhood containing such a disc, by taking an island over the disc inside each island over the neighbourhood.
+\end{proof}
+
+\noindent An annulus approaching $a$ itself never has to be used for the marker from $a$. The annuli below approach a point where the direction fails to extend, distinct from all the selected meromorphic ends.
+
+\section{Area, boundary length and the number of poles}\label{sec:area}
+
+Let $S$ consist of points at which the direction map on $X$ has no meromorphic extension to a neighbourhood. This is a closed subset of $E$. At a point of $E\setminus S$ take a chart as in the preceding section. In a sufficiently small disc the function $1/g$ is bounded on $X$, tends to zero at the deleted points by properness and extends holomorphically by zero. Here we use removability of closed countable sets for bounded functions. One proof takes a relatively closed set of remaining singularities after all local bounded extensions. If nonempty it has an isolated point by the Baire theorem, which is removable. Thus every point of $E\setminus S$ is isolated in $E$ by the isolated zeros theorem, and both coordinates extend there. When $S$ is empty, compactness gives exactly the first exception in Theorem~\ref{thm:directions}.
+
+Otherwise $S$ has an isolated point $p$, again by countability and the Baire theorem. Use the reciprocal $z$ of a local parameter at $p$. On an exterior region $|z|>e^{s_0}$ the pair $F$ is meromorphic with isolated poles, and $t$ is meromorphic there with an essential singularity at infinity. Increase $s_0$ so that all selected markers are outside the region and Lemma~\ref{lem:island} applies. Choose the inner circle without poles.
+
+For $s>s_0$ use the annulus $e^{s_0}<|z|<e^s$. Set
+\begin{itemize}
+ \item $A(s)$ equal to the area of $t$ there counting multiplicity, in round spherical area normalized to total area one,
+ \item $\ell(s)$ equal to the ordinary spherical length of $t$ on the outer circle,
+ \item $P(s)$ equal to the count of poles of $F$ there, using the larger of the two pole orders at each point.
+\end{itemize}
+Since $t$ is essential, $A(s)\to\infty$ by great Picard and the area formula.
+
+\begin{lemma}\label{lem:ahlfors}
+If we select $k\ge3$ distinct directions from meromorphic ends, then
+\[
+ P(s)\ \ge\ (k-2) A(s)-C\ell(s)-C .
+\]
+\end{lemma}
+
+\begin{proof}
+This is the Ahlfors island estimate \cite[Section~5]{ahl} combined with Lemma~\ref{lem:island}. We give details for the annuli to keep track of the error. Take a connected finite graph on the sphere with $k$ disc faces, one selected direction in each, with piecewise geodesic edges. Such a graph can be obtained by drawing the faces first and approximating the edges by geodesic segments. Choose the small target discs with closures in these faces. Rotate the graph randomly with a smooth probability density supported sufficiently near the identity to retain those inclusions.
+
+For almost every rotation the graph avoids critical values, its vertices avoid the image boundary, and its edges meet the image boundary transversely. Take all vertex lifts inside the annulus and all complete edge lifts joining them. If $n_v$ is the number of lifts of vertex $v$ and $I$ the number of boundary crossings counted with multiplicity, the numbers of vertices and complete edges satisfy
+\[
+ V=\sum_v n_v,\qquad
+ E'\ge \frac12\Big(\sum_v \deg(v)n_v-I\Big).
+\]
+Indeed each missing half-edge ends on the boundary. Cap the annulus by two discs. Euler's formula on the resulting sphere gives at least $E'-V$ complementary regions of the lifted graph not touching either cap. This also holds for a disconnected graph. Such a region maps properly to one of the target faces. An incomplete edge lift cannot lie in its interior since it reaches the boundary. Each region therefore contains an island over the selected disc inside the face, and hence a different pole.
+
+For clarity, the expected number of lifts of each vertex is $A(s)+O(1+\ell(s))$. Its distribution on the sphere has smooth probability density $\rho$ against the normalized area form $\sigma$. The expectation is the integral of $t^*(\rho\sigma)$ over the annulus. As $(\rho-1)\sigma$ has integral zero it is the exterior derivative of a smooth one-form on the sphere, and Stokes' theorem gives the error bound. The expected number of boundary crossings is also $O(1+\ell(s))$. To see this, dominate the rotation density by a constant times Haar probability and extend each geodesic segment to a full great circle. For a uniformly random normal to that circle, the expected number of intersections with any spherical arc is its length on the unit sphere divided by $\pi$. Indeed a sign change of the scalar product with the normal over a small subarc has probability equal to the angular distance of its endpoints divided by $\pi$. Use successive dyadic partitions, monotone convergence of the sign-change counts and almost sure transversality. Taking expectations in $E'-V$ now gives the result since $\frac12\sum_v\deg(v)-\#\{v\}=k-2$ for the original graph.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:directions}]
+The circular mean $u(s)$ of $\log\|F\|$ satisfies
+\begin{equation}\label{eq:jensen}
+ u(s)=u(s_0)+(s-s_0)u'(s_0)
+       +\int_{s_0}^{s}(A(v)-P(v))\,dv .
+\end{equation}
+In fact $(2\pi)^{-1}\Delta\log\|F\|$ in planar area equals the pullback of normalized spherical area by $t$, minus the pole masses. This follows by writing the norm in an affine chart as $|g|(1+|f/g|^2)^{1/2}$ and clearing each common pole. There is no common zero on the affine part by our translation. This proves \eqref{eq:jensen} by integration of the radial derivative. Properness gives $u(s)\ge0$ far out, also when interpreted as an integrable mean through poles.
+
+Put $T(s)=\int_{s_0}^s A(v)\,dv$, so $T(s)/s\to\infty$. By Cauchy--Schwarz in logarithmic polar coordinates, conformality gives
+\[
+ \ell(v)^2\le C A'(v),\qquad
+ \int_{s_0}^s\ell(v)\,dv\le C\sqrt{s A(s)}
+\]
+for large $s$. With four directions, Lemma~\ref{lem:ahlfors} and \eqref{eq:jensen} imply
+\[
+ T(s)\le Cs+C\sqrt{s A(s)}.
+\]
+Thus for all large $s$ we would have $T'(s)\ge c T(s)^2/s$, impossible by integrating $(1/T)'$ to infinity. This proves the three-direction bound. With no poles sufficiently far out, as for a finite $E$, the same contradiction follows already from three directions by integrating Lemma~\ref{lem:ahlfors} with $P=0$.
+\end{proof}
+
+\section{Realizing three directions}\label{sec:construction}
+
+We give the construction in Theorem~\ref{thm:sharp}. Its essential change of coordinates acts on the fibres of a meromorphic function by M\"obius maps depending holomorphically on the base. Two inverse sheets remain regular and the others create a sequence of new punctures.
+
+\subsection*{A matrix splitting}
+
+Suppose $A(z)$ is a holomorphic invertible matrix on an exterior annulus $|z|>r_0$ and is sufficiently close to the identity on a neighbourhood of some fixed circle $|z|=r>r_0$. The smallness we need is uniform smallness on a fixed closed subannulus about this circle. We may then write
+\begin{equation}\label{eq:split}
+ P(z)=N(z) A(z)
+\end{equation}
+on the exterior of the circle, where $P$ is entire with values in $\operatorname{GL}_2(\C)$ and $N$ is holomorphic invertible on the exterior including infinity, with $N(\infty)=I$.
+
+To prove this, use the Banach algebra of absolutely summable matrix Laurent series on the circle, in powers of $z/r$, with the sum norm for a submultiplicative matrix norm. By Laurent estimates $B=A-I$ is small in this algebra. With $\Pi_-$ the negative-power projection solve
+\[
+ V=-\Pi_-(B+VB)
+\]
+by contraction on the negative-power subspace. The norm of $V$ is small. Thus $N=I+V$ is invertible on the closed exterior and $(I+V)A$ has only nonnegative powers on the circle. Its extension $P$ to the closed interior is close to the identity and invertible. Use \eqref{eq:split} outside. The boundary values agree, giving an entire matrix by Morera's theorem.
+
+\subsection*{Two regular sheets}
+
+By Riemann--Roch choose a meromorphic function $u$ on $R$ with pole divisor exactly
+\[
+ p_0+p_1+m p_\infty
+\]
+for a sufficiently large $m$. Indeed each loss of a prescribed leading coefficient is a proper linear subspace. Choose another meromorphic function $s$ regular near these three points, with $s(p_0)=0$, $s(p_1)=1$, $s(p_\infty)=2$ and nonzero derivative at $p_\infty$, using interpolation with a large pole allowed elsewhere. The pair $(u,s)$ separates a whole generic fibre near infinity, since the $m$ local sheets near $p_\infty$ have distinct $s$-values and these are separated from the two remaining entries. It therefore separates all sheets outside finitely many fibres. This follows by the nonzero meromorphic discriminant of the values of $s$ or by the finite ordered-pair curve.
+
+Put $z=u$. Over large $|z|$ let $s_0(z),s_1(z)$ denote the entries near $p_0,p_1$. They are holomorphic at infinity and distinct. For $w\in\PP^1$ set
+\[
+ L_z(w)=\frac{w-s_0(z)}{w-s_1(z)},\qquad
+ A(z)\cdot w=L_z^{-1}\big(e^{\lambda z}L_z(w)\big),
+\]
+where a dot denotes fractional linear action. Take as matrix for $A$ the conjugate by the matrix of $L_z$ of $\operatorname{diag}(e^{\lambda z},1)$, with the inverse on the left. For a small nonzero constant $\lambda$ this is as close to identity as desired on a fixed large circle and a neighbourhood. Take the splitting \eqref{eq:split} and set
+\[
+ k(x)=P(u(x))\cdot s(x),\qquad u(x)\ne\infty .
+\]
+This is meromorphic there. Near $p_i$ for $i=0,1$ the exact formula is $k=N(z)\cdot s_i(z)$, since $A$ fixes those entries. Thus $k$ extends with values $0,1$, respectively. In particular $k$ is not identically infinity.
+
+\heading{The extra poles}
+Near $p_\infty$ the factor $L_{u(x)}(s(x))$ is a holomorphic unit, and the equation $k(x)=\infty$ becomes
+\[
+ e^{\lambda u(x)} L_{u(x)}(s(x))
+   = L_{u(x)}\big(N(u(x))^{-1}\cdot\infty\big).
+\]
+The right side is a holomorphic unit near $p_\infty$ with value one there. Dividing by it leaves a zero-free holomorphic function with an essential singularity, so the value one is taken infinitely often by Picard. The poles of $k$ form a discrete set off $p_\infty$ accumulating only there.
+
+\subsection*{An affine embedding}
+
+Take a finite set $B\subset\C$ containing all finite branch values of $u$, all finite exceptional values for separation by $s$ and the finite images of its poles. Include also a regular value $b$ chosen so that $k$ has no pole over it. Choose a rational function $J$ tending to zero at infinity with poles at precisely $B$, each of order larger than any pole order of $k$ over that fibre. For instance use a sum of sufficiently high inverse powers of $z-c$ for $c\in B$. Define
+\[
+ F(x)=\big(u(x),\ (u(x)-b)k(x)+J(u(x))\big)
+\]
+and delete $p_0,p_1,p_\infty$, the fibres over $B$ and the remaining poles of $k$. Call this deleted set $E$. The first coordinate is unramified on the complement, and different entries on a fibre remain different under the common M\"obius transformation followed by the nondegenerate affine transformation. This proves injective immersion. At all deleted points where $u$ is finite the second coordinate has a pole, by the order choice or the definition of $b$. At the three other points $u$ has a pole. By compactness of $R$ these facts give properness, including along sequences accumulating at $p_\infty$.
+
+The direction at the finite-base punctures is $[0:1]$. At $p_0,p_1$ the directions are $[1:0]$ and $[1:1]$. This proves Theorem~\ref{thm:sharp}.
+
+\section{Sparse sequences and two stationary values}\label{sec:lac}
+
+Assume now that $E$ is finite or has finitely many accumulation points, and near each of the latter the isolated deleted points, in a reciprocal coordinate $z$, form a sequence $z_j$ with
+\[
+ R_j=|z_j|\longrightarrow\infty,\qquad
+ \log R_{j+1}/\log R_j\longrightarrow\infty .
+\]
+No condition is imposed on their arguments.
+
+\begin{theorem}\label{thm:thin}
+Under these assumptions the following hold for a proper holomorphic embedding $(f,g)$.
+\begin{enumerate}
+ \item If there are three distinct directions at meromorphic ends, $E$ is finite and both coordinates are meromorphic on $R$.
+ \item If $f$ has two distinct finite limits at isolated deleted points, then $f$ extends meromorphically to $R$.
+\end{enumerate}
+\end{theorem}
+
+In particular, on the interlaced three-cluster examples of \cite{three}, $f$ can have at most one distinct finite limit among all the isolated punctures. The statement applies after every ambient automorphism. This strengthens a restriction there on the behaviour at the accumulation points.
+
+\subsection*{Three tests near infinity}
+
+For part 1 take $t=[f:g]$ after a translation as above and use the three directions $b_i$ as targets. For part 2 take $t=f$ and use its two finite limits and $\infty$ as targets. At a puncture supplying a finite limit of $f$, $g$ must have a pole by properness. We can therefore use \eqref{eq:local} with $t=f,\ v=1/g$ exactly as before, since on the region of bounded $f$ escaping all compact sets we have $|g|\to\infty$. For target $\infty$ in part 2 use the exact test $1/f$ near infinity.
+
+In either case, let $h_i$ be a M\"obius coordinate vanishing at $b_i$ with its pole at another target. On a fixed small disc $|h_i(t)|<\rho$ there is a holomorphic expression $H_i$ on the escaping source region over that disc, away from the finitely many marker neighbourhoods, with
+\begin{equation}\label{eq:test}
+ H_i=h_i(t)^{m_i}+o(1),\qquad H_i\ne0
+\end{equation}
+uniformly as the source escapes, with $m_i\ge1$. We simply use the chosen target coordinate in the local branch equation. The exact test at infinity may be multiplied by a holomorphic unit in the local target chart. If $t$ extends across an isolated puncture in this region with value in the disc, the test extends there too, with value $h_i(t)^{m_i}$, since the error tends to zero.
+
+\heading{Normality}
+Consider any sequence of rescaled $t$-maps on regions in $X$ escaping away from the markers, defined eventually on every compact subset of a fixed planar domain. Every nonconstant spherical limit omits the three targets by \eqref{eq:test} and Hurwitz on small discs. These maps form a normal family locally. Otherwise Zalcman's rescaling lemma \cite{zal} gives a nonconstant meromorphic limit on $\C$, and the same test applies to this further rescaling, contradicting Picard. The reasoning is local and works with exhaustion by the domains of definition.
+
+\heading{At an isolated puncture}
+Apart from the markers, in a reciprocal coordinate at an isolated puncture take rescalings $t(r\xi)$ with $r\to\infty$. They are normal on $\C^*$ and all limits are constant by Picard after the exponential covering. Thus the spherical diameters of the images of full circles tend to zero. This implies meromorphic extension. For clarity choose a subsequence of circles converging to one value, sent to zero by a M\"obius change. Start with a sufficiently large such circle with image in $|w|<1/10$. If there is a first later circle reaching $|w|=1/2$, its image is in a Euclidean disc of radius $1/10$ about a point of modulus $1/2$, by the small diameters. Before and up to this exit the circular mean of $w$ is constant by Laurent expansion, which is impossible. Thus $w$ is bounded on an exterior region and extends. The marker punctures already have the required extensions of $t$.
+
+\subsection*{At an accumulation point}
+
+We can now regard $t$ as meromorphic on the whole exterior region, filling the $z_j$. Rescale by $z=z_j\xi$. On compact subsets of $\C\setminus\{0,1\}$ the normality argument applies. A nonconstant limit omits the targets there, extends meromorphically across $0,1,\infty$ by Picard and is a M\"obius map carrying these three points to the targets. Indeed for degree $d$ the three target fibres together contribute at least $3(d-1)$ ramification, which cannot exceed $2d-2$.
+
+Convergence holds also near $\xi=1$ after extraction. Here are details since the tests are asymptotic. Pass to a subsequence on which $t(z_j)$ converges spherically. Choose a target different from both its limit and the value of the limiting map at $\xi=1$, allowing also a constant limiting map. Take a closed small target disc about it and a closed small source disc about $\xi=1$ on whose boundary the rescaled maps stay outside the target disc. If they took the selected target inside, a component over the small target disc would be relatively compact in the source disc. Rouch\'e applied to \eqref{eq:test} would give a zero of the test there. The only possible such zero is at $\xi=1$, which is excluded by $t(z_j)$ staying outside that target disc. In fact compactness of the component follows from the boundary condition, and the test extends at $\xi=1$ whenever it is needed. Send the omitted target to infinity and apply the maximum principle to get convergence across $\xi=1$.
+
+On $1/2\le|\xi|\le2$ the rescaled maps therefore approach either constants or one of six M\"obius maps, with errors tending to zero in spherical distance. Call a large index a transition if its rescaling is closer to the latter set than to the constants. The two compact sets are disjoint. Along transitions the approximation by the corresponding model holds on any fixed compact subannulus by the same normality argument. Along other indices the diameters there tend to zero.
+
+\heading{Two consecutive transitions}
+Suppose there are infinitely many, and take large consecutive ones $a<b$. Along a subsequence fix their two M\"obius models. Use the coordinate $w=h_i(t)$ for which the first model tends to zero at infinity. Fix a sufficiently small $\delta>0$. At radius $R_a/\delta$ this coordinate is uniformly small with winding $-1$ and modulus bounded below by a positive constant depending on $\delta$.
+
+Throughout the interval of radii
+\[
+ R_a/\delta\ \le r\le\ \delta R_b
+\]
+the circular images have small spherical diameter, with an upper bound tending to zero as $\delta\to0$ and the indices tend to infinity. To verify this, consider any sequence of intermediate circles. If the radii are within a bounded factor of some $R_j$, use its rescaling, which tends to a constant off the transition indices. At the transition ends use the finite set of models restricted to $|\xi|\ge1/\delta$ or $|\xi|\le\delta$ as appropriate. If the circle is far in ratio from all the $R_j$, rescale at its own radius and use constant limits on $\C^*$. This proves the assertion by subsequences.
+
+Choose the small diameter threshold so that a first circle meeting $|w|=\rho/2$ lies within Euclidean distance $\rho/10$ of a point of that modulus. By taking $\delta$ small, the initial circle lies in $|w|<\rho/10$. Constancy of the circular mean up to a first exit now shows that $|w|<\rho/2$ across the whole interval. At the last circle the second model must take zero to the same target, by taking $\rho,\delta$ small compared with the finite choices of targets and models. Hence the winding there is $+1$ and the modulus again has a positive lower bound depending on $\delta$.
+
+Use the holomorphic test $H_i$ throughout this annulus, extended over the deleted points. Its only possible zeros are at those points. By \eqref{eq:test} its windings on the extreme circles are $-m_i,+m_i$ and the two means of $\log|H_i|$ there are bounded in absolute value for the fixed $\delta$. As a function of $\log r$, the mean has slope equal to the winding, increasing only at zeros and by their multiplicities. On the final subinterval starting at $\max(R_a/\delta,2R_{b-1})$ the slope is already $+m_i$. Earlier it is at least $-m_i$. Thus the increase between the two extreme circles is at least
+\[
+ m_i(\log R_b-2\log R_{b-1})-O_\delta(1),
+\]
+which tends to infinity. This contradiction rules out infinitely many transitions.
+
+Eventually all circular diameters tend to zero, by the same rescaling dichotomy. The first-exit argument at an isolated puncture gives meromorphic extension of $t$ at the accumulation point as well. In part 1 extension of the direction map forces all punctures to be isolated and meromorphic as at the start of Section~\ref{sec:area}. Part 2 already follows from extension of $t=f$. This proves Theorem~\ref{thm:thin}.
+
+\begin{thebibliography}{9}
+\bibitem{ahl} A.~Eremenko, \href{https://www.math.purdue.edu/~eremenko/dvi/ahl.pdf}{Ahlfors' contribution to the theory of meromorphic functions}, Section~5.
+\bibitem{zal} W.~Bergweiler, \href{https://www.math.stonybrook.edu/~bishop/classes/math627.S13/Bergwieler-2006-Bloch.pdf}{Bloch's principle}, discussion of Zalcman's lemma.
+\bibitem{three} \emph{A projection obstruction at three ends}, companion working draft, 29 December 2026. The proof above adapts the sparse-annulus argument to targets tested by local branch equations.
+\end{thebibliography}
+\end{document}

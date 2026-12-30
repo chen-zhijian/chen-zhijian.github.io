@@ -1,0 +1,29 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue!55!black]{hyperref}
+\title[Research note]{A restriction on keeping all unassigned vertical lines clear}
+\author{Zhijian Chen}
+\date{}
+\hypersetup{pdftitle={A restriction on keeping all unassigned vertical lines clear},pdfauthor={Zhijian Chen}}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{center}
+\small\itshape Archival reading copy. The monograph contains the revised treatment.
+\end{center}
+Let \(p:X\to\mathbb C\) take two distinct values at points \(x_0,x_1\) of a Riemann surface. Suppose
+\[
+ F_j=\Phi_j\circ(p,g_j),\qquad \Phi_j\in{\rm Aut}(\mathbb C^2),
+\]
+where \(F_j(x_i)\) stay bounded for both points. Let \(B_j\) be balls about zero with radii increasing to infinity. Put \(S_j=\operatorname{pr}_1\Phi_j^{-1}(B_j)\). There is no subsequence on which \(\mathbb C\setminus S_j\) contains two points \(a_j,b_j\) tending to two distinct finite limits.
+
+Indeed put \(u_j=\operatorname{pr}_1\circ\Phi_j^{-1}\). The holomorphic functions
+\[
+ h_j(t)=u_j\big((1-t)F_j(x_0)+tF_j(x_1)\big)
+\]
+omit \(a_j,b_j\) on discs of radii tending to infinity. The affine normalization sending these values to \(0,1\) is nondegenerate in the limit. Montel's theorem and a diagonal argument give a subsequential spherical limit on the plane. The fixed values at \(0,1\) before normalization exclude divergence to infinity, and the holomorphic limit theorem in the spherical metric gives an entire function. By Hurwitz it omits both normalized values unless constant, hence is constant by the little Picard theorem. This contradicts the distinct values at \(0,1\).
+
+Consequently a method using a fixed initial projection and ambient automorphisms cannot keep vertical lines over \textbf{all} unprocessed punctures disjoint from the successive inverse balls, if only finitely many punctures are processed at each step and the projected set has two finite cluster points. The slit-domain construction puts its prescribed projected set discretely in the whole plane. This argument leaves open moving individual lines at chosen stages and does not obstruct an embedding by other means.
+\end{document}

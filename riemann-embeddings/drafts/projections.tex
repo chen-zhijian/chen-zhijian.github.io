@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Bounded valence and the plane embedding problem for open Riemann surfaces}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Projections of embedded curves}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Bounded valence and the plane embedding\\[3pt] problem for open Riemann surfaces\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent\textbf{Question.} Does every connected noncompact Riemann surface, with its prescribed complex structure, admit a proper holomorphic embedding into $\C^2$?
+
+\noindent\textbf{Status.} The general question remains unresolved here. This note investigates a restriction that already applies to embeddings of compact pieces, before properness enters. The proofs below are research arguments, without a claim of priority or independent verification.
+
+\heading{Main obstruction}
+Let $R$ be any compact connected Riemann surface of genus $g\ge2$. Apart from a finite set of $p\in R$, for every integer $N$ there is a compact bordered subdomain of $R\setminus\{p\}$ on which \emph{no} holomorphic embedding into $\C^2$ has a nonconstant linear projection of valence at most $N$. The embedding, the projection and even an ambient biholomorphic change of coordinates may all vary with the subdomain. Section~\ref{sec:short} gives a proof independent of the more detailed analysis of degenerations below.
+
+\heading{Why this falls short}
+A proper pair can have two coordinates with essential singularities at the puncture. For instance, on $\C$ postcompose $t\mapsto (t,0)$ with two entire shears to get $(t+\exp(\exp t),\exp t)$. Properness of the pair follows from invertibility of the shears. Neither displayed coordinate has finite valence. At the exceptional punctures a bounded-valence construction on compact pieces still need not produce a single proper embedding of their union.
+
+\heading{Further results}
+A fixed meromorphic coordinate in a proper embedding of a finitely punctured compact surface gives an algebraic plane embedding after a triangular change of coordinates. For varying projections we investigate a more precise criterion in terms of towers of finite maps, using local braids at colliding branch values. It yields an explicit test in genus two.
+
+\medskip
+\tableofcontents
+
+\section{The distinction between the two embedding problems}\label{sec:context}
+
+Write $X$ for the open surface. A proper holomorphic embedding is an injective holomorphic immersion $F$ such that $F^{-1}(L)$ is compact in $X$ for every compact $L\subset\C^2$. Such a map identifies $X$ with a closed complex submanifold. The classical immersion and embedding results give a proper immersion in $\C^2$ and a proper embedding in $\C^3$ \cite{small,du}. The general-position argument in the plane allows isolated transverse double points. In disjoint parameter discs about the two preimages of a transverse crossing, $(s,t)\mapsto F(s)-F(t)$ has a simple zero. Its local degree is one, so a sufficiently close perturbation still has a double point.
+
+Forstneri\v c and Wold \cite{fw09} pass from an embedding of a compact bordered surface, holomorphic in its interior with the required boundary regularity, to a proper embedding of the interior. Their later theorem \cite{fw13} handles circled domains in the sphere, with an extension allowing certain point components. Alarc\'on and Forstneri\v c \cite[Lemma~1.1, Theorems~1.2 and 1.5]{af} give a boundary-pushing lemma, interpolation and properly embeddable complements of suitably chosen Cantor sets. Their Remark~1.11 asks about locating the punctures from a nodal plane model in an arbitrarily small disc. The arbitrary-topology theorem of Alarc\'on and L\'opez \cite{al} allows the conformal structure to vary.
+
+In particular, applying a boundary-pushing lemma on a compact surface $M_j$ does not supply an embedding on a prescribed larger $M_{j+1}$. An immersion constructed by a convex bump argument can have intersections between the new part and the old one \cite[Lemma~3.1]{imm}. This is also why existence of local biholomorphisms in the equidimensional immersion problem \cite{du} gives no immediate solution here.
+
+For a nonconstant holomorphic $u$ on a domain $V$ put
+\[
+ \val_V(u)=\sup_{a\in\C}\#\{x\in V:u(x)=a\}.
+\]
+A finite upper bound also bounds the total multiplicity of any fibre, by perturbing the value on disjoint small discs. An embedding on a compact set here means one on a neighbourhood of it. For a compact bordered surface embedded only up to the boundary we can always restrict to a slightly smaller compact set. By an exhaustion we mean a sequence of domains containing every compact subset eventually. Maps on different members need not agree.
+
+\section{A meromorphic coordinate forces algebraization}\label{sec:fixed}
+
+\begin{proposition}\label{prop:fixed}
+Let $P$ be a nonempty finite subset of a compact connected Riemann surface $R$. Suppose $(f,g):R\setminus P\to\C^2$ is a proper holomorphic embedding and $f$ is nonconstant and meromorphic on $R$. There is an automorphism
+\[
+ (z,w)\longmapsto \big(z,e^{A(z)}(w-B(z))\big),\qquad A,B\in\OO(\C),
+\]
+after which both coordinates extend meromorphically to $R$. In particular $R\setminus P$ admits a closed algebraic plane embedding. The same statement holds if a nonconstant coordinate has finite valence.
+\end{proposition}
+
+\begin{proof}
+Finite valence implies meromorphic extension by the great Picard theorem. At a puncture where $f$ remains finite, properness forces $|g|\to\infty$, hence $g$ has a pole. Work now on $|z|>T$ containing no finite critical values of $f$ and no finite images of $P$. The $d=\deg f$ entries $w_i=g(x_i)$ of each fibre are distinct. Their mean $\mu$ is holomorphic there. Take $B$ to be the nonnegative Laurent part of $\mu$ at infinity, in powers of $z$. It is entire and $\mu-B$ tends to zero. For $d=1$ this suffices with $A=0$.
+
+For $d\ge2$ form $\Delta=\prod_{i<k}(w_i-w_k)^2$. On the exterior annulus $\Delta=z^b e^{H}$ with $b\in\Z$ its winding and $H$ holomorphic. Write $H=H_++H_-$ in nonnegative and negative powers of $z$ and set $A=-H_+/(d(d-1))$. The new differences $v_{ik}=e^A(w_i-w_k)$ satisfy
+\[
+ \prod_{i<k}v_{ik}^2=z^b e^{H_-}.
+\]
+On a finite root cover at infinity all sheets are labelled. Every ratio of two differences is meromorphic at the added point. For three distinct indices the ratio $(w_i-w_k)/(w_i-w_l)$ omits $0,1,\infty$ and one applies great Picard. Disjoint pairs are handled by inserting a difference sharing an endpoint with each. For $d=2$ there is just one difference up to sign. The product identity now implies that each $v_{ik}^{d(d-1)}$, hence each $v_{ik}$, is meromorphic there.
+
+There is one correction to make to the mean. After the multiplication by $e^A$, the mean $e^A(\mu-B)$ may be essential. Subtract its nonnegative Laurent part $C(z)$ by a final entire shear, equivalently replace $B$ by $B+e^{-A}C$. Each resulting entry is the new mean plus $d^{-1}\sum_k v_{ik}$, with $v_{ii}=0$. Meromorphicity on the finite cover implies meromorphicity in the original local parameter, for example by the polynomial growth bound. This proves extension at all poles of $f$.
+
+The automorphism preserves properness and the embedding property. The resulting map extends to a morphism $R\to\PP^2$ by clearing poles in homogeneous coordinates. Its inverse image of the line at infinity is exactly $P$ by properness. The image is a projective algebraic curve, smooth on the affine part by the embedding and properness. Normalization is an isomorphism there, giving the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:sub}
+If $P=\{p\}$ and $g(R)\ge 2$, the hypotheses force the canonical class $K_R\sim(2g-2)p$. In particular they are impossible at a non-Weierstrass point of a hyperelliptic curve.
+\end{corollary}
+\begin{proof}
+On a smooth affine plane curve $Q(z,w)=0$ the local formulas $dz/Q_w=-dw/Q_z$ give a nowhere-zero regular differential. Its meromorphic extension has divisor supported at $p$, necessarily of degree $2g-2$. On a hyperelliptic curve all holomorphic differentials have invariant zero divisors under the hyperelliptic involution. This follows from the basis $x^k dx/y$, $0\le k<g$, in the model $y^2=P(x)$. Hence a sole zero must be a fixed point. See also \cite[Lemma 4.6 and Corollary 4.7]{mr}.
+\end{proof}
+
+\noindent The example $(x,y)$ on $y^2=x^{2g+1}-1$ with its single point at infinity removed shows that the exceptional case really occurs.
+
+\section{Compactness with no bound on the second coordinate}\label{sec:short}
+
+\begin{theorem}\label{thm:finite}
+Fix a compact connected surface $R$ of genus $g\ge2$. There is a finite set $E_R\subset R$ such that for $p\notin E_R$ and every $N$, some compact bordered subdomain of $R\setminus\{p\}$ admits no holomorphic embedding in the plane with a coordinate of valence at most $N$.
+\end{theorem}
+
+A nonzero linear projection can be taken as first coordinate by a linear change of variables. More generally, the theorem applies after any ambient automorphism since the resulting map is again an embedding. A constant coordinate cannot occur on compact pieces of positive genus, since the other coordinate would embed such a piece in the line.
+
+\subsection*{Normalizing the projection}
+Suppose embeddings $(f_j,g_j)$ on an exhaustion of $X=R\setminus\{p\}$ have $\val(f_j)\le N$. By affine changes make $f_j$ vanish at a fixed point and have supremum one on a fixed closed coordinate disc about it. Pass to a subsequence so that the preimages of $0$ and $1$ have just finitely many limit points in $R$ by taking limits of lists of length at most $2N$. On the connected complement of these points in $X$, Montel's theorem and diagonal extraction give spherical convergence. The bound on the disc excludes the constant infinity limit. By Hurwitz the limit is holomorphic there, and convergence is ordinary locally uniform convergence. Convergence on a small circle about each exceptional point of $X$ yields convergence across its disc by the maximum principle. Thus
+\[
+ f_j\longrightarrow f\ \ \text{locally uniformly on }X,\qquad
+ f\colon R\longrightarrow\PP^1,\quad f^{-1}(\infty)=\{p\},\quad
+ 2\le d=\deg f\le N .
+\]
+Indeed the normalization excludes a constant, Rouch\'e bounds the valence of $f$, Picard gives meromorphic extension and the genus excludes degree one.
+
+For each large fixed disc $D_T=\{|z|<T\}$ take a larger concentric disc with regular boundary. Inside the compact inverse image under $f$ of this larger closed disc, the sheets of $f_j$ over $D_T$ give a proper map of degree $d$ for large $j$, by convergence on the outer boundary and the argument principle. We use only this part of the $f_j$-cover. On compact subsets of the regular base
+\[
+ U=\C\setminus\{\text{finite branch values of } f\}
+\]
+it identifies with the $f$-cover by taking the unique nearby local inverses. These identifications agree on fixed compact overlaps for large $j$ and tend to the identity with derivatives in source coordinates. The branch values inside omitted discs can move or split.
+
+\subsection*{Ratios and blocks}
+Pass to a connected component of the finite covering of $U$ which labels all $d$ sheets. There the second coordinates $w_{j,a}$ of the selected sheets are labelled on every fixed compact for large $j$. For all triples of distinct labels consider
+\begin{equation}\label{eq:ratio}
+ \frac{w_{j,a}-w_{j,b}}{w_{j,a}-w_{j,c}} .
+\end{equation}
+By Montel a single subsequence gives spherical locally uniform limits for all these ratios. By Hurwitz each limit either omits $0,1,\infty$ or is constant, possibly one of those three values. All limits extend meromorphically over the compactification of the labelling cover by great Picard. This cover is obtained at the missing points by the usual completion of a finite punctured-disc covering by power maps. The limits are equivariant under continuation of labels.
+
+Choose a closest pair at one regular value and take a subsequence with fixed pair labels. Form the set $B$ of entries at bounded distance from the first in units of the pair distance. Distances inside $B$ are comparable to that distance, and distances to outside sheets divided by it tend to infinity. These assertions persist locally uniformly and under continuation by \eqref{eq:ratio}. For $d=2$ use the whole fibre. The translates of $B$ under monodromy partition the fibre. In fact two meeting groups of this kind coincide, since all their members are at the smallest scale seen from a common member. Transitivity gives the covering. The blocks give an intermediate covering, and filling its punctures gives finite maps
+\[
+ R\xrightarrow{\ q\ }Y\xrightarrow{\ r\ }\PP^1,\qquad
+ f=rq,\quad m=\deg q=|B|\ge2,\quad q^{-1}(q(p))=\{p\}.
+\]
+Here $Y$ is compact and connected. In each block the limits specify $m$ distinct points up to a common affine transformation. Normalize two entries to $0,1$, then center the entries by subtracting the mean. Denote the result by $v_a$. These entries are meromorphic on the labelling surface and the remaining ambiguity is common scaling.
+
+Choose a meromorphic function $u$ on $R$ with prescribed values at one regular block making $\sum_{b\in B} u(b)v_b\ne0$ there. This is possible by Riemann--Roch. Then
+\[
+ h(a)=\frac{v_a}{\sum_{b\in B}u(b)v_b}
+\]
+descends to a meromorphic function on $R$. Indeed relabelling and rescaling do not change the expression at a specified sheet, and transitivity prevents identically zero denominators on any block. On generic fibres define
+\[
+ D_h(a)=\prod_{b\in B\setminus\{a\}}\big(h(a)-h(b)\big),
+ \qquad \omega=\frac{df}{D_h}.
+\]
+Symmetry gives a nonzero meromorphic differential on $R$.
+
+\subsection*{An order computation through moving branch points}
+For the selected finite part above $D_T$ set
+\[
+ P_j(z,w)=\prod_a(w-w_{j,a}(z)),\qquad
+ \omega_j=\frac{df_j}{P_{j,w}(f_j,g_j)}.
+\]
+The coefficients extend through branch values by local boundedness. The differential is holomorphic and nowhere zero. At a point of index $e>1$ take a coordinate with $f_j=z_0+s^e$. Then $g_j=g_j(0)+cs+O(s^2)$ with $c\ne0$. The $e-1$ other factors belonging to this local cycle each vanish simply, all others are nonzero by injectivity, and $df_j$ vanishes to order $e-1$.
+
+Fix $y\in Y$ over a finite value $z_0$ and take a small circle about $z_0$ with collar avoiding the exceptional values, zeros and poles above. The disc it bounds may contain $z_0$ as an exceptional value. Take $T$ large enough. Identify sheets on the collar as before and pull back $\omega_j$. Uniformly there,
+\begin{equation}\label{eq:windratio}
+ H_j=\frac{\omega_j}{\omega}=\frac{D_h}{P_{j,w}(f_j,g_j)},\qquad
+ \frac{H_j(a)}{H_j(b)}\longrightarrow 1\quad\text{if }qa=qb.
+\end{equation}
+The equality uses the sheet identification, under which $df_j$ pulls back to $df$. Within a block, ratios of products of differences converge by construction of $h$. The remaining factors cancel asymptotically since the block diameter divided by each outside distance tends to zero.
+
+The mean of $H_j$ on each $q$-fibre is therefore nonzero on the lifted circle about $y$ for large $j$, and its pullback has ratio to $H_j$ uniformly close to one. For $x\in q^{-1}(y)$ the lifted circle about $x$ covers that about $y$ with degree $e_x(q)$. The winding of $H_j$ there is $-\ord_x\omega$. Indeed, in a coordinate $s$ on a fixed small disc about $x$, the identified loop tends in $C^1$ to the original. The pullback derivative in this coordinate tends to one. The perturbed loop bounds a disc in the selected part where the coefficient of $\omega_j$ in $ds$ has no zeros or poles. Thus its winding is zero. Comparing with the winding of the mean gives one integer $n_y$ with
+\[
+ \ord_x\omega=e_x(q)n_y\quad(x\in q^{-1}(y)).
+\]
+Consequently
+\begin{equation}\label{eq:descent}
+ K_R\sim q^*D+k p,\qquad D=\sum_{y\ne q(p)} n_y y,\quad k=\ord_p\omega .
+\end{equation}
+No divisibility at infinity is used.
+
+\subsection*{Finiteness of the exceptional set}
+If $Y$ is rational, \eqref{eq:descent} gives $K_R\sim(2g-2)p$. This is possible at only finitely many points by the Abel--Jacobi embedding and finiteness of multiplication by $2g-2$ on the Jacobian.
+
+If $Y$ has positive genus, total ramification at $p$ and Riemann--Hurwitz give $m\le 2g-1$. On $H^1(R,\RR)$ the Hodge-orthogonal projection onto $q^*H^1(Y,\RR)$ is
+\[
+ \Pi=\frac1m q^*q_* ,
+\]
+where $q_*$ is the integral adjoint for the intersection form. Indeed unimodularity gives integrality, $q_*q^*=m I$ by degree, and pullback preserves the decomposition into holomorphic and antiholomorphic forms. The range is therefore stable under the Hodge star, so its intersection-orthogonal complement is its Hodge-orthogonal complement. In the fixed Hodge norm the integral matrices $m\Pi$ are bounded by $2g-1$. Only finitely many occur. The complexified range intersected with $H^{1,0}(R)$ is the nonzero space of pullbacks of holomorphic differentials on $Y$. Each such space has only finitely many common zeros, and $p$ must be one of them. This proves Theorem~\ref{thm:finite}.\hfill$\square$
+
+\heading{Consequence for nodal plane models}
+For $p$ outside this finite set, any construction by projective plane maps which embeds the complement of an arbitrarily small disc about $p$ in an affine chart must use unbounded degree. Indeed a linear affine coordinate pulls back to a meromorphic function of degree at most the degree of the defining linear system. This gives a necessary condition in the direction of \cite[Remark~1.11]{af}, without ruling out unbounded degree.
+
+\section{A proposed classification by towers of finite covers}\label{sec:tower}
+
+Here is a finer argument. Theorem~\ref{thm:finite} does not depend on this section or the local knot computation. All surfaces in the next theorem are open and connected. Say that a finite proper holomorphic map $a:S\to B$ \emph{lifts} if there exists $h\in\OO(S)$ such that $(a,h):S\to B\times\C$ is an embedding. This embedding is automatically proper.
+
+\begin{theorem}\label{thm:tower}
+Let $f:S\to B$ be a finite proper holomorphic map of degree $d$. The following conditions are equivalent.
+\begin{enumerate}\renewcommand\labelenumi{(\roman{enumi})}
+\item On an exhaustion of $S$ there are embeddings $(f_j,g_j)$ into $B\times\C$ with $f_j\to f$ uniformly on compact sets.
+\item The map $f$ is a composition of finite proper maps each of which lifts over its own base.
+\end{enumerate}
+In (i) no bound on $g_j$, or on the total number of sheets of $f_j$ outside fixed compact pieces, is assumed.
+\end{theorem}
+
+\begin{corollary}\label{cor:valence}
+Let $S=R\setminus\{p\}$ for compact $R$. Embeddings on an exhaustion with one coordinate of valence at most $N$ exist exactly when there is a tower as in (ii) ending at $B=\C$ with total degree at most $N$.
+\end{corollary}
+\begin{proof}
+One direction follows by normalizing the projections as in Section~\ref{sec:short}, also allowing degree one. In the reverse direction use (i) and restrict to successively larger compact domains. On each fixed compact the valence is eventually at most $d$. Otherwise offending fibre values have a convergent subsequence by uniform convergence, and around the finitely many limiting preimages small discs and Rouch\'e bound the count by the total multiplicity $d$.
+\end{proof}
+
+\subsection*{Shrinking a transverse coordinate}
+To see (ii) implies (i), embed the top surface of the last map in $B\times\C$ using its lift. Given an embedding $i$ of a neighbourhood of a compact bordered piece of an intermediate surface $Y$, there is a holomorphic map $\Theta(y,t)$ with $\Theta(y,0)=i(y)$ biholomorphic on a neighbourhood of this compact zero section. One can use the holomorphic tubular neighbourhood theorem \cite{tube}, or choose a transverse holomorphic vector along $i$ by splitting on the Stein source. In the latter construction use a nonvanishing holomorphic vector field on $B$ and translation in $\C$ to realize the two components by local flows. The inverse function theorem and compactness give injectivity on a sufficiently small tube. For a lift $(a,h)$ of the next map, use
+\[
+ x\longmapsto \Theta\big(a(x),\epsilon h(x)\big)
+\]
+on the prescribed compact piece with $\epsilon\ne0$ sufficiently small. For a finite tower choose compact pieces with margins at each level and shrink at successive steps. The projection to $B$ is as close to $f$ on the starting compact as desired, proving (i).
+
+\subsection*{Strategy in the other direction}
+We prove (i) implies (ii) by induction on $d$. Degree one is immediate. As before the selected sheets over a compact part of the regular base identify with those of $f$. This works in local base discs by properness and local inverses. Over any relatively compact domain with boundary avoiding critical values take a slightly larger one and retain the finite part as in Section~\ref{sec:short}. Its degree is $d$ by counting at a fixed regular value. We center $w_{j,a}$ by subtracting the mean of the $d$ selected entries, which extends holomorphically over each branch value on the chosen base domain. We can take such domains increasing to $B$ by a diagonal choice.
+
+On the regular base $U$ use the same normal limits \eqref{eq:ratio}, now with the branch set possibly infinite and discrete. The limits extend over each isolated branch value on the local labelling cover by Picard. Instead of a closest pair, choose a farthest pair at a base point, after extraction with fixed labels. Divide the centered entries by its difference. All normalized entries converge to finite values, with at least two distinct ones. The resulting grouping by equal limit stays unchanged under continuation, since ratios tending to zero do so throughout the labelling cover, and the other ratios of nonzero distances stay nonzero and finite. Ratios of differences without a common endpoint can be handled using the two chosen points as affine coordinates. For clarity, each normalized position relative to the chosen first point is a triple ratio or $0,1$. The difference of any two such positions is a limit of nonvanishing holomorphic functions, so either never zero or identically zero. Monodromy permutes the groups because any pair separated on the limiting scale can serve as reference pair.
+
+These groups give a factorization
+\[
+ S\xrightarrow{a}Y\xrightarrow{b} B,\qquad f=ba,\qquad \deg b=l\ge2 .
+\]
+All groups have the same size by transitivity. On $U$ the centered limiting positions $v$ of the $l$ groups are locally holomorphic and distinct up to a common nonzero scalar. They define a line subbundle of the bundle of functions on each $b$-fibre. Every holomorphic line bundle on an open Riemann surface is trivial, so on $U$ choose a global centered representative. We next show that a suitable choice extends across the branch values to give a lift $(b,h)$ on $Y$ and that after affine changes over the base the original embeddings converge to $(b,h)\circ a$.
+
+At a branch value, a single local cycle of $f$ is the boundary of a disc. The projected maps $f_j$ on this piece need not have a single ramification point. The next section treats precisely this issue.
+
+\section{Local braid computation}\label{sec:braid}
+
+Take a coordinate $z$ on the base centred at the branch value. Let $S_0$ be one cycle of the limiting monodromy, of size $e\ge2$, corresponding locally to $z=s^e$. For any sufficiently small fixed radius $\rho$, and large $j$, the nearby component over $|z|\le\rho$ is a disc. Indeed its boundary near $|s|=\rho^{1/e}$ is a single smooth graph by $C^1$ convergence, and the interior away from that collar stays inside. The $e$ entries above the circle are a closed braid, meaning a family of unordered distinct points in the $w$-disc as $z$ makes one positive turn. Enlarge the $w$-disc for each $j$ so the whole embedded disc is within its vertical interior.
+
+\heading{Two invariants}
+The closure in the smoothed boundary of this bidisc is a slice knot since it bounds the embedded disc. Its braid exponent, defined as the winding of $\prod_{i<k}(w_i-w_k)^2$, is $e-1$. The discriminant has zero order $r-1$ at a local index-$r$ branch (adding orders at simultaneous branches), as seen from the same coordinate calculation as for $\omega_j$. The sum is $e-1$ by Riemann--Hurwitz for a disc covering a disc. In what follows exponent and winding always use the positive complex orientation.
+
+\subsection*{Successive round configurations}
+Consider first just this cycle. For $z=t^e$ on punctured collars write its entries as $W_{j,i}(t)$, $0\le i<e$, with $W_{j,i}(\zeta t)=W_{j,i+1}(t)$ for $\zeta=\exp(2\pi i/e)$. The centered vector, considered projectively, has a holomorphic limit on the punctured $t$-disc after extraction, extending across $0$. Indeed normalizing by a farthest pair as above gives a representative with meromorphic entries at $0$, and a common power of $t$ clears the pole and removes any common zero. The limit at $0$ is invariant projectively under cyclic shift, hence represented by
+\[
+ (1,\zeta^k,\ldots,\zeta^{(e-1)k}),\qquad 1\le k<e .
+\]
+The constant vector is excluded by centering. This argument includes $e=2$. Put $m=\gcd(e,k)$ and $r=e/m$. The first splitting thus has $r$ centres with $m$ strands apiece. The Fourier coefficient
+\[
+ c_j(t)=e^{-1}\sum_{i=0}^{e-1}\zeta^{-ki}W_{j,i}(t)
+\]
+is nonzero on each sufficiently small fixed circle for all sufficiently large $j$. It obeys $c_j(\zeta t)=\zeta^k c_j(t)$. After centering and division by $c_j$, the vector on such a circle is as close to the displayed regular configuration as desired, by first choosing the radius small and then $j$ large. The winding $u$ of $c_j$ on the full $t$-circle satisfies $u\equiv k\pmod e$. In particular $a_1=u/m$ is prime to $r$.
+
+Group the indices equal modulo $r$. Translate each group by the small displacement from its mean to the corresponding regular centre, retaining all internal differences. These motions are disjoint since the groups are small relative to centre separation. Translation by the overall mean does not affect the braid. The centre configuration is a torus braid of type $(r,a_1)$, because after $r$ turns of the base a centre winds $a_1$ times. More explicitly the remaining factor in $c_j(t)/t^u$ is invariant under $t\mapsto\zeta t$ and has winding zero on the base circle, so it can be deformed through nonzero functions to a constant. Internal configurations can be shrunk uniformly before this deformation to prevent any contact between groups.
+
+Following one group for $r$ turns gives a single cyclic $m$-strand configuration on the corresponding lifted circle. Subtract its own mean and repeat the argument with $\zeta^r$ acting on the $m$ labels. The relevant triple ratios are still among \eqref{eq:ratio}. Thus, after finitely many splittings, the knot is an iterated torus cable. For the finite number of splittings the radius can be chosen small enough simultaneously. This argument uses only the projective limits on punctured collars. No rate of convergence down to the moving branch values is presumed.
+
+\subsection*{Framing, parity and sign}
+Each splitting replaces the preceding closed braid by a cable of winding $r_i\ge2$ about it. Write $E$ for the preceding braid exponent, starting with $0$ for a single strand. Let $a_i$ denote the integer number of rotations of one new point after $r_i$ circuits of the preceding knot, using the vertical $w$-coordinate relative to the preceding centre. The usual cabling integer measured in the zero-linking framing is
+\begin{equation}\label{eq:framing}
+ q_i=a_i+r_i E,\qquad E_{\rm new}=r_i^2 E+(r_i-1)a_i
+                       =r_i E+(r_i-1)q_i .
+\end{equation}
+Indeed a small constant vertical push-off of the preceding closed braid has linking number $E$ with it. For two disjoint closed braids the linking number is the winding of the product of cross differences. This identity follows by a generic real projection of the fibre points, counting signed intercomponent crossings, two per full turn of a difference. For the push-off the diagonal differences are constant and the off-diagonal ones give the discriminant up to homotopy and sign. This proves the framing correction. Distinct old strands contribute $r_i^2 E$ to the new exponent. Within each small regular configuration the discriminant winds $(r_i-1)a_i$ summed along the preceding knot, proving the second formula. All $q_i$ are coprime to $r_i$.
+
+For completeness, slice implies $|q_i|=1$ at every stage in this situation. By Fox--Milnor \cite{fox} the Alexander polynomial of a slice knot has even multiplicity at each root of unity, by reciprocity of cyclotomic factors. The cabling formula \cite{cable} for the last stage, up to Laurent units, is
+\[
+ \Delta_{\rm new}(t)=\Delta_{\rm old}(t^r)
+     \frac{(t^{rb}-1)(t-1)}{(t^r-1)(t^b-1)},\qquad b=|q|.
+\]
+If $b>1$, the fraction has order zero at a primitive $b$th root and order one at a primitive $rb$th root. At both roots the first factor has the same multiplicity, since both $r$th powers are primitive $b$th roots and the polynomial has integral coefficients. This contradicts evenness. If $b=1$ the fraction is $1$ and evenness descends to $\Delta_{\rm old}$ by taking $r$th roots. Induction proves the assertion. Finally $\prod_i r_i=e$, so \eqref{eq:framing} yields $E_{\rm final}\le e-1$ with equality only if \emph{every} $q_i=1$. Equality holds by the disc calculation.
+
+\subsection*{What the calculation gives for the outer groups}
+Suppose $S_0$ meets at least two of the groups defining $b$ in Section~\ref{sec:tower}. On regular fibres the centered projective limit of this cycle is obtained by restricting the limiting positions $v$ and recentering. The first splitting just described has $a_1=q_1=1$. We claim that its $r$ clusters are exactly the distinct outer groups met by $S_0$.
+
+Indeed a cluster cannot split two entries from the same outer group, since their normalized difference vanishes identically. Conversely, suppose the first cluster contains at least two distinct outer groups. The centered vector of this cluster divided by $c_j(t)$ then converges on punctured collars to a vector holomorphic near $t=0$, zero there but not identically zero. At the second splitting take the Fourier coefficient $c'_j$ for the leading character of this vector under $t\mapsto\zeta^r t$. Thus $c'_j/c_j$ has a nonzero limit of positive order at $0$, and the full-circle winding of $c'_j$ is strictly larger than that of $c_j$, namely $m$. If this splitting has $r_2$ centres then the winding of $c'_j$ equals $(m/r_2)a_2$. Hence $a_2>r_2$, contradicting $q_2=a_2+r_2(r-1)=1$. This proves the claim.
+
+In particular if a cycle meets $r>1$ outer groups, for any two of its sheets in distinct outer groups the difference winds $e/r$ times in $e$ turns of the base circle. We express this as winding $1/r$ per turn. It is the winding of $c_j$ divided by $e$, since after normalization the difference lies in a small disc about a nonzero constant. This number is exact for fixed sufficiently small circles and large $j$.
+
+\section{Extension of the limiting lift}\label{sec:extend}
+
+\subsection*{A local scale}
+Near a branch value take a centered meromorphic representative $v$ of the $l$ outer entries, single-valued on the local $b$-cover. Such a representative follows by the same weighted sum construction as for $h$ in Section~\ref{sec:short}, now applied to the $l$ entries, choosing weights meromorphic on the local $b$-cover and interpolating one regular fibre. The positions are distinct off the centre after shrinking. The order of a difference of distinct entries is measured per turn of $z$, so it can be fractional. In a root coordinate $z=t^M$ it is its usual order divided by $M$.
+
+On a small fixed collar choose a single-valued holomorphic linear functional $L$ on vectors of fibre values with $L(v)=1$. For example, the weights just used give such a functional. Apply $L$ to the $l$ means of the centered $w_{j,a}$ within the outer groups, obtaining $s_j$. The definition of the projective limit gives $s_j\ne0$ on the collar and $w_{j,a}/s_j\to v_{B(a)}$ uniformly there, where $B(a)$ is the group containing $a$. Consequently for any two \emph{distinct} outer groups $A,B$, the winding per turn of the original differences between their members equals
+\begin{equation}\label{eq:corrected}
+ \nu_{AB}=n_j+\ord_z(v_A-v_B),\qquad n_j=\wind s_j .
+\end{equation}
+This is exact for large $j$, using a full finite cycle of turns to close the labels. The order is computed on a sufficiently small circle enclosing no other zero or pole.
+
+Each cycle of the local monodromy of $b$ is the image of a cycle of $f$, possibly of several. For two distinct groups in the same cycle of $b$ of length $r$, Section~\ref{sec:braid} gives $\nu_{AB}=1/r$.
+
+\subsection*{Different cycles of the quotient}
+For two different cycles of $b$, choose a cycle $S_0$ of $f$ over one and $T_0$ over the other. The product of all cross differences between these two source discs is a nonvanishing holomorphic function on the base disc for large $j$. It is a resultant, and the two discs have disjoint images by injectivity. Thus the sum of the numbers \eqref{eq:corrected} over the cross pairs, with the repetitions from the original sheets, is zero.
+
+In fact all these numbers are zero. Take a minimal pair $A,B$, of corrected order at most zero. If another entry $A'$ in the same cycle as $A$ gave a strictly larger order against $B$, subtraction of the two differences would give $\nu_{AA'}=\nu_{AB}\le0$, contrary to the positive internal order. Hence the entire column is minimal. The same argument in each row now gives the assertion. This argument concerns distinct cycles of $b$. It allows two different cycles of $f$ to collapse onto the \emph{same} cycle of $b$.
+
+Since $l\ge2$, at least one distinct pair exists. The prescribed corrected orders show $n_j=n$ is eventually constant and independent of the sufficiently small fixed circle. Replace $v$ by $z^n v$. All differences are now holomorphic on the root cover, so the centered entries are holomorphic as well. Different cycles have distinct centre values. Within each cycle of length $r>1$ the differences have order $1/r$ per base turn, hence order one in its local coordinate. The resulting map of this local $b$-cover into the product with $\C$ is an embedding, including at ramification points. Its centered tuple generates a line subbundle of $b_*\OO_Y$ across the branch value. Indeed this sheaf is locally free with local basis $1,t,\ldots,t^{r-1}$ on each component $z=t^r$, and the tuple is nonzero in the fibre of this bundle even at a single totally ramified point, by the nonzero linear term.
+
+On the punctured disc this line agrees with the earlier line of limiting configurations. The resulting line bundle over $B$ is holomorphically trivial since $B$ is an open Riemann surface. Take a nowhere-zero generator. It gives a centered holomorphic function $h$ on $Y$ such that $(b,h)$ is a proper embedding. Moreover, the scale relating the original centered entries to $h$ has winding zero on sufficiently small fixed circles for large $j$. This is because the replacement by $z^n v$ subtracted $n$ from the scale winding, and a change of local generator by a holomorphic unit on the disc changes it by zero.
+
+\subsection*{Making the normalizations holomorphic over the base}
+For use in the induction, the rescalings must be defined on the discs as well. Take a holomorphic bundle functional $L:b_*\OO_Y\to\OO_B$ sending $h$ to $1$, by splitting off the trivial line on the Stein base. On compact regular sets let $s_j$ be the value of $L$ on the tuple of means of the centered entries in the groups. Then
+\begin{equation}\label{eq:scales}
+ w_{j,a}/s_j\longrightarrow h(B(a)).
+\end{equation}
+Such scales from different choices of functional have ratios tending to one. In particular the zero winding just established holds for this choice. Zero winding alone need not give a holomorphic approximation across the disc, so the next step uses the symmetric functions of the \emph{full} selected configuration.
+
+Fix a relatively compact smooth base domain with regular boundary and small disjoint closed discs about its finitely many exceptional values. In each disc choose $k\in\{2,\ldots,l\}$ such that
+\[
+ M=\sum_{\text{all }d\text{ labels }a} h(B(a))^k
+\]
+is not identically zero there. This is possible by Newton's identities, since the entries are centered, have common multiplicity and are generically distinct. Shrink so $M=z^v u(z)$ with $v\ge0$ and $u$ a unit. The moment $M_j=\sum_a w_{j,a}^k$ extends holomorphically over the full disc. On collars, $M_j/(s_j^k M)\to1$. On the outer circle $M_j$ therefore winds $v$ times. On every sufficiently small fixed inner circle the same holds eventually, so its $v$ zeros in the disc tend to the centre. Write their monic product with multiplicity as $Q_j$, taking $Q_j=1$ if $v=0$. Then
+\[
+ T_j=\left(\frac{M_j}{u Q_j}\right)^{1/k}
+\]
+is a holomorphic unit on the disc, with a branch chosen so $T_j/s_j\to1$ uniformly on the fixed connected overlap collar. Indeed its $k$th power divided by $s_j^k$ tends to one there.
+
+We can thus glue the outside scale $s_j$ and the inside scales $T_j$ up to factors tending uniformly to one. Explicitly, take the small logarithms of the ratios on the collars, split additively by a partition of unity and solve the common $\bar\partial$ error on the fixed slightly larger bordered domain. A bounded solution on a smaller domain suffices, since the cutoffs have fixed support on the collars and the data tend uniformly to zero. Exponentiating the two corrections gives the common scale. Equivalently one can use continuous linear splitting of additive Cousin data \cite{stein}. On each disc \eqref{eq:scales} holds off the centre also with $T_j$ in place of $s_j$, by the same moment identity on compact subannuli and continuation of the branch from the collar.
+
+Apply this construction on increasing relatively compact base domains and take a diagonal subsequence. Subtracting the original mean and dividing by the glued nonvanishing base function are fibrewise affine automorphisms over each chosen domain. We have obtained embeddings converging to $(b,h)\circ a$ away from the exceptional fibres. Convergence extends over those fibres by the maximum principle for the normalized second coordinate on fixed small source discs. More precisely we may choose the successive compact regular sets to exhaust the complement of the exceptional fibres and include circles about all previously encountered exceptional points. Restrict to an exhaustion on the source within the selected finite pieces.
+
+The proper embedding $(b,h)$ of $Y$ has a holomorphic tubular neighbourhood modelled on its trivial normal line bundle. Compose the normalized embeddings with the inverse tube map on successively larger compact sets of $S$. Their projections to $Y$ converge to $a$. Since $\deg a=d/l<d$, induction proves (ii) in Theorem~\ref{thm:tower}.\hfill$\square$
+
+\heading{Two local checks}
+The maps $t\mapsto(t^4+\epsilon t,t^2)$ embed for $\epsilon\ne0$ because $t$ is recovered by subtracting the square of the second coordinate from the first and dividing by $\epsilon$. The two first-level centres have braid exponent one. The internal rotation in the vertical coordinate is $-1$, giving $q_2=-1+2=1$ in \eqref{eq:framing}. Also, the two discs $(t^2,t)$ and $(t^2+\epsilon,t)$ are disjoint for $\epsilon\ne0$ but limit to the same disc. This verifies why the resultant comparison is restricted to different cycles of the quotient.
+
+\section{Genus two and positive examples}\label{sec:genus}
+
+\begin{proposition}\label{prop:two}
+For a genus two surface $R$, the bounded-valence exhaustion property of Corollary~\ref{cor:valence} for some $N$ holds precisely in the following cases.
+\begin{enumerate}\renewcommand\labelenumi{(\alph{enumi})}
+\item $p$ is Weierstrass. Then the minimum bound is $2$.
+\item $p$ is fixed by an involution with elliptic quotient. Then a bound of $4$ suffices, and is minimal if (a) does not hold.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+A degree-two finite map over an open surface lifts. The trace-free summand of the direct image of the structure sheaf is a line bundle, hence trivial. A generator separates each regular pair and near a branch is $t$ times a unit in the coordinate $z=t^2$. This proves the assertion about lifting. For (a) one can take the hyperelliptic projection with its pole at $p$ and use the odd-degree affine model. For (b) first use the quotient, punctured at the image of $p$, then the degree-two function with sole pole there on the elliptic curve. Apply Theorem~\ref{thm:tower}.
+
+Conversely remove degree-one factors in the tower, and write $a$ for the first map out of $R\setminus\{p\}$, of degree $m\ge2$. All intermediate surfaces compactify by a single puncture and the maps extend, as they factor a finite meromorphic map with just one point over infinity. If the next surface has genus zero, $(a,h)$ embeds properly over $\C$, and Corollary~\ref{cor:sub} forces (a). Otherwise Riemann--Hurwitz gives genus one for the next surface and $m\le3$. Degree two gives (b), and the remaining degree to the sphere is at least two.
+
+For $m=3$ all ramification is used at $p$. We would have a lift of an unbranched triple covering of the once-punctured torus whose peripheral monodromy is a three-cycle. Its group is $S_3$, since a puncture loop is a commutator and the alternating group $A_3$ is abelian. On the connected labelling cover, the triple ratio of the three distinct lifted values omits $0,1,\infty$ and extends meromorphically at every puncture by Picard. At such a point continuation by a peripheral three-cycle acts on the ratio by a M\"obius map cyclically permuting $0,1,\infty$. Its limit must be fixed and thus avoids those three values. The resulting meromorphic function on a compact surface is constant. But the full group permuting $0,1,\infty$ has no common fixed point (consider $z\mapsto 1-z$ and $z\mapsto 1/z$). This contradiction concludes the proof.
+\end{proof}
+
+\begin{example}\label{ex:elliptic}
+Take $R$ the smooth completion of
+\[
+ y^2=(x^2-1)(x^2-2)(x^2-3)
+\]
+and $p=(0,\sqrt{-6})$ for either choice of square root. The involution $(x,y)\mapsto(-x,y)$ has quotient $E$ given by $y^2=(u-1)(u-2)(u-3)$ with $u=x^2$. It fixes $p$, which is not a branch point of the hyperelliptic map $x$. Every compact bordered piece of $R\setminus\{p\}$ embeds by shrinking a transverse coordinate, and every smoothly bordered relatively compact domain there admits a proper plane embedding by \cite{fw09}. Nevertheless a proper embedding of the whole punctured surface with a meromorphic coordinate is excluded by Corollary~\ref{cor:sub}.
+\end{example}
+
+\heading{More generally}
+Whenever a surface is a finite double cover of an open surface properly embedded in $\C^2$, its compact bordered pieces embed by the same transverse construction. In fact the double cover admits a holomorphic embedding in $\C^2$ without a properness assertion. First lift it into the product of its base with $\C$, then use the Runge tube theorem \cite[Theorem~1.1]{tube}. The normal bundle of the base is holomorphically trivial. A proper map to this product followed by a biholomorphism onto a Runge domain is proper in that domain, which does not imply properness in the ambient plane.
+
+\heading{The remaining difficulty}
+The obstruction applies to a sequence of unrelated embeddings. Even a solution of that compact problem for every domain would still require control on successive larger domains to construct a proper global limit. In the other direction, Theorem~\ref{thm:finite} gives no upper bound on the valence of a coordinate of an arbitrary hypothetical embedding. In particular it gives no counterexample to the original conjecture.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{af} A. Alarc\'on and F. Forstneri\v c,
+\href{https://doi.org/10.1007/s10231-023-01418-8}{Embedded complex curves in the affine plane},
+Ann. Mat. Pura Appl. \textbf{203} (2024), 1673--1701.
+\href{https://arxiv.org/abs/2301.10304}{Open manuscript}.
+\bibitem{al} A. Alarc\'on and F. J. L\'opez,
+\href{https://arxiv.org/abs/1104.1893}{Proper holomorphic embeddings of Riemann surfaces with arbitrary topology into $\C^2$}, Theorem 4.5.
+\bibitem{cable} I. Dai, J. Hom, M. Stoffregen and L. Truong,
+\href{https://arxiv.org/abs/1902.03333}{More concordance homomorphisms from knot Floer homology}, manuscript p.~45, for the Alexander polynomial cabling identity.
+\bibitem{du} Y.-H. Du, F. Forstneri\v c and S.-Y. Xie,
+\href{https://arxiv.org/abs/2612.21676}{Equidimensional holomorphic immersions of parallelizable Stein manifolds}, preprint, December 2026, Theorem 1.1 and historical discussion.
+\bibitem{stein} F. Forstneri\v c,
+\href{https://doi.org/10.1007/978-3-319-61058-0}{Stein Manifolds and Holomorphic Mappings}, 2nd ed., Springer, 2017.
+\bibitem{imm} F. Forstneri\v c,
+\href{https://users.fmf.uni-lj.si/forstneric/papers/2019JAM.pdf}{Proper holomorphic immersions into Stein manifolds with the density property}, J. Anal. Math. (2019).
+\bibitem{small} F. Forstneri\v c,
+\href{https://doi.org/10.1090/bproc/212}{Proper holomorphic embeddings with small limit sets}, Proc. Amer. Math. Soc. Ser. B \textbf{11} (2024), 77--83.
+\bibitem{fw09} F. Forstneri\v c and E. F. Wold,
+\href{https://doi.org/10.1016/j.matpur.2008.09.010}{Bordered Riemann surfaces in $\C^2$}, J. Math. Pures Appl. \textbf{91} (2009), 100--114.
+\href{https://arxiv.org/abs/0708.2887}{Open manuscript}.
+\bibitem{fw13} F. Forstneri\v c and E. F. Wold,
+\href{https://arxiv.org/abs/1110.5354}{Embeddings of infinitely connected planar domains into $\C^2$}, Anal. PDE \textbf{6} (2013), 499--514.
+\bibitem{tube} F. Forstneri\v c and E. F. Wold,
+\href{https://arxiv.org/abs/1801.07645}{Runge tubes in Stein manifolds with the density property}, Theorem 1.1 and Corollary 1.2.
+\bibitem{fox} S. Friedl, M. Nagel, P. Orson and M. Powell,
+\href{https://nyjm.albany.edu/m/2025/6p.pdf}{The foundations of 4-manifold theory}, Section~15, for the Fox--Milnor theorem.
+\bibitem{mr} D. McKinnon and M. Roth,
+\href{https://www.math.uwaterloo.ca/~dmckinno/Papers/Kronecker.pdf}{Curves arising from endomorphism rings of Kronecker modules}, Section~4.
+\end{thebibliography}
+\end{document}

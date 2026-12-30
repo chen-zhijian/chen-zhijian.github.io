@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A finite-order coordinate with an exceptional value}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Exceptional values}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries A finite-order coordinate with an exceptional value\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent This working proof studies the end of a properly embedded punctured surface by translations in the logarithm of one coordinate. There is no hypothesis of algebraic dependence between the coordinates. No priority or independent verification is claimed.
+
+\section{Statement and scope}
+
+Use an exterior coordinate $t$, so the puncture corresponds to $t=\infty$. A holomorphic function $f$ has finite order here if $\log^+|f(t)|=O(|t|^N)$ for some $N<\infty$. A finite exceptional value means a complex number omitted on a sufficiently small punctured neighbourhood.
+
+\begin{theorem}\label{thm:main}
+Suppose $F=(f,g)$ is holomorphic and injective on $|t|>R$ and $\|F(t)\|\to\infty$ as $t\to\infty$. Suppose $f$ is nonconstant, of finite order at infinity, and has a finite exceptional value. If $f$ is essential at infinity, there is a holomorphic automorphism of $\C^2$ after which both coordinates are meromorphic at infinity.
+\end{theorem}
+
+\begin{corollary}\label{cor:compact}
+Let $X$ be a compact connected Riemann surface $R$ minus one point $p$. If $X$ embeds properly and holomorphically in $\C^2$ with one nonconstant coordinate of finite order at $p$ having a finite exceptional value, $X$ admits a proper algebraic plane embedding. If $K_R\not\sim(2g-2)p$, every finite-order coordinate of any prospective proper embedding, including after ambient holomorphic automorphisms, must take every complex value infinitely often near $p$.
+\end{corollary}
+
+\begin{proof}
+For an essential coordinate apply Theorem~\ref{thm:main}. For a meromorphic coordinate use the elementary affine-line case of \cite[Section 5]{rat}. In either case both coordinates after changes are meromorphic on $R$ with poles only at $p$. The resulting image is a smooth closed algebraic plane curve. Its defining equation $D=0$ gives a nonvanishing algebraic differential $dz/D_w=-dw/D_z$ with divisor supported at $p$. A constant coordinate would force the properly embedded connected surface to be a line, which is excluded by the indicated canonical class assumption.
+\end{proof}
+
+\heading{Method}
+After translation and a change of local parameter the first coordinate is $f=t^a e^{t^d}$. It has local inverse-sheet transformations coming from translation by $2\pi i$ in its logarithm and from a rotation. Differences of $g$ between sheets are zero-free. Ratios of such differences extend by great Picard. A Fourier argument applied twice then decomposes $g$ into a translation and a scaling depending on $f$, and a single exponential times a meromorphic germ. Properness controls the translation and scaling at $f=0$. Injectivity forces a rational relation between the remaining exponential rates. A final explicit change of coordinates removes the essential singularities.
+
+\section{Normal form and the logarithmic flow}\label{sec:flow}
+
+Translate the exceptional value to zero, retaining $f$ for the translated coordinate. On a sufficiently small end, $f=t^a e^{H(t)}$ with $a\in\Z$ the winding and $H$ holomorphic. The positive Laurent part of $H$ is a polynomial. Indeed $\operatorname{Re}H\le C|t|^N+|a|\log|t|$ for large $|t|$, and its circular mean is constant. Thus the mean of $|\operatorname{Re}H|$ has this same polynomial bound. The Fourier coefficients, or the Schwarz integral formula applied after subtracting the bounded negative part, give vanishing of all sufficiently high positive Laurent coefficients. By essentiality $H$ has a pole of some order $d\ge1$.
+
+Change the exterior coordinate by $T=t\,v(1/t)$, with $v$ a holomorphic unit at zero satisfying
+\[
+ v(1/t)^d+a t^{-d}\log v(1/t)=t^{-d}H(t).
+\]
+A local logarithm can be fixed at any chosen $d$-th root of the leading coefficient and the implicit function theorem gives $v$. Relabelling $T$ as $t$ gives the exact formula
+\begin{equation}\label{eq:first}
+ f(t)=t^a e^{t^d}.
+\end{equation}
+
+Use $\mathcal O_\infty$ for the ring of holomorphic germs on exterior regions, $\mathcal K_\infty$ for germs meromorphic at infinity, and $\mathcal H_\infty$ for germs holomorphic at infinity. Let
+\begin{equation}\label{eq:vector}
+ V=\frac{t}{d t^d+a}\frac{d}{dt},\qquad \psi_s=\exp(sV).
+\end{equation}
+The vector field is holomorphic and vanishes in the coordinate $1/t$ at zero. The time maps exist as germs for every bounded set of complex times, on one common exterior region for such a set, by the holomorphic flow theorem or the implicit equation
+\[
+ \psi_s(t)^d-t^d+a\log(\psi_s(t)/t)=s,
+ \qquad \psi_s(t)/t\longrightarrow1.
+\]
+In particular $\psi_s(t)^d-t^d=s+O(t^{-d})$, uniformly for bounded $s$. Put
+\[
+ \sigma=\psi_{2\pi i},\qquad
+ \rho(t)=e^{2\pi i/d}t,\qquad
+ \delta=2\pi a/d,\qquad
+ \gamma=\rho\circ\psi_{-i\delta}.
+\]
+Rotation commutes with the flow, and both $\gamma,\sigma$ preserve $f$. The map $\sigma$ is nontrivial. These are germs only, so for each finite calculation we may increase the inner radius freely.
+
+\section{Fourier extraction modulo meromorphic germs}\label{sec:fourier}
+
+\begin{lemma}\label{lem:extraction}
+Let $\lambda\in\C$ and $Y\in\mathcal O_\infty$. If
+\[
+ Y\circ\sigma-Y,\quad Y\circ\gamma-Y
+ \ \in\ e^{\lambda t^d}\mathcal K_\infty,
+\]
+then there are $A\in\OO(\C^*)$ and $M\in\mathcal K_\infty$ such that
+\begin{equation}\label{eq:extract}
+ Y=A(f)+e^{\lambda t^d}M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For integers $n$ put
+\[
+ Y_n(t)=\frac1{2\pi}\int_0^{2\pi}Y(\psi_{i\theta}(t))e^{-in\theta}\,d\theta .
+\]
+They are holomorphic on a common exterior region. Integration by parts gives
+\begin{equation}\label{eq:diff}
+ (V-n)Y_n=(Y\circ\sigma-Y)/(2\pi i).
+\end{equation}
+Throughout the proof membership in $e^{\lambda t^d}\mathcal K_\infty$ with a uniform pole bound means that after division by $e^{\lambda t^d}$ the pole orders at infinity are bounded independently of $n$.
+
+\heading{Rotation}
+We have
+\begin{equation}\label{eq:rotation}
+ Y_n\circ\rho-e^{in\delta}Y_n\in e^{\lambda t^d}\mathcal K_\infty
+\end{equation}
+with a uniform pole bound. Indeed $\psi_{i\theta}\rho=\gamma\psi_{i(\theta+\delta)}$. Removing $\gamma$ costs the given difference evaluated after a bounded time flow. Shifting the integral back to $[0,2\pi]$ costs integrals of the difference for $\sigma$ over a fixed interval, with orientation if $\delta<0$. After division by $e^{\lambda t^d}$ the exponential factors arising in either change are holomorphic units at infinity, uniformly for the bounded times, since $\psi_s(t)^d-t^d$ is holomorphic there. Multiplication by $e^{-in\theta}$ on the real integration interval has modulus one. Thus the integrated errors have uniformly bounded pole orders.
+
+Project $Y_n$ to the rotation character by setting
+\[
+ Z_n=\frac{1}{d}\sum_{j=0}^{d-1} e^{-in\delta j}Y_n\circ\rho^j .
+\]
+By \eqref{eq:rotation} the difference $Y_n-Z_n$ is in the same space with uniform pole bound. Also $Z_n\circ\rho=e^{in\delta}Z_n$. We can write
+\[
+ Z_n=t^{an}e^{\lambda t^d}H_n(t^d)
+\]
+with $H_n$ holomorphic on an exterior region, by rotation invariance after dividing out the indicated factors. Applying the character projection to \eqref{eq:diff} and using $v=t^d$ gives
+\[
+ (V-n)Z_n=
+ t^{an} e^{\lambda v}\frac{v}{v+a/d}
+        \big(H_n'(v)+(\lambda-n)H_n(v)\big).
+\]
+The parenthesis is meromorphic at infinity in $v$, since the left side after division by $e^{\lambda v}$ is meromorphic in $t$ and the extracted parenthesis is rotation invariant.
+
+\heading{Solving the projected equation}
+Split $H_n$ into an entire Laurent part and a part holomorphic at infinity. The derivative of the entire part plus $(\lambda-n)$ times that part is an entire function meromorphic at infinity, hence a polynomial. For $n\ne\lambda$ this first order equation has a polynomial particular solution and homogeneous term $c_n e^{(n-\lambda)v}$. For $n=\lambda$ the entire part is polynomial and we set $c_n=0$. We have proved
+\begin{equation}\label{eq:modes}
+ Y_n=c_n f^n+e^{\lambda t^d}M_n,\qquad M_n\in\mathcal K_\infty .
+\end{equation}
+The pole orders of the $M_n$ are uniformly bounded. In fact \eqref{eq:diff} gives
+\[
+ V M_n+\big(\lambda V(t^d)-n\big)M_n
+ =e^{-\lambda t^d}(Y\circ\sigma-Y)/(2\pi i).
+\]
+For $n\ne\lambda$, $V$ lowers a positive leading power of $t$ by $d$, and $V(t^d)=1+O(t^{-d})$. Thus any pole on the left has the same order as that of $M_n$. The right side is fixed. Include the possible single index $n=\lambda$ separately.
+
+\heading{Convergence and recovery}
+Let $K$ bound the pole orders in \eqref{eq:modes}. For any sufficiently large fixed radius $R$, $e^{-\lambda t^d}Y_n$ is bounded on $|t|=R$ by a constant $C_R$ independent of $n$, by the defining integral. Choose $j=(|a|+1)|n|$ for large $|n|$, so $l=an+dj\ge |n|>K$. Comparing the coefficient of $t^l$ in \eqref{eq:modes} after division by the exponential gives
+\[
+ |c_n|\frac{|n-\lambda|^j}{j!}\le C_R R^{-l}.
+\]
+Since $j!\le j^j$, we obtain $|c_n|\le C_R C^{|n|}R^{-|n|}$ for an $R$-independent $C$. Letting $R$ be arbitrarily large proves that $A(s)=\sum_{n\in\Z}c_n s^n$ is holomorphic on $\C^*$.
+
+For any $l>K$ the coefficient of $t^l$ in
+\[
+ e^{-\lambda t^d}\big(Y(\psi_{i\theta}(t))-A(f(\psi_{i\theta}(t)))\big)
+\]
+is continuous in $\theta\in[0,2\pi]$. All its Fourier coefficients vanish by \eqref{eq:modes}, since $f(\psi_{i\theta}(t))=e^{i\theta}f(t)$. Interchange of the circle and time integrals is valid on a fixed large radius. Uniqueness of Fourier coefficients gives vanishing first on the open interval and then at zero by continuity. Thus $e^{-\lambda t^d}(Y-A(f))$ is meromorphic at infinity. This proves the lemma.
+\end{proof}
+
+\section{The second coordinate}\label{sec:second}
+
+Let $D=g\circ\sigma-g$, which has no zero sufficiently far out by injectivity and \eqref{eq:first}. For any fixed product $\tau$ of the local transformations and their inverses, the ratio
+\[
+ \frac{g\circ\tau-g}{D}
+\]
+is meromorphic at infinity. It is $0$ or $1$ if $\tau$ is the identity or $\sigma$. Otherwise the three distinct germs take distinct values sufficiently far out, since their differences as germs in $1/t$ have isolated zeros. The quotient then omits $0,1,\infty$ by injectivity, and great Picard applies. In particular $D\circ\tau/D$ is meromorphic by subtracting two such quotients. Write
+\[
+ D=t^j e^Y,\qquad j\in\Z,\quad Y\in\mathcal O_\infty.
+\]
+As $\tau(t)/t$ extends as a unit at infinity, $e^{Y\circ\tau-Y}$ is meromorphic there. Its winding is zero, so it extends as a unit. It follows by a local logarithm that $Y\circ\tau-Y$ is holomorphic at infinity.
+
+\heading{First use of the Fourier lemma}
+Lemma~\ref{lem:extraction} for $\lambda=0$ yields $Y=B(f)+M$, with $M$ meromorphic at infinity. Since $M\circ\sigma-M$ is holomorphic there, its leading positive Laurent degree is at most $d$ if $M$ has a pole. Indeed for a positive power $t^l$ the leading change is $(2\pi i l/d)t^{l-d}$. The relation $M\circ\gamma-M\in\mathcal H_\infty$ then removes all positive powers below $d$, because $\gamma$ has leading term $e^{2\pi i/d}t$ and its correction to the $d$-th power is bounded. Therefore
+\[
+ D=e^{B(f)}e^{\lambda t^d}t^j U(t)
+\]
+for some $\lambda\in\C$ and a holomorphic unit $U$ at infinity.
+
+\heading{Second use}
+For $Y_*=e^{-B(f)}g$ the differences for $\sigma,\gamma$ belong to $e^{\lambda t^d}\mathcal K_\infty$ by the quotient calculation. Lemma~\ref{lem:extraction} now gives
+\begin{equation}\label{eq:normal}
+ g=C(f)+A(f)w,\qquad
+ A=e^B,\quad B,C\in\OO(\C^*),\qquad
+ w=t^b e^{\lambda t^d}U_0(t),
+\end{equation}
+where $U_0$ is a holomorphic unit at infinity and $b\in\Z$. Indeed the meromorphic factor cannot vanish identically, or $D$ would vanish. The pair $(f,w)$ remains injective on the end.
+
+\section{What properness forces}\label{sec:proper}
+
+\heading{The exponent is real}
+Fix a nonzero value $s$ and a logarithm of $s$. For $n\to\pm\infty$ choose solutions
+\[
+ t_n^d+a\log t_n=\log s+2\pi i n
+\]
+with $|t_n|\asymp |n|^{1/d}$ and the imaginary parts of $\log t_n$ bounded. For example in the variable $v=t^d$ solve $v+(a/d)\log v=\log s+2\pi i n$ on a disc of radius $C\log |n|$ about the right side by Rouch\'e's theorem, fixing a logarithm there. If $\operatorname{Im}\lambda\ne0$, one sign of $n$ makes $|w(t_n)|$ exponentially small up to a polynomial factor. Then $g(t_n)\to C(s)$, contrary to properness. Thus $\lambda$ is real, and
+\begin{equation}\label{eq:c}
+ c=b-a\lambda>0
+\end{equation}
+since $|w(t_n)|=|s|^\lambda |t_n|^c |U_0(t_n)|$ must tend to infinity.
+
+\heading{Control at the omitted value}
+We show that $A$ extends holomorphically and without zeros over zero, and $C/A$ is meromorphic there. For each $j=0,1$ the function
+\[
+ H_j(s)=(j-C(s))/A(s),\qquad s\in\C^*,
+\]
+avoids the values $w(t)$ of all sufficiently distant sheets above $0<|s|\le1$, because $g(t)=j$ there would contradict properness.
+
+For large real $L$ put $s=e^{-L+\zeta}$ with $|\zeta|\le 5$. Take a holomorphic branch $t_1$ with $f(t_1)=s$, $|t_1|\asymp L^{1/d}$ on this parameter disc. In fact solve
+\[
+ v+(a/d)\log v=-L+\zeta
+\]
+near $v=-L$ on a disc of radius $C\log L$ as above, using the same logarithm throughout. Let $t_2=\sigma(t_1)$. The two values $w_i=w(t_i)$ are distinct. Their sizes and the reciprocal of their difference are at most $e^{C_1 L}$ there. For the difference, observe that $w\circ\sigma/w$ extends to a nonzero holomorphic germ by the flow formula and is not identically one. Its difference from one is bounded below by a fixed power of $|t_1|^{-1}$ up to a constant. Both $|w_1|$ and its reciprocal are at most exponential in $L$ by \eqref{eq:normal}.
+
+If $H_j$ were essential at zero, there would be $L_\nu\to\infty$ and points $\zeta_\nu\in i[-\pi,\pi]$ where $|H_j(e^{-L_\nu+\zeta_\nu})|$ stays bounded. For these $L_\nu$ the functions
+\[
+ \frac{H_j(e^{-L_\nu+\zeta})-w_1}{w_2-w_1}
+\]
+omit $0,1$ and are bounded by $e^{C_2 L_\nu}$ at the indicated points. By Montel take a subsequence with holomorphic limit or limit identically infinite. In the latter case the logarithms of the moduli are positive harmonic on $|\zeta|\le4$ for large $\nu$, and Harnack's inequality gives the bound $C_3 L_\nu$ for those logarithms on $|\zeta|\le\pi$. A holomorphic limit gives uniform boundedness directly. Thus on the entire circle $|s|=e^{-L_\nu}$ one has $|H_j(s)|\le e^{C_4 L_\nu}$. Cauchy estimates on this sequence force meromorphy at zero, a contradiction.
+
+Both $H_0,H_1$ are therefore meromorphic there. Their difference $1/A$ has winding zero since $A=e^B$, so extends as a unit. This proves the claim. Let $P_-(s)$ be the finite negative Laurent part of $C/A$ at zero. Then
+\[
+ (z,y)\longmapsto \big(z,(y-C(z))/A(z)+P_-(z)\big)
+\]
+extends as a holomorphic automorphism of the plane. After this change our pair is
+\begin{equation}\label{eq:changed}
+ (f,y),\qquad y=w+P_-(f).
+\end{equation}
+It is still proper at the end.
+
+\section{Collisions force a resonant rate}\label{sec:collision}
+
+Take a logarithm of $U_0$ near infinity. Changing the exterior coordinate to $t\,U_0(t)^{1/c}$ in \eqref{eq:normal}, and using the same letter $t$ for the new coordinate, puts the pair in the form
+\begin{equation}\label{eq:rate}
+ f=t^a e^{D(t)},\qquad w=t^b e^{\lambda D(t)}
+\end{equation}
+where $D$ has a pole of order $d$ at infinity. Indeed subtract $(a/c)\log U_0$ from the old exponent $t^d$ and use $c=b-a\lambda$.
+
+\heading{Rationality}
+If $\lambda$ were irrational choose integers $n\to+\infty$ and $m$ such that
+\[
+ \theta=2\pi(m-\lambda n)/c
+\]
+lies in a fixed compact subinterval of $(0,2\pi)$ on which $e^{id\theta}\ne1$. This follows from density of the irrational rotation modulo one, using a sufficiently small such interval. With $\zeta=e^{i\theta}$ solve
+\begin{equation}\label{eq:collision}
+ D(\zeta t)-D(t)=2\pi i n-ia\theta .
+\end{equation}
+There are solutions with $|t|\to\infty$. For example pass to a subsequence with $\zeta$ converging and rescale $t=n^{1/d}v$. After division by $n$ the limiting equation is a nonzero multiple of $v^d$ equal to $2\pi i$, with simple nonzero roots. By \eqref{eq:rate} and the equation for $\theta$, both $f$ and $w$ coincide at $t$ and $\zeta t$. These are distinct points in the end, a contradiction. Hence $\lambda$ is rational.
+
+\heading{The possible pole in the translation}
+Put $k=0$ if $P_-=0$ and otherwise take its pole order at zero. Write $P_-(z)=P(z)/z^k$ with $P=0$ if $k=0$ and $\deg P<k$, $P(0)\ne0$ otherwise. We have
+\begin{equation}\label{eq:ratebound}
+ \lambda+k\le0.
+\end{equation}
+For $k=0$, if $\lambda>0$ take a ray along which $\operatorname{Re}D(t)\to-\infty$ at polynomial speed. Both coordinates in \eqref{eq:changed} tend to zero. For $k>0$, suppose $\mu=\lambda+k>0$. The equation
+\[
+ t^{b+ak}e^{\mu D(t)}=-P(0)
+\]
+has solutions $t_n\to\infty$ obtained by solving $\mu D(t)+(b+ak)\log t=\log(-P(0))+2\pi i n$ with a bounded argument branch near a chosen root, as in the scaling argument for \eqref{eq:collision}. For a rigorous perturbation of these solutions, take a small fixed $\epsilon>0$ and solve the logarithmic equation with an additional $\xi$ on the right for $|\xi|\le\epsilon$. Rescaling by $n^{1/d}$ gives the same simple limiting root uniformly, so the solutions $t_n(\xi)$ are holomorphic in $\xi$ with modulus comparable to $n^{1/d}$. There
+\[
+ |f(t_n(\xi))|\asymp |t_n(\xi)|^{a-(b+ak)/\mu}
+ =|t_n(\xi)|^{-c/\mu}\longrightarrow0 .
+\]
+Consequently $f^k y=-P(0)e^\xi+P(f)$ converges to $P(0)(1-e^\xi)$, with a simple zero at zero. Rouch\'e gives zeros of $y$ with $f\to0$ on the end. This contradicts properness and proves \eqref{eq:ratebound}.
+
+\heading{Polar terms}
+Write $\lambda=-r/s$ with $r\ge0$, $s>0$ coprime. Define $l=r-ks\ge0$ and the positive integer $N=sb+ra=sc$. In the ambient variables $(z,y)$ put
+\[
+ W=z^k y-P(z),\qquad J=z^l W^s .
+\]
+On our curve $W=f^k w$ and $J=f^r w^s=t^N$. Every positive Laurent power of $D(t)$ has degree divisible by $N$. To see this for $N>1$, use $\theta=2\pi/N$ and $\zeta=e^{i\theta}$. Integers $m,n$ with $sm+rn=1$ give $c\theta=2\pi(m-\lambda n)$, and $n$ can be arbitrarily large. If $D(\zeta t)-D(t)$ had a pole, equation \eqref{eq:collision} would have solutions tending to infinity, again producing collisions. Thus the difference has no positive powers, proving the assertion. For $N=1$ it is automatic. Write
+\begin{equation}\label{eq:polar}
+ D(t)=Q(t^N)+D_0(t)
+\end{equation}
+with $Q$ a polynomial and $D_0$ holomorphic at infinity.
+
+\section{Returning to plane coordinates}\label{sec:ambient}
+
+In independent coordinates $z,W$, define
+\begin{equation}\label{eq:auto}
+ z'=z e^{-Q(J)},\qquad W'=W e^{(l/s)Q(J)},\qquad J=z^l W^s .
+\end{equation}
+This is an entire automorphism with inverse obtained by negating $Q$, since $J$ is invariant. By \eqref{eq:polar}, along the curve it gives
+\[
+ z'=t^a e^{D_0(t)},\qquad
+ W'=t^{b+ak} e^{-(l/s)D_0(t)}.
+\]
+Both are meromorphic at infinity. If $k=0$ this finishes the proof of Theorem~\ref{thm:main}.
+
+When $k>0$, the change to $W$ contracts $z=0$ and we must lift the rescaling to an actual automorphism of $(z,y)$. At $z=0$ the graph $W=-P(z)$ maps by \eqref{eq:auto} to a holomorphic graph $W'=B(z')$ locally, since the first component is $z$ times a unit. Let $B_{<k}$ be its Taylor polynomial through degree $k-1$. Use the entire transformation
+\begin{equation}\label{eq:final}
+ (z,y)\longmapsto
+ \left(z',\frac{W'-B_{<k}(z')}{(z')^k}\right),\qquad W=z^k y-P(z).
+\end{equation}
+Indeed on $W=-P(z)$ the numerator vanishes to order at least $k$ in $z$, and changing $W$ by $z^k y$ does not change this divisibility. Also $z'/z$ is a unit. The inverse is entire by the identical argument with the inverse of \eqref{eq:auto}. The graph $W'=B_{<k}(z')$ pulls back to a graph agreeing with $-P(z)$ to order $k-1$, since the two graph germs before truncation and after truncation agree to that order and the first component changes the parameter by a unit. This verifies the inverse formula across the contracted line. The coordinates in \eqref{eq:final} are meromorphic at infinity on our end, completing the proof. \hfill$\square$
+
+\section{Limits of the argument}
+
+The proof uses no bound on the growth of $g$. In contrast the finite-order and omitted-value hypotheses on $f$ are used together in deriving \eqref{eq:first}. Neither follows from the properness of the pair. The local deck transformations and the Fourier calculation would require a different construction for a general coordinate with infinitely many zeros at the end.
+
+\begin{thebibliography}{9}\small
+\bibitem{rat}\emph{Rational functions on a once-punctured curve}, companion working draft, 29 December 2026. Section 5 gives the elementary algebraization with a meromorphic coordinate. Section 7 uses a related rescaling across a contracted line.
+\bibitem{fw} F. Forstneri\v c and E. F. Wold, \href{https://arxiv.org/abs/0708.2887}{Bordered Riemann surfaces in $\C^2$}, J. Math. Pures Appl. \textbf{91} (2009), 100--114. Background on the general embedding question.
+\end{thebibliography}
+\end{document}

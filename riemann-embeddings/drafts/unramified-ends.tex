@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Finite order and a coordinate unramified near the end}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Unramified ends}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Finite order and a coordinate\\[3pt] unramified near the end\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent We study a proper injective end for which one coordinate has finite order and no critical points sufficiently far out. It may have several distinct finite asymptotic values and need not omit any finite value. The other coordinate has no growth hypothesis. We use a translation between sheets that is a holomorphic germ at the puncture, even when the logarithmic coordinates defining it are available only on sectors.
+
+\section{Results and plan}
+
+An end is parametrized by $|t|>R$ with the puncture at infinity. A holomorphic function has finite order if $\log^+|f(t)|=O(|t|^N)$ for some $N<\infty$. Properness at the end means that the norm of the pair tends to infinity as $t\to\infty$.
+
+\begin{theorem}\label{thm:main}
+Suppose $(f,g)$ is holomorphic, injective and proper at the end. If $f$ is essential of finite order and $f'$ has no zeros near infinity, there is a holomorphic automorphism of $\C^2$ making both coordinates meromorphic at the puncture.
+\end{theorem}
+
+\begin{theorem}\label{thm:poly}
+The conclusion also holds for a proper injective end $(F,g)$ if, on a finite power cover of the end,
+\[
+ F=P(f)
+\]
+with $P$ a nonconstant polynomial and $f$ essential of finite order with no critical points sufficiently far out.
+\end{theorem}
+
+\begin{corollary}\label{cor:noncrit}
+Let $R_0$ be a compact connected Riemann surface of genus $h\ge2$ and $X=R_0\setminus\{p\}$. If $K_{R_0}\not\sim(2h-2)p$, every finite-order coordinate of any proper plane embedding of $X$ has infinitely many critical points tending to $p$. This applies also after ambient holomorphic automorphisms.
+\end{corollary}
+
+\begin{proof}
+A nonconstant meromorphic coordinate gives a proper algebraic embedding by \cite[Proposition~2.1]{proj}. Theorem~\ref{thm:main} gives the same conclusion for an essential finite-order coordinate unramified near $p$. On a smooth affine plane curve $D=0$ the regular differential $dx/D_y=-dy/D_x$ trivializes the canonical bundle. Its extension must then have divisor $(2h-2)p$. A constant coordinate is impossible since a proper embedding into one line would be onto that line.
+\end{proof}
+
+\heading{The case with several asymptotic values}
+We shall prove a more precise conclusion before the last automorphism. Except when $f$ omits a finite value, on the cover of Theorem~\ref{thm:poly} there are entire functions $B,C$ such that
+\begin{equation}\label{eq:form}
+ g=C(f)+e^{B(f)}W(t)
+\end{equation}
+for a meromorphic $W$ with a pole. We first reduce to a cover on which no nonidentity deck transformation preserves $f$ identically, by taking the quotient by that subgroup. In proving \eqref{eq:form} the only possible coincidences of $g$ at points with the same $f$ are those due to the remaining finite group of rotations of the end, in its original cover coordinate. Section~\ref{sec:poly} then descends the two entire functions through $P$. The argument for an omitted finite value is supplied separately by \cite{ev,ram}. All statements here are working proofs without a claim of priority or independent verification.
+
+\section{The translation between sheets}\label{sec:sectors}
+
+Since $f'$ is a finite-order unit on the end, it is a power of $t$ times the exponential of a meromorphic function there. To see this, remove the winding power, take a logarithm and apply the Fourier coefficient estimates to its real part. The real part has polynomial upper bound by Cauchy's estimate for $f'$ and its circular mean is constant. Its $L^1$ means thus have polynomial growth, which kills all sufficiently high positive Laurent coefficients of the logarithm. Its positive part must be nonconstant since otherwise the single-valued primitive $f$ would be meromorphic. Taking a root of the polar part as new parameter gives
+\begin{equation}\label{eq:fp}
+ f'(t)=t^a e^{t^d}U_0(t),\qquad
+ a\in\Z,\quad d\ge1,\quad U_0(\infty)\ne0 ,
+\end{equation}
+with $U_0$ a holomorphic unit at infinity. The parameter is still denoted by $t$. A nonidentity deck transformation in this parameter is conjugate to a finite rotation, so the ratio of the transformed parameter to $t$ tends to a root of unity different from one.
+
+Write $T=t^d$ and $k=a-d+1$. On each of the $d$ sectors for which the argument of $T$ runs from $0$ to $2\pi$ on the chosen determination, there is a finite constant $c_j$ such that
+\begin{equation}\label{eq:asymf}
+ f(t)=c_j+e^T t^k V_j(t),\qquad
+ V_j(t)=v_0+O(1/t),\qquad v_0=U_0(\infty)/d .
+\end{equation}
+The sectors are understood on the logarithmic cover when necessary and the estimate holds also with a small fixed angular enlargement at both edges. One can use the same nonzero $v_0$ everywhere. Here $c_j$ is the limit along the central negative-real $T$ ray.
+
+\heading{Justification of the sector estimate}
+In the variable $T$ the derivative is $e^T t^k U_0(t)/d$. On the part away from a narrow cone about the positive real axis integrate from the left along the horizontal ray $T-s$, $s\ge0$. The limiting constant there is $c_j$, as is seen by joining each such horizontal line to the central ray at real part tending to minus infinity. The absolute value of $T-s$ is bounded below by a fixed multiple of $|T|+s$. After factoring $e^T t^k$, integration against $e^{-s}$ gives \eqref{eq:asymf}, by expanding the power for $s<|T|/2$ and estimating the remaining exponential tail. In a slightly larger cone about the positive axis integrate outwards along radial segments, starting on a fixed circle. The endpoint term after one integration by parts is $e^T t^k U_0(t)/d$, the differentiated factor costs $O(1/|T|)$ relatively, and any bounded initial term is negligible there. This proves the estimate also on the overlaps.
+
+If all $c_j$ coincide, \eqref{eq:asymf} shows that $f$ omits their common value near infinity. The pair in Theorem~\ref{thm:main} is then covered by \cite[Theorem~1.1]{ev}. For Theorem~\ref{thm:poly} the first coordinate is a polynomial in the unit $f-c_j$ on the power cover, so \cite[Corollary~5.1]{ram} applies. From now on suppose that at least two constants are different. In particular $d\ge2$.
+
+\heading{A single germ}
+There is a holomorphic germ $\sigma$ at infinity such that
+\[
+ f(\sigma(t))=f(t),\qquad \sigma(t)^d-t^d=2\pi i+O(t^{-d}),
+ \qquad \sigma(t)/t\to1 .
+\]
+Indeed put $t(s)=t(1+s/t^d)^{1/d}$ with the near-one root. Then
+\[
+ \frac{f(t(s))-f(t)}{e^T t^k U_0(t)/d}
+ =\int_0^s e^x (1+x/t^d)^{k/d}\frac{U_0(t(x))}{U_0(t)}\,dx .
+\]
+For bounded $s$ near a fixed path to $2\pi i$ this is holomorphic in $1/t$ at zero, with limit $e^s-1$ and error $O(t^{-d})$. Use the simple zero at $2\pi i$. The resulting $\sigma$ is locally invertible at infinity and all its fixed integer powers are distinct germs.
+
+\heading{Logarithmic parameters}
+On sector $j$ use
+\begin{equation}\label{eq:v}
+ v=\log(f-c_j)=T+k\log t+\log V_j(t).
+\end{equation}
+Logs of $t$ are chosen continuously on each enlarged sector and $\log V_j$ tends to a fixed logarithm of $v_0$. Where the sector choices agree for $t$ and $\sigma(t)$, the parameter $v$ increases by $2\pi i$, by the formula for $\sigma$ and the equality of $f$. There are holomorphic inverse determinations $t_j(v)$ for $|v|$ large in a slightly smaller enlarged sector, with
+\begin{equation}\label{eq:inverse}
+ t_j(v)^d=v+O(\log|v|),\qquad
+ t_j(v)=v^{1/d}\big(1+O(\log |v|/|v|)\big)
+\end{equation}
+on the corresponding root. To see this solve in the $T$ variable in a circle of radius $C\log |v|$ about $v$ by Rouch\'e. The correction has derivative $O(1/|T|)$ by Cauchy's estimate in the enlarged sectors. This gives the specified inverse and uniqueness near $T=v$.
+
+The upper and lower halves of the $v$ sector will be called its $+$ and $-$ sides. Both include a small angular overlap at the negative real ray. At the positive real ray the $+$ side of one sector overlaps the $-$ side of the neighbouring sector in the $t$ plane. Thus there are $2d$ determinations associated with the rays where $T$ tends to positive or negative imaginary infinity. All bounds below use slightly smaller fixed angular enlargements so that these overlaps remain available.
+
+\section{Solving an additive difference up to a sectorial function}\label{sec:sum}
+
+Write $\delta Y=Y\circ\sigma-Y$. We use a consequence of summability on vertical half-rays. All powers in the following lemma are in the single exterior coordinate $t$.
+
+\begin{lemma}\label{lem:sum}
+Suppose $Y$ is holomorphic on an end and $\delta Y$ is meromorphic at infinity. There exist a polynomial $L(t)$ without constant term and a number $\beta\in\C$ such that on each side of each sector,
+\begin{equation}\label{eq:additive}
+ Y(t)=L(t)+\beta\log t + B_{j,\pm}(f(t))+O(1/|t|),
+ \qquad B_{j,\pm}\in\OO(\C\setminus\{c_j\}).
+\end{equation}
+If $\delta Y$ is holomorphic at infinity, $\deg L\le d$ when $L\ne0$. If $\delta Y$ has leading term $A t^b$ with $A\ne0$, $b\in\Z$, then the leading term of $L$ has degree $b+d$ when $b+d>0$. When $b+d=0$ the polynomial is zero and $\beta\ne0$. When $b+d<0$ both vanish.
+
+If all $B_{j,\pm}$ extend holomorphically to $\C$, then on the two sides meeting along each positive-real $T$ ray, these functions differ only by an additive constant.
+\end{lemma}
+
+\begin{proof}
+In descending powers, subtract differences of positive powers of $t$ and then a multiple of $\delta\log t=\log(\sigma(t)/t)$ from $\delta Y$. Indeed
+\[
+ \delta t^l=\frac{2\pi i l}{d}t^{l-d}(1+O(t^{-d})),\qquad
+ \delta\log t=\frac{2\pi i}{d}t^{-d}(1+O(t^{-d})).
+\]
+This yields $L,\beta$ as stated, with $E=\delta(Y-L-\beta\log t)=O(t^{-d-1})$, a single-valued germ. In the $v$ coordinate put $Z(v)=(Y-L-\beta\log t)(t_j(v))$. On the $+$ side take
+\[
+ Z_+(v)=\lim_{n\to\infty} Z(v+2\pi i n)
+       = Z(v)+\sum_{n\ge0} E(t_j(v+2\pi i n)).
+\]
+On the $-$ side take the negative translates, subtracting the corresponding sum starting at $n=1$. In either case the half-ray stays in the enlarged inverse sector with modulus bounded below by a fixed multiple of $|v|+n$. This follows immediately in the upper and lower halves respectively, and in the small extensions across a real ray it follows from the size of $|\operatorname{Re}v|$. The error sums are bounded by
+\[
+ C\sum_{n\ge0} (|v|+n)^{-1-1/d}=O(|v|^{-1/d}).
+\]
+The identity for successive translates in \eqref{eq:v} applies along these rays by uniqueness of the inverse. In particular the limits are holomorphic and periodic wherever both arguments are available.
+
+Every $w\ne c_j$ is of the form $c_j+e^v$ with $\operatorname{Im}v$ arbitrarily large of either sign. Taking such representatives, periodicity defines single-valued holomorphic $B_{j,\pm}(w)$ on the whole punctured plane. Translation into the same half-ray shows that $Z_\pm(v)=B_{j,\pm}(c_j+e^v)$ also at the original arguments. This proves \eqref{eq:additive} with the required uniformity.
+
+For the last assertion take $|w|$ large and use an inverse with $v=\log(w-c_j)$ of bounded imaginary part near a positive-real $T$ ray. The same point has the neighbouring sector's representation, since its $T$ is within $O(\log|v|)$ of the positive ray in the transverse direction, with arguments understood on the respective determinations. The two $\log t$ choices differ by a fixed multiple of $2\pi i$. Thus the two entire $B$ functions differ by a constant up to $O((\log |w|)^{-1/d})$ at infinity. Apply Liouville's theorem.
+\end{proof}
+
+\section{The first differences of the second coordinate}\label{sec:first}
+
+Put $\Delta=g\circ\sigma-g$. The three points $t,\sigma(t),\sigma^2(t)$ are distinct far out and none represent the same point downstairs. Their pairwise ratios tend to one, excluding all nonidentity deck transformations. Therefore their $g$-values are distinct. In particular $\Delta$ is a unit on an end and
+\[
+ \frac{g\circ\sigma^2-g}{\Delta}=1+\frac{\Delta\circ\sigma}{\Delta}
+\]
+omits $0,1,\infty$. It extends meromorphically by great Picard. Write
+\[
+ \Delta=t^l e^Y,\qquad l\in\Z,
+\]
+with $Y$ holomorphic on the end, using the winding. Since $e^{\delta Y}$ is meromorphic and has winding zero, it extends as a unit, and $\delta Y$ is holomorphic at infinity. Apply Lemma~\ref{lem:sum}. Thus
+\begin{equation}\label{eq:Delta}
+ \Delta(t)=e^{L(t)} t^{\beta+l} e^{B_{j,\pm}(f(t))}
+                    (1+O(1/|t|)),\qquad \deg L\le d
+\end{equation}
+with the logarithm choices of that lemma, allowing $L=0$.
+
+\begin{lemma}\label{lem:entireB}
+Every $B_{j,\pm}$ in \eqref{eq:Delta} is entire.
+\end{lemma}
+
+\begin{proof}
+For $v$ far in the left half-plane, $G(v)=g(t_j(v))$ is holomorphic and satisfies $|G|>1$ throughout that half-plane by properness, since $P(f)$ stays bounded. Apply Harnack's inequality to the positive harmonic function $\log|G|$ there. At $v=-s+i\theta$ with $|\theta|\le4\pi$ we obtain $\log|G(v)|=O(s)$ as $s\to+\infty$, using a fixed base point and the half-plane Harnack factor. This factor is $O(s)$ by mapping the half-plane to the disc with the base point sent to zero. The same bound holds one vertical step away when $|\theta|\le\pi$. Thus $\log|\Delta(t_j(v))|$ is bounded above by $O(s)$ there. Formula \eqref{eq:Delta} on both overlapping sides, $\deg L\le d$, and \eqref{eq:inverse} give
+\[
+ \operatorname{Re}B_{j,\pm}(c_j+e^{-s+i\theta})\le C s
+ \qquad (|\theta|\le\pi).
+\]
+The exponential of $B_{j,\pm}$ is therefore meromorphic at $c_j$. Its winding is zero and it extends as a unit. Taking a local logarithm extends $B_{j,\pm}$.
+\end{proof}
+
+\begin{lemma}\label{lem:L}
+One has $L(t)=\lambda t^d$ for a real $\lambda$, possibly zero.
+\end{lemma}
+
+\begin{proof}
+Fix any one ordinary value $w\ne c_j$ on each side in turn and put
+\[
+ v_n=\log(w-c_j)+2\pi i\epsilon n,\qquad t_n=t_j(v_n),
+ \qquad \epsilon=+1\ \hbox{or}\ -1,\qquad n\to+\infty.
+\]
+Successive points are related by $\sigma$ or $\sigma^{-1}$. Thus exponential decay of $\Delta$ on any such sequence would give a finite limit of $g(t_n)$ by summation, contradicting properness. A nonreal coefficient of $t^d$ would give this decay for one sign by \eqref{eq:inverse}. Its real coefficient contributes only $O(\log n)$ to the real part since $\operatorname{Re} t_n^d=O(\log n)$.
+
+If a remaining positive power has largest degree $m<d$, the leading contributions divided by $n^{m/d}$ to the real part of that remaining polynomial are real parts of a fixed nonzero multiple of the $m$th powers of $2d$ equally spaced unit vectors. The sum of these real parts is zero and they cannot all vanish, since the corresponding rotation has order greater than two. On one ray $\Delta$ would decay as $O(\exp(-c n^{m/d}))$ for some $c>0$. This too is summable.
+\end{proof}
+
+\section{Comparing two sequences of inverse branches}\label{sec:compare}
+
+Put $q=e^{2\pi i\lambda}$ and $\alpha=(\beta+l-k\lambda)/d$. Index a side by $i=(j,\epsilon)$ and write $c_i=c_j$, $B_i=B_{j,\epsilon}$. On a small simply connected base disc missing $c_i$ take a local logarithm $\ell_i(w)=\log(w-c_i)$ and write
+\[
+ t_{i,n}(w)=t_j(\ell_i(w)+2\pi i\epsilon n),\qquad
+ A_i(w)=\exp\big(B_i(w)+\lambda\ell_i(w)\big).
+\]
+By \eqref{eq:v}, \eqref{eq:inverse} and \eqref{eq:Delta}, locally uniformly in $w$,
+\begin{equation}\label{eq:rate}
+ \Delta(t_{i,n})=K_i q^{\epsilon n} n^\alpha A_i(w)(1+O(n^{-\eta}))
+\end{equation}
+for some constants $K_i\ne0$, $\eta>0$. Here $n^\alpha=\exp(\alpha\log n)$ with real logarithm. The constants include the chosen arguments of the sectorial roots, $v_0^{-\lambda}$ and the fixed factor from $2\pi$. They are independent of the chosen local logarithm $\ell_i$, whose addition of $2\pi i$ changes the factor $A_i$ by $q$ as required by relabelling the sequence.
+
+\begin{lemma}\label{lem:rates}
+For some nonzero constants $C_i$, independent of the local logarithms, the values $g(t_{i,n}(w))$ have one of the following common forms on all sides, locally uniformly:
+\begin{align}
+ & C_i q^{\epsilon n} n^\gamma A_i(w)(1+o(1)),
+       \qquad\operatorname{Re}\gamma>0,\label{eq:growth}\\
+ & C_i(\log n) A_i(w)(1+o(1)),\qquad q=1.\label{eq:loggrowth}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $g_n=g(t_{i,n})$ and $d_n=g_{n+1}-g_n$. For the positive sign $d_n=\Delta(t_{i,n})$ and for the negative sign $d_n=-\Delta(t_{i,n+1})$. Thus $d_n$ has \eqref{eq:rate} with possibly a different nonzero constant.
+
+If $q=1$, summation gives \eqref{eq:growth} with $\gamma=\alpha+1$ when $\operatorname{Re}\alpha>-1$. For $\alpha=-1$ it gives \eqref{eq:loggrowth}. For $\operatorname{Re}\alpha<-1$ the sum is bounded, and the same holds for $\operatorname{Re}\alpha=-1$ with $\alpha\ne-1$ by comparison with the integral of $x^\alpha$ and summability of the error. Boundedness contradicts properness at a fixed $w$.
+
+Suppose $q\ne1$. We justify summation of the oscillating terms, since a relative $o(1)$ estimate would not by itself justify it. The ratio $d_{n+1}/d_n$ is obtained by evaluating a fixed meromorphic germ at $t_{i,n}$, by the meromorphicity of $\Delta\circ\sigma/\Delta$ and the inverse germ. It tends to $Q=q^\epsilon\ne1$. Write it as $Q+E_n$. Then
+\[
+ |E_n|=O(n^{-1/d}),\qquad
+ |E_{n+1}-E_n|=O(n^{-1-1/d}).
+\]
+In fact $E_n=O(1/n)$ and $E_{n+1}-E_n=O(1/n^2)$. To see the sharper assertion, use the difference $Y\circ\sigma-Y$ in Lemma~\ref{lem:sum}. Its terms through order $t^{-d}$ are precisely the differences of $\lambda t^d+\beta\log t$. Thus $\Delta\circ\sigma/\Delta=q+O(t^{-d})$ as a holomorphic germ at infinity, and likewise with inverse shift and reciprocal. Applying one more difference to an $O(t^{-d})$ germ gives $O(t^{-2d})$.
+
+Now put $D_n=d_n/(Q-1+E_n)$ for large $n$. Direct subtraction gives
+\[
+ D_{n+1}-D_n=d_n+O(n^{\operatorname{Re}\alpha-2}).
+\]
+If $\operatorname{Re}\alpha\le0$, summation gives bounded $g_n$, impossible. Otherwise the summed error and the initial value are $o(n^{\operatorname{Re}\alpha})$, giving \eqref{eq:growth} with $\gamma=\alpha$. All estimates hold on each compact subset of a chosen base disc.
+\end{proof}
+
+\begin{lemma}\label{lem:equal}
+One has $\lambda=0$ and all $B_i$ differ by constants.
+\end{lemma}
+
+\begin{proof}
+We compare two different sides $i,i'$. In \eqref{eq:growth} use indices $n$ and $m=\lfloor s n\rfloor$ with a fixed $s>1$. After taking a subsequence, the quotient of their unit phase factors converges to a unit. In \eqref{eq:loggrowth} use instead $m=\lfloor n^s\rfloor$. The two $t$ parameters represent distinct points even downstairs because the limiting ratio of moduli is $s^{1/d}>1$ or infinity. Their first coordinates coincide. Subtracting their second coordinates, normalizing by the first constant and growth factor, and applying Hurwitz gives
+\begin{equation}\label{eq:avoid}
+ A_i(w)-a_s A_{i'}(w)
+ \quad\hbox{is identically zero or has no zero}
+\end{equation}
+on any common small disc, for every choice of the two local logarithms. Here
+\[
+ |a_s|=|C_{i'}/C_i|\, s^{\operatorname{Re}\gamma}
+ \quad\hbox{or}\quad |C_{i'}/C_i|\,s ,
+\]
+respectively. The phase subsequence need be taken only once for fixed $i,i',s$.
+
+Choose the two sides meeting at a positive-real $T$ ray for which $c_i\ne c_{i'}$. Such a pair exists by the cyclic order of the sectors. By Lemmas~\ref{lem:sum} and \ref{lem:entireB}, $B_i-B_{i'}$ is constant, say $b_0$. If $\lambda\ne0$, the ratio $A_i/A_{i'}$ is locally a nonconstant branch of
+\[
+ e^{b_0}\left(\frac{w-c_i}{w-c_{i'}}\right)^\lambda .
+\]
+Choose $s$ so that $|a_s e^{-b_0}|\ne1$. Solve $e^{\lambda Z}=a_s e^{-b_0}$, so $e^Z\ne1$. The M\"obius function inside the power takes the value $e^Z$ at some finite $w$ different from both constants. Choose the two logarithms so their difference there is $Z$. This contradicts \eqref{eq:avoid}, proving $\lambda=0$.
+
+For any two sides now, $A_i/A_{i'}=\exp(B_i-B_{i'})$ is an entire unit. If nonconstant it takes every nonzero value by Picard. Choose $s$ so $a_s$ is different from the values at the at most two excluded points $c_i,c_{i'}$. Again \eqref{eq:avoid} is impossible. Hence the ratio and $B_i-B_{i'}$ are constant.
+\end{proof}
+
+Fix one of the $B_i$ and call it $B$. By \eqref{eq:Delta} and Lemma~\ref{lem:equal} the function $e^{-B(f)}\Delta$ is bounded by a fixed power of $|t|$ on the entire end. Indeed there are only finitely many sectors and the arguments in their chosen logarithms of $t$ stay bounded. It is therefore a nonzero meromorphic germ at infinity. Write
+\begin{equation}\label{eq:scaled}
+ G=e^{-B(f)}g,\qquad \delta G=e^{-B(f)}\Delta\in\mathcal M_\infty .
+\end{equation}
+At this stage we compare only points with \emph{equal $f$}. Such points remain separated by $G$ when distinct downstairs. Also $|G|\to\infty$ on any sequence tending to infinity on which $f$ stays bounded, since $B$ is entire. These are all the properties needed in the next section. The scaling has not yet been presumed to descend through the polynomial $P$.
+
+\section{Removing the translation}\label{sec:second}
+
+We use an elementary rescaling test. It deals in the same way with the finite asymptotic values and with infinity.
+
+\begin{lemma}\label{lem:scale}
+Let $D$ be holomorphic on an exterior annulus and unbounded at infinity, and put $M(R)=\max_{|\xi|=R}|D(\xi)|$. Suppose on each relatively compact small disc of $\C^*$ the functions $D(R\eta)/M(R)$ omit two holomorphic moving values, for all sufficiently large $R$, converging locally uniformly to two fixed distinct finite constants, independent of the disc. This is impossible.
+\end{lemma}
+
+\begin{proof}
+A nonzero coefficient of a positive Laurent power gives $M(R)\ge cR^\delta$ for some $\delta>0$. Convexity of $\log M(R)$ in $\log R$ implies $M(R/2)\le\kappa M(R)$ with fixed $\kappa<1$ for large $R$. Affine normalization by the two omitted values gives normality by Montel. A nonconstant limit would omit both constants and infinity by Hurwitz, impossible by Picard on $\C^*$ after composing with the exponential. An infinite limit is impossible on the unit circle. A finite constant limit has modulus one there and contradicts the bound on $|\eta|=1/2$.
+\end{proof}
+
+Apply Lemma~\ref{lem:sum} to \eqref{eq:scaled}, writing
+\begin{equation}\label{eq:second}
+ G(t)=D_0(t)+\alpha_0\log t+C_i(f(t))+O(1/|t|).
+\end{equation}
+Here $D_0$ is a polynomial without constant term and $C_i$ is holomorphic on $\C\setminus\{c_i\}$. Either $D_0$ has degree $m>0$, or $\alpha_0\ne0$. Otherwise along any sequence $t_{i,n}$ over a fixed regular base point $G$ stays bounded.
+
+Write $W_i(t)=G(t)-C_i(f(t))$ on the indicated side, away from $c_i$. For any positive quantity $M\to\infty$ choose integers $n=n(M)$ such that
+\[
+ n^{m/d}/M\to1\quad (m>0),\qquad
+ (\log n)/M\to1\quad (D_0=0).
+\]
+Given a fixed $s>0$, write $n_s=\lfloor sn\rfloor$ in the polynomial case and $n_s=\lfloor n^s\rfloor$ in the logarithmic case. From \eqref{eq:inverse} and \eqref{eq:second} we have
+\begin{equation}\label{eq:targets}
+ \frac{W_i(t_{i,n_s}(w))}{M}\ \longrightarrow\
+ \begin{cases}
+    A_i' s^{m/d}, & m>0,\\
+    (\alpha_0/d)s, & D_0=0,
+ \end{cases}
+\end{equation}
+where $A_i'\ne0$ is independent of $s$. These estimates are locally uniform even for varying holomorphic arguments $w$ wherever the chosen $\log(w-c_i)$ is $o(n_s)$ locally uniformly. Indeed this is all that is needed to have $v/(2\pi i\epsilon n_s)\to1$. The functions $W_i$ are defined by actual subtraction, so include the entire error term of \eqref{eq:second}.
+
+\heading{Finite asymptotic values}
+If $C_i$ is unbounded near $c_i$, apply Lemma~\ref{lem:scale} to $D(\xi)=C_i(c_i+1/\xi)$. With $M=M(R)$ and $w=c_i+1/(R\eta)$, the local logarithms can be chosen $O(\log R)$ on each fixed small disc in $\C^*$. This is $o(n_s)$ for $s=2,3$ by the positive power lower bound on $M(R)$. Since $f$ is bounded there, $G(t_{i,n_s}(w))$ cannot vanish for large $R$. Thus $D(R\eta)/M$ omits the negatives of the two left sides of \eqref{eq:targets}, tending to distinct constants. This is impossible. All $C_i$ are entire.
+
+\heading{Agreement up to constants}
+If $C_i-C_{i'}$ is nonconstant, apply Lemma~\ref{lem:scale} to this entire difference. Now $w=R\eta$, with logarithms of $w-c_i$ and $w-c_{i'}$ of order $O(\log R)$ locally. The two moving values to be omitted are
+\[
+ \frac{W_{i'}(t_{i',n_s}(w))-W_i(t_{i,n}(w))}{M(R)},
+ \qquad s=2,3 .
+\]
+Equality would give the same $G$ over the same $f$ at two parameters whose moduli have limiting ratio greater than one, or infinity, excluding a deck identification. The limits are distinct by \eqref{eq:targets}. This is again impossible.
+
+Taking $C_0$ to be any one of the $C_i$, the holomorphic function $W=G-C_0(f)$ has polynomial growth on the end by \eqref{eq:second}. Thus it is meromorphic and has a pole, by escape over a fixed bounded $f$-value. In particular pure logarithmic growth could not have occurred. Setting $C=e^B C_0$ proves \eqref{eq:form}.
+
+\section{Descent and the plane automorphisms}\label{sec:poly}
+
+If $P$ is the identity, subtract $C(f)$ and divide by $e^{B(f)}$ by a triangular automorphism to obtain $(f,W)$. For a general $P$ we must first show that both affine coefficients descend. Put $A=e^B$ and write $W(t)=w_0t^m(1+O(1/t))$ with $m>0$ and $w_0\ne0$, using $m$ now for the pole order.
+
+\heading{The scale}
+Take a critical point $w_*$ of $P$ of local degree $e$, and write $P(w(y))=P(w_*)+y^e$ in a local coordinate. Choose a side $i$ such that $c_i\ne w_*$. This is available since at least two asymptotic constants differ. Choose a logarithm of $w-c_i$ near $w_*$. For any $e$th root of unity $\zeta$, compare $g$ at
+\[
+ t_{i,n}(w(y)),\qquad t_{i,n+1}(w(\zeta y)).
+\]
+They have the same $F$ and represent different points downstairs for all large $n$. Indeed the parameter ratio tends to one, and the two logarithmic lifts differ by a nonzero amount close to $2\pi i\epsilon$ on a sufficiently small disc. Dividing the difference of the two $g$-values by their common leading power of $n$ times the nonzero leading coefficient from $W$ gives the limit
+\[
+  A(w(y))-A(w(\zeta y)).
+\]
+It vanishes at zero and hence identically by Hurwitz. Thus $A$ is a function of $P$ near each critical point. Any germ obtained by lifting paths in the complement of the finite branch values continues across the branch values, by this local statement and ordinary inversion at the other points. Since $P$ is finite, the monodromy theorem on the plane gives $A=A_1\circ P$ for an entire unit $A_1$. Divide the second coordinate by $A_1(F)$ and rename $C/A$ as $C$.
+
+\heading{The translation}
+We now have $g=C(f)+W(t)$ in the changed coordinates. On a finite power cover $z=\xi^l$ at infinity label all the inverse branches $w_i(\xi)$ of $P$. Each has a pole there. For two branches put
+\[
+ D(\xi)=C(w_i(\xi))-C(w_j(\xi)).
+\]
+If this difference is unbounded take $M=M(R)$ as in Lemma~\ref{lem:scale} and $n^{m/d}/M\to1$. Choose a \emph{single} side $a$ of the sector analysis. The logarithms of $w_i(R\eta)-c_a$ and $w_j(R\eta)-c_a$ are $O(\log R)$ on fixed small discs. Thus the two moving values
+\[
+ \frac{W(t_{a,sn}(w_j(R\eta)))-W(t_{a,n}(w_i(R\eta)))}{M(R)},
+ \qquad s=2,3 ,
+\]
+have distinct finite limits, proportional to $s^{m/d}-1$ with a common nonzero factor. They must be omitted by $D(R\eta)/M(R)$ by separation over the same $F$ and the different moduli of the two parameters. This contradicts Lemma~\ref{lem:scale}.
+
+The fibre mean $C_1$ of $C$ over $P$ is entire by symmetry and removability at finite branch values. The bounded differences show that the entire function $C-C_1\circ P$ is bounded at infinity, hence constant, and the constant is zero by taking the mean. Subtract $C_1(F)$ by a plane automorphism. The pair has become $(F,W)$ where $W$ is meromorphic with a pole on the cover, and hence also downstairs by single-valuedness and a polynomial growth bound.
+
+\heading{The final coordinate}
+We recall the local argument in \cite[Section~4]{ram}. Over large $W=y$ there are finitely many distinct entries of $F$. For $r\ge2$ entries write their discriminant as $y^b e^{H(y)}$ and multiply $F$ by $e^{-H_+(y)/(r(r-1))}$, where $H_+$ is the entire part. The discriminant is now meromorphic at infinity. On a finite root cover, ratios of differences are meromorphic by great Picard applied to triples, inserting an intermediate difference if necessary. Consequently each difference has a meromorphic power by the discriminant identity and so is meromorphic. Subtract the entire part of the new mean by a shear. This last step alone works for one entry. Both coordinates are now meromorphic at the original puncture. All changes were ambient automorphisms. This finishes the two theorems.\hfill$\square$
+
+\section{A test case and the outstanding hypothesis}
+
+For instance a coordinate
+\[
+ f(t)=\int_0^t e^{z^2}\,dz
+\]
+has no critical points, and its limits on the two imaginary half-rays are distinct. The theorem places a restriction on any proper injective partner, without needing an omitted finite value. Conversely, even a very simple proper embedding can have a coordinate with infinitely many critical points, such as $(t,\sin t)$ on the line. No argument here forces a general embedding to have a finite-order coordinate with a nonvanishing derivative at its end.
+
+\begin{thebibliography}{9}\small
+\bibitem{ev}\emph{A finite-order coordinate with an exceptional value}, companion working draft, 29 December 2026.
+\bibitem{ram}\emph{Two ramified values at a properly embedded end}, companion working draft, 29 December 2026.
+\bibitem{proj}\emph{Bounded valence and the plane embedding problem for open Riemann surfaces}, companion working draft, 29 December 2026.
+\end{thebibliography}
+\end{document}

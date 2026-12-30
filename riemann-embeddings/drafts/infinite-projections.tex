@@ -1,0 +1,279 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Compactness for infinite holomorphic projections}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Infinite projections}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Compactness for infinite holomorphic projections\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent Here is a finite-piece criterion for the proper embedding problem. Its simpler form for locally finite branching requires a count over just one fibre. The arguments are working proofs. There is no claim of priority or independent verification.
+
+\section{Setup and main statements}\label{sec:setup}
+
+Let $X$ be a connected open Riemann surface. A holomorphic function $f:X\to\C$ is \emph{almost proper} if every connected component of the inverse image of every compact set is compact. Equivalently, for nonconstant $f$, it suffices to check closed discs about zero with radii tending to infinity. Indeed a connected component over any smaller compact set is closed in a component over such a disc. Another sufficient condition is
+\begin{equation}\label{eq:escape}
+ \min_{\partial K_j}|f|\longrightarrow\infty
+\end{equation}
+on a compact domain exhaustion. Each fixed component over a compact set meets the interior of some sufficiently large $K_j$ and cannot cross its boundary.
+
+Assume throughout Sections~\ref{sec:setup}--\ref{sec:counts} that $f$ is nonconstant, almost proper, of infinite valence, and has simple critical points with distinct critical values. Simple means local degree two. We call these the \emph{projection hypotheses}. In the general version the critical values may accumulate in the finite plane. The source critical set is discrete. A lift of $f$ on an open set $V$ means an injective holomorphic immersion $(f,g)$ there.
+
+\subsection*{Finite pieces}
+Choose discs $D_j$ about zero increasing to $\C$, with boundaries avoiding the countably many critical values. Use the component $X_j$ of $f^{-1}(D_j)$ containing a fixed base point, starting sufficiently far along. Its closure is compact and $f:X_j\to D_j$ is a proper finite branched cover. To see this, use almost properness on the closed disc, the local submersion at the boundary and closedness of the component within the open inverse image. The degrees $d_j$ tend to infinity and the $X_j$ exhaust $X$, since the images of compact paths lie in sufficiently large discs. Every base value has infinitely many distinct inverse images, since at most one can be ramified, with multiplicity two.
+
+\begin{theorem}\label{thm:limit}
+If every $X_j$ has a lift of $f$, there is a lift on all of $X$. If the critical values of $f$ are locally finite in $\C$, this lift is a topological embedding as well.
+\end{theorem}
+
+\begin{theorem}\label{thm:single}
+Suppose the critical values are locally finite in $\C$. Fix a regular value $a$ and two distinct points $p,q$ above it. Then $f$ has a proper holomorphic lift if and only if there are lifts $(f,g_j)$ on the $X_j$, normalized by
+\[
+ g_j(p)=0,\qquad g_j(q)=1,
+\]
+such that for every $M>0$,
+\begin{equation}\label{eq:one}
+ \sup_j\#\{x\in X_j:f(x)=a,\ |g_j(x)|\le M\}<\infty.
+\end{equation}
+Here and below an initial finite number of pieces may be dropped.
+\end{theorem}
+
+The lifts in these statements need not agree or approximate one another on overlaps. There are no estimates on their size elsewhere in Theorem~\ref{thm:single}. Section~\ref{sec:counts} gives a two-coordinate version without the local finiteness assumption. Section~\ref{sec:existence} proves that every open surface has a projection satisfying even the stronger hypotheses and that, if a proper embedding exists, its first coordinate can be arranged to satisfy the projection hypotheses by changing ambient coordinates. We do not know how to arrange both a proper lift and local finiteness of the branch values in this last assertion.
+
+\section{Compactness modulo affine changes}\label{sec:convergence}
+
+\begin{proof}[Proof of the existence assertion of Theorem~\ref{thm:limit}]
+Discard initial pieces of degree less than three. For each fixed $m$, remove the finitely many branch values of the cover $X_m\to D_m$. Its monodromy over the remaining base is the full symmetric group $S_{d_m}$. In fact, meridians generate the fundamental group, each acts by a transposition, and the action is transitive by connectedness after deleting finitely many points. A transitive group generated by transpositions is the full symmetric group, as one sees from the connected graph of their edges.
+
+\heading{Triples}
+The cover of ordered triples of distinct sheets is connected. On it the functions
+\begin{equation}\label{eq:triples}
+ T_j(x,y,t)=\frac{g_j(x)-g_j(y)}{g_j(t)-g_j(y)},\qquad j\ge m,
+\end{equation}
+omit $0,1,\infty$. Montel's theorem and diagonal extraction give spherical convergence on compact subsets for all $m$. If a limit is constant, permuting the entries would make its value fixed under both $u\mapsto1-u$ and $u\mapsto1/u$. These have no common fixed point on the sphere. Thus every limit is nonconstant and still omits $0,1,\infty$ by Hurwitz's theorem. The convergence is ordinary locally uniform convergence. In particular it is impossible for even one fixed triple to collapse to one of the three omitted values.
+
+\heading{Local coordinates}
+Use a countable cover by round discs $U$ with two distinct regular holomorphic sections $s,t$ of $f$ on a neighbourhood of $\overline U$. This is possible by the infinite fibres and simple distinct branching. For large $j$ the images of these closed sections lie in $X_j$. Put
+\begin{equation}\label{eq:local}
+ h_{U,j}(x)=\frac{g_j(x)-g_j(s(f(x)))}{g_j(t(f(x)))-g_j(s(f(x)))}
+ \quad(x\in X_j,\ f(x)\in U).
+\end{equation}
+These functions converge locally uniformly on $f^{-1}(U)$ to a holomorphic $h_U$. Indeed, for any compact set under consideration put it and the two sections in a fixed $X_m$ with $\overline U\subset D_m$. Off the finite branch set for this cover, use \eqref{eq:triples}, with the values $0,1$ on the reference sections themselves. Around any remaining source point, take a small coordinate circle in $X_m$ avoiding the exceptional fibres and apply the maximum principle to differences inside it.
+
+For any two distinct points in a common fibre, the limiting values of $h_U$ are distinct. At regular fibres of a fixed large finite cover this follows from the triple limits, by choosing the two points and any third sheet and using \eqref{eq:local}. At an exceptional value, pass to a common local root parameter for the two points. The differences are nonzero throughout a small disc for the approximants, and the limit is nonzero on the punctured disc. Hurwitz gives the assertion at the centre. At a simple ramification point take a coordinate $v$ in which $f=f(0)+v^2$. The functions
+\[
+ \frac{h_{U,j}(v)-h_{U,j}(-v)}{v}
+\]
+are holomorphic and nonvanishing even at zero, by immersion. Their limit is nonzero off zero, so it is nonzero throughout. This gives the immersion condition for $(f,h_U)$.
+
+\heading{Gluing}
+On overlaps $h_U=a_{UV}(f)h_V+b_{UV}(f)$, with $a_{UV}$ holomorphic and nowhere zero. Indeed compute the coefficients from the two reference sections of $V$ using $h_U$ and pass to the limit in the affine identities. They satisfy the cocycle identities since two distinct values determine an affine change. The multiplicative cocycle defines a holomorphically trivial line bundle on $\C$. Rescale to remove it, then remove the remaining translations by $H^1(\C,\OO)=0$. Thus there is $g\in\OO(X)$ related to each $h_U$ by
+\begin{equation}\label{eq:affine}
+ g=A_U(f)h_U+B_U(f),\qquad A_U\in\OO(U)^*,\quad B_U\in\OO(U).
+\end{equation}
+Here $\OO(U)^*$ denotes nowhere vanishing holomorphic functions. Fibre separation and immersion are preserved. This proves existence of a global lift.
+\end{proof}
+
+\noindent The argument uses full monodromy on the finite pieces. Without it, distinct scales of collapse may occur. The problem of degenerating finite projections, including non-simple branching, is treated separately in \emph{Projections}.
+
+\section{Locally finite branching}\label{sec:graph}
+
+\begin{lemma}\label{lem:cluster}
+Assume the projection hypotheses and local finiteness of the critical values. Let $(f,g)$ be any lift on $X$. If $x_\nu$ leaves every compact subset of $X$ and $(f,g)(x_\nu)\to(z_0,w_0)\in\C^2$, there is an entire function $H$ with $H(z_0)=w_0$ such that
+\begin{enumerate}
+\item its graph is disjoint from $(f,g)(X)$,
+\item on every fixed disc, the graph is a locally uniform limit of graphs of distinct sheets of $(f,g)$ escaping every compact set in the source.
+\end{enumerate}
+Any two such entire graphs either agree or are everywhere disjoint.
+\end{lemma}
+
+\begin{proof}
+Above each $D_j$ there are only finitely many ramified components since every one contains a critical point. Every component is relatively compact and proper over $D_j$, so the remaining components are single sheets by simple connectedness. Going to a subsequence, the components containing $x_\nu$ are single sheets over discs of radii tending to infinity and miss any given compact set eventually. For this last assertion one can first fix the disc and then exclude all components meeting a given compact subset of its inverse image over a smaller disc. There are finitely many by compactness. Equivalently, choose the disc successively and put the protected source compact in the distinguished component $X_j$.
+
+Let $\sigma_\nu$ denote the inverse sections so obtained. The functions $g\circ\sigma_\nu$ form a normal family locally on the entire base. On each small disc they avoid the two holomorphic values of two fixed distinct regular sections, for large $\nu$. Normalizing these to $0,1$ gives Montel's theorem. Extract diagonally. The finite limiting value at the moving points $f(x_\nu)\to z_0$ excludes a limit identically infinite. A spherical limit of holomorphic functions on a connected domain is holomorphic or identically infinite, as is also seen by the maximum principle on circles around possible isolated poles. This gives $H$ and the asserted graph convergence.
+
+On each fixed compact subset of $X$, $g-H(f)$ is the limit of nonvanishing differences $g-(g\circ\sigma_\nu)(f)$, defined and nonzero on a neighbourhood for large $\nu$. It is not identically zero since $g$ separates the fibres. By Hurwitz it never vanishes. For two limiting functions, choose distinct approximating sections on growing discs, passing to subsequences. Their differences are zero-free there, giving the last statement by the same argument.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:limit}]
+An escaping sequence cannot accumulate at a point of the image by Lemma~\ref{lem:cluster}. Thus the inverse of the injective immersion on its image is continuous. Indeed a sequence mapping to an image point must be relatively compact, and every convergent subsequence has the same limit by injectivity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:single}]
+A proper lift restricted to the pieces and normalized by one constant affine change satisfies \eqref{eq:one} by compactness and discreteness. Conversely construct $g$ by Theorem~\ref{thm:limit} using the stated sequence, and take one chart about $a$ with reference values at $p,q$. Normalize $g$ also to take $0,1$ there. On the fibre over $a$ the affine adjustment in \eqref{eq:affine} is the identity. Thus $g_j(x)\to g(x)$ for every fixed $x$ in that fibre. For any $M>0$ the number of points with $|g|\le M$ there is bounded by the supremum in \eqref{eq:one} for $M+1$, by testing arbitrary finite subsets. If $(f,g)$ were nonproper, Lemma~\ref{lem:cluster} would give infinitely many distinct points over $a$ with bounded $g$. This contradiction proves the result.
+\end{proof}
+
+\noindent More generally, for any given lift under the stronger hypotheses, properness can be tested on any one fibre. If it fails, every fibre has an accumulation value for its second coordinates.
+
+\section{A two-coordinate test for arbitrary branching at infinity}\label{sec:counts}
+
+Return to the projection hypotheses alone. Choose discs and reference sections as in \eqref{eq:local}. Write $U'\Subset U$ for a smaller concentric open disc with compact closure in $U$. Use the normalizations $h_{U,j}$ only for sufficiently large $j$ so that the reference sections are defined in $X_j$.
+
+\begin{theorem}\label{thm:count}
+A proper lift exists if and only if there are lifts $(f,g_j)$ on the finite pieces such that for every $U,U'$ and $M>0$, both of the following counts are bounded independently of $j$ and the displayed slice value. Count points of $X_j$ with $f\in U'$ and $|h_{U,j}|<M$, subject respectively to
+\begin{enumerate}
+ \item $f=z$, for $z\in U'$,
+ \item $h_{U,j}=w$, for $|w|<M$, excluding the two reference sections.
+\end{enumerate}
+Equivalently one can ask for a uniform upper bound on the area, counted with multiplicity, of the part of $(f,h_{U,j})(X_j\cap f^{-1}(U))$ in $U'\times D_M^0$, where $D_M^0=\{|w|<M\}$.
+\end{theorem}
+
+\begin{proof}
+Suppose a proper lift is given. Use its restrictions. In each local normalization $(f,h_U)$ is proper into $U\times\C$ on $f^{-1}(U)$, since the base-dependent affine change and its inverse are bounded on compact sets. On a closed smaller box the relevant points thus lie in a fixed compact subset of the source. The first count is bounded by finite local multiplicity and a finite covering by charts. On any open part away from the two reference sections, $h_U$ is nonconstant. Otherwise a triple ratio of the global lift would be constant on an open set of a sufficiently large finite connected ordered-triple cover, impossible by the permutation argument. The sections are both open and closed in the inverse image of $U$. Applying finite local multiplicity on the compact set left after removing them gives the second count.
+
+The sum of the area integrals for the two coordinate functions is the Euclidean area integral of the pair. For each separate function, the change-of-variables formula integrates the corresponding count against planar area. Critical points have measure zero for a nonconstant function, and a constant reference component contributes zero to the second integral. Thus the two bounds imply the area condition.
+
+Conversely suppose only the area condition holds. Construct the limiting functions of Section~\ref{sec:convergence}. On compact subsets of the source the normalized maps converge with their first derivatives. By applying the area inequality first on compact subsets mapping into an open smaller box and then exhausting, the limit has finite area in every such box.
+
+If the global map were nonproper, some escaping sequence would have images tending to a finite point. Take $U$ containing its limiting first coordinate and use \eqref{eq:affine} to pass to local coordinates, still with a finite limit. Above $U$ the sequence must meet infinitely many components, since every component of $f^{-1}(U)$ is proper over $U$. Each component has closed embedded image in $U\times\C$ under $(f,h_U)$ by properness of its first coordinate. A fixed ball centred at each of the chosen image points, of sufficiently small common radius $\rho>0$, lies in a single smaller box. Each distinct component contributes area at least $\pi\rho^2$ there. This contradicts the area bound.
+
+For clarity, the last estimate follows from the usual monotonicity for complex curves. With the centre translated to zero put $r^2=|z|^2+|w|^2$ and $d^c=i(\bar\partial-\partial)/2$. On the smooth curve $dd^c r^2$ is twice the area form. At a regular radius, Stokes' theorem gives
+\[
+ 2\,\operatorname{area}(B_\rho)=\int_{r=\rho}d^c r^2
+ =\rho^2\int_{r=\rho}d^c\log r^2\ \ge\ 2\pi\rho^2.
+\]
+Here the area is restricted to the curve, and the inequality follows by subharmonicity on the punctured part and the logarithmic zero of multiplicity one at the centre. Approximation by regular radii suffices.
+\end{proof}
+
+\section{Which projections can be arranged?}\label{sec:existence}
+
+\begin{proposition}\label{prop:proj}
+Every open Riemann surface has a function satisfying the projection hypotheses with locally finite critical values.
+\end{proposition}
+
+\begin{proof}
+We use the first-coordinate extension lemma proved in \emph{Proper plane embeddings after discrete deletions} \cite[Lemma 3]{dd}. For clarity, its content is the following. Take nested compact connected Runge domains $K\subset\mathring L$ of analytic boundary. Given $f_0\in\OO(X)$ with $|f_0|>r$ on $\partial K$, we can approximate $f_0$ in $C^1(K)$ by a global holomorphic $f_1$ arbitrarily large in modulus on $\partial L$, with no critical points above $|z|\le r$ in $L\setminus\mathring K$.
+
+Moreover $f_1$ can have arbitrarily many zeros in $L$, counted with multiplicity. In the proof in \cite{dd}, on the outer boundary the approximating function is dominated by an exponential with logarithmic differential $N(2\partial u)+O(1)$, where $u$ is the harmonic measure of $\partial L$ on the intervening region, equal to zero on $\partial K$ and one on $\partial L$. Its winding there is
+\[
+ \frac{N}{2\pi}\int_{\partial L}\partial_{\nu}u\,ds+O(1),
+\]
+where $\nu$ is the outward unit normal. This tends to $+\infty$ by the Hopf lemma. The argument principle proves the assertion.
+
+On a Runge exhaustion $K_j$, starting with a coordinate disc, inductively impose $|f_j|>j+1$ on $\partial K_j$, at least $j$ zeros inside, and no critical points in $K_j\setminus\mathring K_{j-1}$ over $|z|\le j-1$ for $j\ge2$. Use the lemma with $r=j-1$ at the step to $K_j$. After an arbitrarily small perturbation arrange simple critical points, distinct critical values and regularity over zero on $K_j$, with no critical points on its boundary. These are the usual one- and two-point transversality conditions. Values and derivatives can be varied independently by finite jet interpolation, and the bad conditions $f'=f''=0$, $f'=f=0$, or $f'(x)=f'(y)=0$ and $f(x)=f(y)$ with $x\ne y$ have more equations than free source variables. A zero derivative on the boundary also has real codimension two in one real variable. The conditions persist under small changes on compact neighbourhoods, using simple zeros of the derivatives. Take the total subsequent changes smaller than the stability tolerance on each $K_j$ by summable approximation, with derivative control on the compact domains. The limit is almost proper by \eqref{eq:escape}, has infinite valence over zero, and above any fixed bounded disc has critical points only within a fixed compact set. This proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:aut}
+Given a proper holomorphic embedding $F:X\to\C^2$, some ambient automorphism $\Phi$ makes $f=\pi_1\Phi F$ satisfy the projection hypotheses.
+\end{proposition}
+
+\begin{proof}
+We describe three elementary details in the construction.
+
+\heading{Many regular zeros}
+On a closed embedded noncompact curve $Y$ a change of coordinates arbitrarily close to the identity with its inverse on any given ball can make the first coordinate have at least $j$ distinct regular zeros on $Y$. By a small linear change we may suppose the second coordinate $w$ is unbounded on $Y$, since two independent bounded linear coordinates would bound the closed curve. Choose $j$ points with distinct $w$-values far outside the given ball's projection. A shear $z\mapsto z+h(w)$ can put them on $z=0$, with regular zeros. Prescribe the values and choose first derivatives to avoid vanishing on the tangents, automatic at a zero of $dw$. Polynomial approximation with interpolation on the projection disc and the finite external set makes the shear and inverse as small as required on the given ball.
+
+\heading{Generic projections}
+On any embedded curve a generic linear coordinate has only simple critical points of distinct values. Here is a direct argument. If the tangent direction is constant choose a coordinate nonzero on it. Otherwise the holomorphic tangent map to $\PP^1$ has at most countably many exceptional directions coming from its critical points. Away from them, the tangency points are locally holomorphic functions of the direction on countably many charts, and the critical points of the corresponding linear projections are simple. For two distinct such local branches $x(\tau),y(\tau)$ choose a linear functional $\ell_\tau$ with kernel the given direction and $\ell_\tau,\ell_\tau'$ independent, using a projective coordinate $\tau$. If $\ell_\tau(x-y)$ were identically zero then differentiation would give $\ell_\tau'(x-y)=0$, since both moving points have derivatives tangent to the curve. This would force equality of the two points. Thus coincidences are isolated in each disjoint pair of local charts. Excluding the countable union of these sets suffices. For control on a prescribed smooth compact domain one can also avoid critical points on its boundary by excluding its smooth tangent image, of area zero.
+
+\heading{Making the projection almost proper}
+The boundary shear lemma in \cite[Lemma 5]{dd} says that finitely many smooth disjoint embedded closed curves outside the ball of radius $6r$ can be moved into $|z|>r$ by an automorphism arbitrarily close to the identity with its inverse on the ball of radius $r$.
+
+Start with $Y=F(X)$ and repeat the three operations. At step $j$ first provide $j$ regular zeros by a change small on the currently protected ball. Next take $r$ larger than $j+1$, the protected radius, and the norms at the new zeros. Properness allows a smooth compact domain $K_j$ in the source containing the zeros, the previous domain and the $j$-th member of a prescribed exhaustion in its interior, with its boundary outside the ball of radius $6r$ in the current image. Apply the boundary lemma, preserving the zeros nearby by sufficiently close approximation around their locations. Finally choose a sufficiently small generic linear change so that the first coordinate has simple critical points and distinct critical values on $K_j$, none critical on its boundary, regularity over zero there, and modulus greater than $j$ on $\partial K_j$. Regularity over zero can also be obtained by a small constant translation.
+
+For precision, at every step protect larger balls containing the current image of the closed radius-$j$ ball in the ambient source and the images of the necessary source compacta. Small changes of a new factor and its inverse there give arbitrarily small changes of the accumulated automorphism and its inverse on the radius-$j$ ball, using uniform continuity of the previous inverse on a slightly larger ball. Require changes there smaller than $2^{-j}$ and, on each earlier marked compact, smaller than a geometric share of the tolerance preserving the strict properties, zero counts and critical point conditions. This is possible at every finite step. The compositions and inverses converge on compacta to inverse holomorphic maps, as follows by composition on slightly larger compact sets. The limiting first coordinate has infinite valence, the stated critical point properties and \eqref{eq:escape}.
+\end{proof}
+
+\begin{corollary}
+An open Riemann surface admits a proper holomorphic embedding in $\C^2$ if and only if there is a function satisfying the projection hypotheses for which the finite-piece tests of Theorem~\ref{thm:count} hold.
+\end{corollary}
+
+\noindent This criterion is independent of a choice of coherent parametrizations of the lifts in the second coordinate. It leaves an existence question for the finite lifts with their bounds. In particular Proposition~\ref{prop:proj} alone does not supply them.
+
+\section{Finitely punctured compact surfaces}\label{sec:punctures}
+
+In this section $X=R\setminus P$, where $R$ is compact and connected and $P$ is nonempty and finite. We first record a useful extension of the usual algebraization argument with one meromorphic coordinate. The hypothesis used on the other coordinate is almost properness.
+
+\begin{lemma}\label{lem:alg}
+Suppose $(u,f)$ is an injective holomorphic immersion on $X$, $u$ is nonconstant and meromorphic on $R$, and $f$ is almost proper. There is a meromorphic $v$ on $R$, holomorphic on $X$, such that $(u,v)$ is a proper holomorphic embedding on $X$.
+\end{lemma}
+
+\begin{proof}
+Regard $u:R\to\PP^1$ as a finite cover. If it has degree one, choose a rational function with poles at all the finite values in $u(P)$ for $v$ as a function of $u$. Suppose the degree is $d\ge2$. Remove from the sphere the branch values, infinity and the images of $P$. On a finite cover labelling all the sheets write their $f$-values as $f_i$. The ratios $(f_i-f_1)/(f_2-f_1)$ for $i\ne1,2$ omit three values and therefore extend meromorphically to the compactification of the labelling cover by great Picard. Include the entries $0,1$ as well. For $d=2$ these are the only entries.
+
+\heading{Meromorphic representative}
+Subtract the mean of these $d$ entries to obtain $\xi_i$. Choose a meromorphic function $b$ on $R$ such that the sum $\sum_i b(x_i)\xi_i$ is nonzero at a fixed regular fibre. This is finite interpolation by Riemann--Roch. Then
+\[
+ k(x_i)=\frac{\xi_i}{\sum_\ell b(x_\ell)\xi_\ell}
+\]
+defines a meromorphic function on $R$. Indeed the numerator and denominator change by the same scalar under renormalizing or permuting the labels, with the chosen sheet tracked. A descended single-valued meromorphic function extends across each omitted point since its pullback is meromorphic under a finite local power map. On generic fibres $f$ is related to $k$ by an affine change common to the fibre.
+
+\heading{A local choice at a finite value}
+Write $z$ for the coordinate on the base and $s\in\C$ for the value under consideration. On a sufficiently small punctured disc about $s$ we have
+\[
+ f=a(z)k+b_0(z),\qquad z=u,
+\]
+where the coefficients are holomorphic and $a$ is nonzero, by using two sheets and invariance. We seek a local meromorphic affine change $a_s(z)k+b_s(z)$ which is holomorphic and still a lift with $u$ at the surviving points, and has poles at all deleted points of this fibre.
+
+If at least two sheets survive, counted with local multiplicities, take two local branches limiting to surviving points. They may be distinct branches at the same point. On a common root parameter their $f$-values are holomorphic at the centre, and their $k$-values meromorphic. Taking the ratio of the two differences and then subtracting shows $a,b_0$ meromorphic at the centre. They are single-valued on the base, so this is meromorphy in $z$. The resulting extension of $f$ must have poles at all deleted points over $s$. A finite limit at a puncture would put a punctured neighbourhood inside one component of the inverse image of a closed disc, contrary to almost properness. Use $a_s=a$, $b_s=b_0$.
+
+If precisely one sheet survives, it is unramified. Write its local $k$-value as $k_0(z)$. Use $(k-k_0(z))/(z-s)^N$ for $N$ sufficiently large. The surviving value is zero, and each other sheet has a pole, since none of the other differences vanishes identically and each has a finite order on a common root cover. If no sheet survives, add $(z-s)^{-N}$ to $k$ with $N$ larger than all pole orders measured in base units. This gives the required change in every case.
+
+\heading{One rational change}
+Away from finitely many finite values the identity change works, since $k$ is meromorphic on a compact surface and separates generic fibres. More explicitly, equality of two distinct generic sheets is excluded except for the projection of the finitely many zeros of the nonzero meromorphic differences on the compact labelling cover. Include poles, branching and $u(P)$ among the exceptions. For their finite set $E$ take
+\[
+ A(z)=\prod_{s\in E}(z-s)^{\ord_s a_s}.
+\]
+Choose a rational $B$ with no finite poles outside $E$ and the same principal parts at $s$ as $(A/a_s)b_s$, using a sum of principal parts. Then $v=A(u)k+B(u)$ differs from the chosen local representative by multiplication by a base unit and addition of a holomorphic base function at each exceptional value. These operations preserve the lifting conditions and the poles. At $u=\infty$ properness already follows from the first coordinate, which has no poles on $X$. This proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{thm:alternatives}
+Suppose $X=R\setminus P$ has a function satisfying the projection hypotheses with locally finite critical values, and all its finite pieces have lifts. Then $X$ admits a proper holomorphic embedding in $\C^2$ or the construction supplies a proper holomorphic embedding
+\[
+ (f,h):X\longrightarrow\C\times\C^*
+\]
+where $h$ has no holomorphic logarithm and is essential at some puncture. In the latter unresolved case the second coordinates have both $0$ and $\infty$ as accumulation values on every fibre and no others on the sphere.
+\end{theorem}
+
+\begin{proof}
+Take the lift $(f,g)$ of Theorem~\ref{thm:limit}. If there are no finite limiting graphs in Lemma~\ref{lem:cluster}, this lift is proper. With two distinct graphs $H_1,H_2$ use
+\[
+ u=\frac{g-H_1(f)}{H_2(f)-H_1(f)}.
+\]
+This function omits $0,1$ and is holomorphic on $X$. It is nonconstant by fibre separation. Great Picard gives meromorphic extension to $R$, so Lemma~\ref{lem:alg} applies. When $P$ is a singleton two such graphs are impossible anyway, since a nonconstant meromorphic function on $R$ takes all three values $0,1,\infty$.
+
+There remains exactly one graph $H$. The function $h=g-H(f)$ is zero-free. The pair $(f,h)$ embeds properly into $\C\times\C^*$ since any finite accumulation value along an escaping sequence with bounded first coordinate must have second coordinate zero by Lemma~\ref{lem:cluster}. If $h$ extends meromorphically across all punctures, apply Lemma~\ref{lem:alg}. If $h$ has a holomorphic logarithm $L$, then $(f,L)$ is an injective immersion and proper into $\C^2$, since a compact set maps to a compact set under $(z,w)\mapsto(z,e^w)$.
+
+Finally, if on any one regular fibre $h$ has no accumulation at infinity, the lift $(f,1/h)$ has no finite accumulation there. By the one-fibre assertion following Theorem~\ref{thm:single}, this is a proper lift. Otherwise, apply Lemma~\ref{lem:cluster} also to $(f,1/h)$ to see that infinity for $h$ occurs on every fibre, since a nonzero finite accumulation value is excluded. Zero occurs on every fibre from the graph $H$. This gives exactly the stated alternatives.
+\end{proof}
+
+\heading{Remaining obstacles}
+Theorems~\ref{thm:limit} and \ref{thm:single} concern the \emph{same} first coordinate on all finite pieces. The first-coordinate construction gives no general lift on those pieces. Even with such lifts there is a separate escape condition. The final alternative in Theorem~\ref{thm:alternatives} is a limitation of the argument and is not an obstruction to arbitrary proper plane embeddings.
+
+\begin{thebibliography}{9}\small
+\bibitem{dd}\emph{Proper plane embeddings after discrete deletions}, companion research draft in this collection, 29 December 2026. Lemmas 3 and 5 are used in Section~\ref{sec:existence}.
+\bibitem{af} A. Alarc\'on and F. Forstneri\v c, \href{https://arxiv.org/abs/2301.10304}{Embedded complex curves in the affine plane}, Ann. Mat. Pura Appl. \textbf{203} (2024), 1673--1701. Context for almost proper maps.
+\bibitem{stein} F. Forstneri\v c, \href{https://doi.org/10.1007/978-3-319-61058-0}{Stein Manifolds and Holomorphic Mappings}, second edition, Springer, 2017. Standard Stein results on interpolation and line bundles.
+\end{thebibliography}
+\end{document}

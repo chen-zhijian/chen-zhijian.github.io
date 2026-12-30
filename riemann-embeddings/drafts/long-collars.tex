@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Long annular collars and small growth in the plane embedding problem}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Annular collars and growth}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Long annular collars and small growth\\[3pt] in the plane embedding problem\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent Can an essential singularity in a coordinate get around an obstruction to meromorphic projections? This note gives a restriction on how slowly that coordinate can grow. The other coordinate is arbitrary. The proof uses holomorphic polynomials in the fibre variable to control all scales of separation at once.
+
+\section{Results}
+
+Let $R$ be a compact connected Riemann surface of genus $h\ge2$, $p\in R$, and $X=R\setminus\{p\}$. Take $t$ to be the reciprocal of a local parameter at $p$ and put $M_f(r)=\max_{|t|=r}|f|$.
+
+\begin{theorem}\label{thm:growth}
+There is a finite set $E_R\subset R$ such that for $p\notin E_R$ every holomorphic injective immersion $(f,g):X\to\C^2$ satisfies
+\[
+ \liminf_{r\to\infty}
+ \frac{\log M_f(r)\,(\log\log r)^2}{(\log r)^2}>0.
+\]
+This applies to either coordinate after any holomorphic automorphism of the ambient plane. Properness is unnecessary for the estimate.
+\end{theorem}
+
+\noindent In particular it rules out $\log M_f(r)=O((\log r)^{2-\delta})$ for any $\delta>0$. This includes a class of essential singularities. It gives no contradiction for general essential singularities. Section~\ref{sec:top} gives a stronger estimate using knot theory. For the conclusion above, the only external step concerning the surface $R$ is the finite-exception theorem in Section~3 of the companion note \emph{Bounded valence and the plane embedding problem for open Riemann surfaces} \cite{proj}. We prove the geometric degree reduction independently below.
+
+\heading{Collars}
+Let $M$ be a compact connected bordered surface of genus $h\ge1$ with one boundary circle. Suppose $f$ maps $M$ properly to the closed unit disc with degree $n$, and a neighbourhood of the boundary inside $M$ is parametrized by
+\begin{equation}\label{eq:collar}
+ e^{-L}<|\xi|\le1,\qquad f(\xi)=\xi^n .
+\end{equation}
+We call $L$ the logarithmic width. The rest of $M$ is the core. All functions on a compact piece used below are holomorphic on a neighbourhood, or the piece is cut down slightly first.
+
+\begin{theorem}\label{thm:collar}
+There is an absolute constant $C$ with the following property. If $(f,g)$ embeds $M$ holomorphically in $\C^2$ and $L>C(1+\log n)^2$, then a neighbourhood of the core has a holomorphic embedding in $\C^2$ with a coordinate of valence at most $4h$.
+\end{theorem}
+
+\noindent Here the valence is the supremum of the numbers of preimages of a single value. The two coordinates of the new embedding may differ from the initial ones. The proof uses repeated translations and multiplications by units in the second coordinate, with coefficients depending holomorphically on the first coordinate on a disc, followed by interchanging the coordinates and restricting the surface.
+
+\heading{Outline}
+On a deep circle of \eqref{eq:collar}, the $n$ values of $g$ arrange themselves into nearly regular polygons of clusters. This is a consequence of normality of the ratios of differences of three sheets. The main point is that each successive splitting has a \emph{positive} corrected winding. We prove positivity by evaluating a holomorphic approximate root of the polynomial of the $n$ values on the given surface. Riemann--Hurwitz then forces either $n\le4h$ or a change of projection reducing $n$ by a factor at least two. Each such change costs only $O(1+\log n)$ of the width.
+
+\section{Configurations on deep circles}\label{sec:config}
+
+For $d\ge2$ dividing $n$ let $\zeta_d=\exp(2\pi i/d)$. On a circle in the collar consider the $d$ entries
+\[
+ w_j(\xi)=g(\zeta_d^j\xi),\qquad 0\le j<d.
+\]
+They are distinct. Write $H=d^{-1}\sum w_j$ and
+\[
+ C_s(\xi)=\frac1d\sum_{j=0}^{d-1}\zeta_d^{-sj}w_j(\xi),
+ \qquad 1\le s<d.
+\]
+In particular $C_s(\zeta_d\xi)=\zeta_d^s C_s(\xi)$. All the functions here are holomorphic on the collar.
+
+\begin{lemma}\label{lem:regular}
+Let $\epsilon=c n^{-10}$ with a sufficiently small absolute constant $c>0$. There is a choice $\ell=C_0(1+\log n)$, independent of $d$, such that on the open middle collar
+\[
+ -L+\ell<\log|\xi|<-\ell
+\]
+there is a \emph{single} index $s=s(d)$ with $C_s\ne0$ and
+\begin{equation}
+  |w_j-H-C_s\zeta_d^{sj}|\le\epsilon |C_s|.\label{eq:regular}
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+Fix a middle circle and one point $\xi_0$ on it. Among the $d$ entries there choose two $a,b$ attaining the diameter. On the annulus $|\log|\xi/\xi_0||<\ell$ each function
+\[
+ u_j(\xi)=\frac{w_j(\xi)-w_b(\xi)}{w_a(\xi)-w_b(\xi)}
+\]
+is constant $0$ or $1$ or omits $0,1,\infty$, and $|u_j(\xi_0)|\le1$. There is an absolute upper bound on their moduli in the concentric annulus of half this width. Indeed lift to the fixed strip $|\operatorname{Re} z|<1$ via $\xi=\xi_0\exp(\ell z)$. Montel's theorem gives normality. The value at zero excludes a limit identically infinity and every other limit is holomorphic by Hurwitz. Use compactness on $|\operatorname{Re}z|\le1/2$, $|\operatorname{Im}z|\le\pi$, which suffices since $\ell\ge1$. By Laurent coefficient bounds the oscillation of every $u_j$ around the middle circle itself is $O(e^{-\ell/2})$.
+
+Set $v_j=u_j-d^{-1}\sum_i u_i$ and let $\widehat v_s$ be its discrete Fourier coefficients with the convention above. At $\xi_0$ some $s\ne0$ has $|\widehat v_s|\ge1/(2d)$ by Fourier inversion, since the diameter is one. Increasing $C_0$ ensures the modulus stays above $1/(4d)$ around the circle. Then
+\[
+ V_j=v_j/\widehat v_s=(w_j-H)/C_s
+\]
+has oscillation $O(d^2 e^{-\ell/2})$ on it. But
+$V_j(\zeta_d^k\xi)=\zeta_d^{-sk} V_{j+k}(\xi)$, so averaging over $k$ gives exactly $\zeta_d^{sj}$. This proves \eqref{eq:regular}. The selected Fourier coefficient is the unique largest in modulus, since the others are at most $\epsilon |C_s|$. The index is therefore constant throughout the connected middle collar.
+\end{proof}
+
+\begin{lemma}\label{lem:harnack}
+If $u>0$ is harmonic on $|\log|\xi/\xi_0||<\ell$, then on $|\xi|=|\xi_0|$ we have
+\[
+ |u(\xi)-u(\xi')|\le\epsilon\, u(\xi')
+\]
+after increasing the absolute constant $C_0$ in Lemma~\ref{lem:regular}.
+\end{lemma}
+\begin{proof}
+In the periodic strip in the logarithmic coordinate the circular mean is affine in the real coordinate. Denote its value at the centre by $U$. The sum of the two means at distances $\ell/2$ on either side is $2U$. The modulus of any Fourier coefficient there is at most the corresponding mean, by positivity. Each nonzero angular mode $k$ satisfies $y''=k^2y$, so its coefficient at the centre is bounded by $U/\cosh(k\ell/2)$. Summing gives a uniform error $O(e^{-\ell/2})U$ from the mean, as required.
+\end{proof}
+
+\subsection*{The hierarchy and its integers}
+
+Start with all $n$ entries, indexed by $i$ modulo $n$ as $g(\zeta_n^i\xi)$. At a stage where the groups are residue classes modulo $A$, each of size $d=n/A>1$, apply Lemma~\ref{lem:regular} to each, by rotating $\xi$ by $\zeta_n^i$ for the indicated class. They all use the same character $s(d)$. Write
+\[
+ m=\gcd(d,s),\qquad r=d/m .
+\]
+There are $r$ distinct regular positions in \eqref{eq:regular}, each with $m$ entries. The new groups are precisely the residue classes modulo $Ar$. Continue until singletons. We number the splittings by $j=1,\ldots,k$, using $A_0=1$, $A_j=A_{j-1}r_j$, $m_j=n/A_j$, and $A_k=n$. For each group $\alpha$ let $H_\alpha$ be the average of its entries and, if nonsingleton, $b_\alpha=|C_s|$ at its own splitting, evaluated at the corresponding rotated argument. This is independent of the representative of its class.
+
+Here are simple bounds valid on the whole middle collar. Each entry in $\alpha$ is at distance between $(1-\epsilon)b_\alpha$ and $(1+\epsilon)b_\alpha$ from its centre. Each child centre differs from its exact regular position by at most $\epsilon b_\alpha$. A nonsingleton child $\nu$ has $b_\nu\le 3\epsilon b_\alpha$. Any two descendant centres lying in distinct children have distance between $2b_\alpha/n$ and $3b_\alpha$, since distinct $r$th roots have separation at least $4/r$. These estimates also hold for singleton descendants. No comparison between the scales of different groups at a level is being assumed.
+
+For splitting $j$, the winding of $C_s$ as $\xi$ makes one positive turn is some $u_j\equiv s\bmod d$ by equivariance. Write $a_j=u_j/m_j$, an integer relatively prime to $r_j$. Define $E_j$ to be the winding in \emph{one turn of the base} $z=f(\xi)$ of the discriminant of the $A_j$ distinct centres, that is, the product of squared differences over unordered pairs. The centres permute as a single cycle, and $E_0=0$. Then
+\begin{equation}\label{eq:rec}
+ q_j=a_j+r_j E_{j-1},\qquad
+ E_j=r_j^2 E_{j-1}+(r_j-1)a_j=r_j E_{j-1}+(r_j-1)q_j .
+\end{equation}
+Indeed between different parents each difference can be deformed to the parent difference without crossing zero, giving the first term. Within each parent the child differences deform to the corresponding nonzero constant multiples of $C_s$. In $n$ turns of the base their total contribution is $A_{j-1} r_j(r_j-1)u_j=n(r_j-1)a_j$. This proves the identity.
+
+\section{Positivity from a polynomial in the fibre}\label{sec:positive}
+
+\begin{proposition}\label{prop:pos}
+If $L>4\ell$, then every $q_j$ in \eqref{eq:rec} is positive.
+\end{proposition}
+
+\begin{proof}
+Fix a splitting $j$, write $A=A_{j-1}$, $d=n/A$ and use the circle $\log|\xi|=-L/2$. On the base disc form
+\[
+ D(z,w)=\prod_{f(x)=z}(w-g(x)),\qquad
+ Q(z,w)=\big[D(z,w)^{1/d}\big]_+ .
+\]
+Multiplicity is included. The symmetric coefficients of $D$ are holomorphic, extending across branch values by boundedness. The bracket takes the polynomial part of the expansion at $w=\infty$, with leading term $w^A$. Thus $Q$ is monic of degree $A$ in $w$ with holomorphic coefficients on the base. In this proof $\alpha,\beta,\nu$ index the $A$ parent groups, before the chosen splitting. We claim that at an entry $w_i$ of group $\alpha$ on our circle,
+\begin{equation}\label{eq:root}
+ Q(z,w_i)=(w_i-H_\alpha)\prod_{\beta\ne\alpha}(H_\alpha-H_\beta)\,(1+\theta_i),
+ \qquad |\theta_i|<1/2 .
+\end{equation}
+If $A=1$ this holds exactly by expansion at infinity. Assume $A>1$.
+
+\heading{Scale comparison}
+Put $P_\beta=\prod_{\nu\ne\beta}|H_\beta-H_\nu|$ and $D_{\beta\alpha}=|H_\beta-H_\alpha|$. For two different parents $\alpha,\beta$ let $\lambda$ be their last common ancestor, and put $B=b_\lambda$. Then
+\[
+ D_{\beta\alpha}\ge 2B/n,\qquad b_\beta\le3\epsilon B .
+\]
+In particular the separation $s_\beta=\min_{\nu\ne\beta}D_{\beta\nu}$ satisfies $b_\beta/s_\beta\le 2n\epsilon$.
+
+We need the following bound, which accounts for possibly very unequal small scales:
+\begin{equation}\label{eq:cross}
+ \frac{P_\beta b_\beta^2}{D_{\beta\alpha}P_\alpha b_\alpha}
+ \ \le\ C_1 n\,\epsilon^{1/2}.
+\end{equation}
+To prove it, rotate $\xi$ by an $n$th root of unity carrying the labels of $\beta$ to those of $\alpha$. It permutes the parents inside $\lambda$, preserving $\lambda$ and the modulus $b_\lambda$ by equivariance. On the middle collar the functions
+\[
+ \log\frac{4b_\lambda}{b_\beta},\qquad
+ \log\frac{4b_\lambda}{|H_\beta-H_\nu|}
+ \quad(\nu\ne\beta,\ \nu\text{ inside }\lambda)
+\]
+are positive harmonic. Indeed their denominators and numerators are moduli of nonvanishing holomorphic functions, up to constants. The second functions are bounded above by the first since $s_\beta\ge b_\beta$. On the chosen circle Lemma~\ref{lem:harnack} applies to each because it is at logarithmic distance at least $\ell$ from both edges of the middle collar. Thus, setting $T=4B/b_\beta$, we have
+\[
+ \frac{b_\beta}{b_\alpha}\le T^\epsilon,\qquad
+ \frac{\prod_{\nu\ne\beta,\ \nu\subset\lambda}|H_\beta-H_\nu|}
+ {\prod_{\nu\ne\alpha,\ \nu\subset\lambda}|H_\alpha-H_\nu|}
+ \le T^{n\epsilon}.
+\]
+For parents outside $\lambda$, compare the factors directly, without rotation. At their common ancestor with $\lambda$ the separation is at least twice that ancestor's scale divided by $n$, whereas $D_{\beta\alpha}\le3B$ and $B$ is at most $3\epsilon$ times that ancestor's scale. Each ratio is at most $1+5n\epsilon$. Their product is at most two for our choice of $c$. We obtain
+\[
+ \frac{P_\beta b_\beta^2}{D_{\beta\alpha}P_\alpha b_\alpha}
+ \le 4n\,T^{-1+(n+1)\epsilon}\le C_1 n\,\epsilon^{1/2},
+\]
+as claimed.
+
+\heading{The polynomial part}
+For fixed $z$ on the chosen base circle take disjoint discs around $H_\beta$ of radii $R_\beta=s_\beta/(8n)$. In the exterior of their union the chosen root at infinity can be written as
+\[
+ D^{1/d}=P(w)\exp\left(
+ \frac1d\sum_\nu\sum_{i\in\nu}
+ \log\left(1-\frac{w_i-H_\nu}{w-H_\nu}\right)\right),
+ \qquad P(w)=\prod_\nu(w-H_\nu).
+\]
+The logarithms use the series at one. Each group has zero sum of its centred entries. Hence on every contour the exponent is bounded by an absolute constant times
+\[
+ \sum_\nu \frac{b_\nu^2}{|w-H_\nu|^2}.
+\]
+This is uniformly small by the separation bounds. For use on the contour of $\beta$ we will localize this estimate to its own factor.
+
+Let $U_\nu(w)$ denote the exponential of the terms indexed by $\nu$. On the contour of $\beta$,
+\[
+ |U_\beta-1|\le C_2 b_\beta^2/R_\beta^2,\qquad
+ |P(w)|\le 2 R_\beta P_\beta .
+\]
+The latter follows since $(1+1/(8n))^n<2$. All the other $U_\nu$ are holomorphic throughout that disc and their product differs from one there by at most $C_3 n^3\epsilon^2$. In fact $|w-H_\nu|\ge |H_\beta-H_\nu|/2$ there, and $b_\nu/s_\nu\le2n\epsilon$.
+
+The polynomial part evaluated at $w_i$ is the large-circle integral of $D^{1/d}(w)/(w-w_i)$ divided by $2\pi i$. Deform to the sum of the small contours. Replacing $U_\beta$ by one on the contour of $\beta$ gives zero integral there unless $\beta=\alpha$. In that case it gives
+\[
+ P(w_i)\prod_{\nu\ne\alpha} U_\nu(w_i).
+\]
+The error in the replacement on the contour of $\alpha$ is bounded by $C_4 P_\alpha b_\alpha^2/R_\alpha$, since $|w-w_i|\ge R_\alpha/2$. On another contour $\beta$ it is bounded by $C_4 P_\beta b_\beta^2/D_{\beta\alpha}$, since $|w-w_i|\ge D_{\beta\alpha}/2$. Dividing the sum of errors by $P_\alpha b_\alpha$ and using \eqref{eq:cross} gives an upper bound $C_5(n^2\epsilon+n^2\epsilon^{1/2})$. Also
+\[
+ P(w_i)=(w_i-H_\alpha)\prod_{\beta\ne\alpha}(H_\alpha-H_\beta)
+              \big(1+O(n^2\epsilon)\big)
+\]
+by $|w_i-H_\alpha|\le 2 b_\alpha$. Since this last distance is also at least $(1-\epsilon)b_\alpha$, taking $c$ sufficiently small proves \eqref{eq:root}. All constants here are absolute.
+
+\heading{The winding}
+Follow the entry $g(\xi)$ around the source circle, hence around $n$ turns of the base. In \eqref{eq:root} the first difference has winding $u_j=m_j a_j$ by \eqref{eq:regular}. For the product of differences with the other parents the winding is $nE_{j-1}/A$. Indeed all $A$ such products have the same winding by rotation, and their product is the preceding discriminant up to sign. We get
+\[
+ \wind_\xi Q(f(\xi),g(\xi))=m_j a_j+(n/A)E_{j-1}=m_j q_j .
+\]
+This is nonnegative by the argument principle on the surface inside the circle, since $Q(f,g)$ is holomorphic there and nonzero on the circle. Also $q_j\equiv a_j\bmod r_j$ is prime to $r_j\ge2$, so it is positive.
+\end{proof}
+
+\section{Reduction of the projection}
+
+In the final configuration the discriminant is that of the $n$ distinct values of $g$. Its winding is $E_k=n-1+2h$ by Riemann--Hurwitz. To check this, the portion inside the middle circle maps properly to the corresponding disc and has genus $h$ with one boundary. At a point of local degree $e$ the $e$ conjugate entries in a root coordinate have pairwise differences vanishing to order exactly one by immersion. This contributes $e-1$ to the order of the discriminant in the base coordinate. Distinct points have distinct entries by injectivity. Thus the count is exactly the total ramification. Subtracting $n-1$ in the iterated recurrence \eqref{eq:rec} now gives
+\begin{equation}\label{eq:genus}
+ 2h=\sum_{j=1}^k m_j(r_j-1)(q_j-1).
+\end{equation}
+Every summand is nonnegative by Proposition~\ref{prop:pos}. If $q_1\ge2$, then $2h\ge m_1(r_1-1)\ge n/2$ and we are done.
+
+\subsection*{The case of a first winding equal to one}
+
+Suppose $q_1=a_1=1$. Put $m=m_1\le n/2$. We assume $L>4\ell+30$. Define on the surface
+\[
+ G(x)=g(x)-\frac1n\sum_{f(y)=f(x)}g(y),\qquad
+ P_0(z)=\prod_{f(x)=z}G(x).
+\]
+Both trace and product are taken with multiplicity and extend holomorphically over branch values. In the middle collar $G$ has no zeros and has winding $m$ on every circle. All its moduli over a given fibre there agree within a factor $(1+\epsilon)/(1-\epsilon)$ by Lemma~\ref{lem:regular} for the entire configuration.
+
+The product $P_0$ therefore has exactly $m$ zeros counted with multiplicity in $|z|<e^{-n\ell}$ and all of them satisfy $|z|\le e^{n(-L+\ell)}$. Indeed its winding in one turn of a middle base circle equals that of $G$ in one source turn, since those $n$ lifted paths concatenate to one circle. Write
+\[
+ P_0(z)=U(z)\prod_{i=1}^m(z-z_i)
+\]
+on that disc with $U$ a holomorphic unit. Set $B=G/U(f)^{1/n}$ using a holomorphic root on the disc. The pair $(B,f)$ is still an embedding on the part lying over it by the invertible affine fibre change. On
+$-L+\ell+1<\log|\xi|<-\ell$,
+\[
+ \frac12 \ <\ \frac{|B(\xi)|}{|\xi|^m}\ <\ 2 .
+\]
+Indeed the geometric mean of the $n$ moduli over $z$ is $\prod_i |z-z_i|^{1/n}$ and $|z_i/z|\le e^{-n}$, while the moduli are comparable as just proved.
+
+\heading{Straightening the new annulus}
+Since $B$ has winding $m$, there is a single-valued root $\nu=B^{1/m}$ on this last annulus. In logarithmic coordinates $v=\log \xi$ we have
+\[
+ \log\nu=v+H(v),\qquad |\operatorname{Re}H(v)|<1,
+\]
+where $H$ is $2\pi i$-periodic. Shrinking the strip by six at either side gives $|H'|<1/2$ by the interior derivative estimate for bounded harmonic functions, for instance the first Fourier coefficient of $\operatorname{Re}H$ on a circle of radius five. Integration on straight segments gives injectivity on the smaller strip, and periodicity gives injectivity of $\nu$ on the smaller annulus. The image contains the round annulus obtained by trimming the original strip by nine at both sides and exponentiating. This follows from the bound on the real part and the winding one of each circle, by the argument principle between two circles.
+
+Cut along an outer level $|\nu|=e^{-\ell-10}$ and take the compact portion inside it. It contains the original core in its interior. By the maximum principle $B$ takes this portion properly onto the disc bounded by its boundary values, with degree $m$ by the winding. After rescaling $B$ and $\nu$, we have \eqref{eq:collar} for the new first coordinate with logarithmic width at least $L-2\ell-24$. The second coordinate is the old $f$. Notice that $m=1$ would already contradict positive genus.
+
+\begin{proof}[Proof of Theorem~\ref{thm:collar}]
+If the degree exceeds $4h$, the reduction applies and at least halves it. The cost in width per step is at most $C_6(1+\log n)$ and the number of steps is at most $1+\log_2 n$. With a sufficiently large absolute constant in the hypothesis all steps have the required available width, including $4\ell+30$ for the current degree. The retained core at each step contains the original core, with room to spare by choosing an inner cut strictly inside the old collar. This gives the stated embedding.
+\end{proof}
+
+\section{Slow growth produces the required collars}
+
+\begin{lemma}\label{lem:gap}
+Suppose a nonconstant holomorphic $f$ on $X$ satisfies
+\[
+ \liminf_{s\to\infty} \frac{\log M_f(e^s)(\log s)^2}{s^2}=0 .
+\]
+Then there are compact one-boundary subdomains containing every given compact subset of $X$ eventually, on which $f$ after a constant rescaling satisfies \eqref{eq:collar} with $L/(1+\log n)^2\to\infty$. The cores can also be taken to exhaust $X$ in the same sense.
+\end{lemma}
+
+\begin{proof}
+Write $f(t)=\sum_{j\in\Z}a_j t^j$ near the puncture. At least one positive index has nonzero coefficient since otherwise $f$ extends holomorphically to the compact surface. The upper envelope
+\[
+ \lambda(u)=\max_j(\log|a_j|+ju)
+\]
+is convex, piecewise affine with integer slopes, and eventually positive with positive slopes. Local finiteness follows from uniform Laurent estimates on compact subannuli. Take $s$ tending to infinity with $T=\log M_f(e^s)=o(s^2/(\log s)^2)$. For $s/4\le u\le s/2$, each active index is at most $2T/s$ by $\lambda(s)\le T$ and convexity. There is consequently an interval of length
+\[
+ D\ \ge\ \frac{s}{4(1+2T/s)}
+\]
+with a single active line of positive slope $n$ in its interior. In particular $D/(\log s)^2\to\infty$ and $n\le s$ for large $s$.
+
+Each other line of slope $j$ is lower on the middle half of this interval by at least $|j-n|D/4$, by comparison at the appropriate endpoint. Summing the geometric series gives there
+\[
+ f(t)=a_n t^n(1+O(e^{-D/4})).
+\]
+As in the preceding logarithmic-coordinate argument $\xi=(f/a_n)^{1/n}$ is a univalent annular coordinate after a fixed trimming of the interval, and its image contains a round annulus of logarithmic width at least $D/3$ for large $s$. Cut along an outer circle in this annulus and rescale. The compact part inside the circle has genus $h$, and on it the first coordinate maps properly onto the disc with degree $n$ by the maximum principle and the winding on the circle. The inner circle leaves every compact set, since $|t|\ge e^{s/4}$ throughout the construction. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+A constant coordinate is impossible since a compact piece of positive genus cannot embed in the complex line. If the estimate fails, Lemma~\ref{lem:gap} and Theorem~\ref{thm:collar} yield embeddings on an exhaustion with a coordinate of valence at most $4h$. Here one may always pass to smaller nested compact domains. By \cite[Theorem 3.1]{proj} this can occur for only finitely many $p$ on the fixed $R$. The same argument applies to every postcomposition by a biholomorphic automorphism.
+\end{proof}
+
+\heading{Limit of the argument}
+The reduction relies on a collar whose source width is large relative to the degree. Essential functions of larger growth can have many competing terms on all such annuli. The argument supplies neither these collars nor a replacement for them in general.
+
+\section{A shorter width using knot theory}\label{sec:top}
+
+We now improve the dependence on degree, at the expense of allowing the constant to depend on the genus. This section can be omitted for the purely analytic collar theorem.
+
+\begin{theorem}\label{thm:strong}
+For each $h\ge1$ there exists $C(h)$ such that $L>C(h)(1+\log n)$ suffices in Theorem~\ref{thm:collar}. In particular under the hypotheses of Theorem~\ref{thm:growth} we have
+\begin{equation}\label{eq:better}
+ \liminf_{r\to\infty}
+ \frac{\log M_f(r)\,\log\log r}{(\log r)^2}>0 .
+\end{equation}
+\end{theorem}
+
+Two ingredients enter. The first restricts the type of braid that a holomorphic lift can trace on an annulus of sufficiently large \emph{absolute} source width. The second bounds every nontrivial torus knot factor of an iterated cable bounding a surface of given genus in the four-ball.
+
+\subsection*{The braid of an unbranched annulus}
+
+View a middle base circle as parametrizing the unordered configuration of the $n$ entries of $g$. Its braid $\beta$ has cyclic permutation. Its closure is a knot bounding a surface of genus $h$ in a four-ball. In fact, use the portion inside the corresponding source circle in a bidisc with this base radius and a second radius larger than all the moduli of $g$ on the portion. Smooth the corners away from the surface. This is the ordinary closed braid in the boundary three-sphere.
+
+\begin{lemma}\label{lem:cable}
+For $L$ greater than an absolute constant, the braid is a succession of cablings by regular cyclic rotations. Starting with the single trivial strand, write $r_j\ge2$ for the number of strands replacing each old strand, $A_j=r_1\cdots r_j$, $A_0=1$, and $A_k=n$. Let $a_j$ be the rotation number in the vertical complex coordinate after $r_j$ circuits of the preceding knot, so $\gcd(r_j,a_j)=1$. Then \eqref{eq:rec} holds for the braid exponents $E_j$, and $q_j$ is the cabling integer in the zero-linking framing. For the pure braid over the full $\xi$-circle, the difference of two entries first separated at stage $j$ winds
+\[
+ (n/A_j)a_j .
+\]
+The partitions of the labels at stage $j$ are the residue classes modulo $A_j$.
+\end{lemma}
+
+\begin{proof}
+We recall the needed braid results to specify how entropy is used. In the Nielsen--Thurston decomposition of a braid, one may pass to a conjugate with round reduction curves and regard each maximal tube as a strand of an outer braid. Strings not enclosed by a tube are treated as singleton strands. For a transitive cycle all tubes at a level have the same size and the outer permutation is a cycle. One may take the outer braid irreducible or periodic, refining the system if needed. Following a tube once around its orbit gives the interior braid in the fixed vertical framing. Repeat on this cyclic interior braid. These are the tubular and interior braid descriptions in \cite[Sections~2 and 5]{gm}. In each outer component the alternatives are a periodic braid, modulo boundary twists, or a pseudo-Anosov braid.
+
+Here is a way to exclude the latter without an entropy formula for reducible braids. At a step with $A$ preceding strands and $r$ subgroups in a chosen tube, keep one label from each of the $r$ subgroups and follow them over the full $\xi$-circle. The resulting $r$-strand pure braid is conjugate to the $(n/A)$-th power of that outer component. Indeed a single retained strand inside a tube can be retracted to its centre after the full permutation returns, and the motion of the common parent tube is a translation in the vertical framing. A change of framing at most inserts a central full twist power, which does not affect entropy. Equivalently, take a tubular representative before forgetting strands. Conjugating the original braid only relabels the chosen strands and conjugates the resulting pure subbraid, by following the conjugating paths.
+
+The selected entries are single-valued holomorphic functions of $\xi$ on the annulus of logarithmic width $L$. J\"oricke's conformal module theorem \cite[Theorem~1]{jo} gives entropy at most $\pi^2/L$ for their braid, since the conformal module is at least $L/(2\pi)$. But the positive entropy of an irreducible pseudo-Anosov component on $r$ strings is at least $c_0/r$ for an absolute $c_0>0$ by Penner's bound, as recalled in \cite{jo}. Its indicated power would have entropy at least $c_0 n/(Ar)\ge c_0$, a contradiction for large $L$. Two-strand braids are periodic modulo the centre.
+
+A periodic braid with cyclic permutation on $r$ strands is conjugate to a rotation of a regular $r$-gon with rotation numerator prime to $r$, by the periodic classification \cite[Lemma~3.1]{gm}. The other periodic model has a fixed strand. Inserting these models successively gives the claimed cablings. Each partition is invariant under the shift of the $n$ labels, hence consists of cosets of a subgroup. In the pure braid a difference between entries in separate children of the same parent has the winding of their distinct child centres, which is $(n/A_j)a_j$. These windings are invariant under pure braid conjugacy, with the appropriate relabelling for arbitrary conjugacy.
+
+For completeness the constant vertical push-off of a closed braid has linking with it equal to the exponent $E$ of that braid. The linking of two disjoint closed braids is the winding of the product of the cross differences, by signed crossing count in a generic real projection of the fibres. For the push-off, diagonal differences are constant and the others give the discriminant up to homotopy. This accounts for the correction $q_j=a_j+r_jE_{j-1}$ in the zero-linking framing. Counting all differences as in Section~\ref{sec:config} gives \eqref{eq:rec}.
+\end{proof}
+
+\subsection*{A bound on individual factors}
+
+\begin{lemma}\label{lem:sigs}
+For an iterated cable of the unknot with parameters $(r_j,q_j)$ as above, suppose the final knot bounds a smooth oriented surface of genus $h$ in the four-ball. There is a bound $B(h)$ for \emph{every} $r_j|q_j|$ with $|q_j|>1$, independent of the number of stages and of their signs.
+\end{lemma}
+
+\begin{proof}
+Use the Levine--Tristram signature $\sigma(x)$ with parameter $e^{2\pi i x}$. Its absolute value for the final knot is at most $2h$ almost everywhere by the Murasugi--Tristram inequality \cite[Theorem~2.12]{conway}. By Litherland's satellite formula \cite[Theorem~1]{carter} it is, up to a common choice of sign,
+\begin{equation}\label{eq:sigs}
+ \sum_{j=1}^k \operatorname{sign}(q_j)
+ \,\sigma_{r_j,|q_j|}(m_j x),\qquad m_j=r_{j+1}\cdots r_k ,
+\end{equation}
+where $\sigma_{r,b}$ denotes the signature of the positive torus knot $T(r,b)$ and $\sigma_{r,1}=0$.
+
+Write $c_l(r,b)$ for its Fourier coefficient at the positive integer $l$. By the torus formula \cite[Proposition~1.1]{bo}, for $b\ge2$ prime to $r$,
+\[
+ c_l(r,b)=-\frac{2}{\pi l}
+ \sum_{\substack{1\le a<r,\ 1\le d<b\\ a/r+d/b<1}}
+ \sin\big(2\pi l(a/r+d/b)\big).
+\]
+Indeed a number $s=a/r+d/b$ contributes $1-2\chi_{(s-1,s)}(x)$ on $0<x<1$ to the signature, and one pairs $s$ with $2-s$. Consequently
+\begin{align*}
+ |c_l(r,b)|&\le C rb/l,\\
+ c_1(r,b)/(rb)&\longrightarrow1/\pi^2\qquad (rb\to\infty,\ r,b\ge2),\\
+ c_l(r,b)/(rb)&\longrightarrow0\qquad (rb\to\infty,\ r\mid l,\ l\text{ fixed}).
+\end{align*}
+For the second limit, if both factors tend to infinity the normalized sine sum tends to $\int_0^1 s\sin(2\pi s)\,ds=-1/(2\pi)$. If $r$ is fixed and $b$ grows the limit of that sum at frequency $l$ is
+\[
+ \frac1r\sum_{a=1}^{r-1}
+ \frac{\cos(2\pi l a/r)-1}{2\pi l}.
+\]
+This gives the same limit at $l=1$ and zero when $r\mid l$. Interchange the two factors when necessary for the second limit. In the third, $r$ ranges over finitely many divisors of $l$.
+
+Suppose along a sequence of knots the largest relevant product $P=r_j|q_j|$ tends to infinity, choosing a maximizing stage $j$ in each. Take frequency $m_j$ of \eqref{eq:sigs} and divide by $P$. Earlier stages have no such coefficient, since their frequencies are multiples of $m_i>m_j$. The absolute value of the chosen contribution tends to $1/\pi^2$. A later stage $i=j+s$ uses frequency
+\[
+ l=m_j/m_i=r_{j+1}\cdots r_i\ge 2^s
+\]
+in its own torus signature. Its contribution divided by $P$ is bounded by $C2^{-s}$. For fixed $s>0$ it tends to zero. This follows from the first bound if $l\to\infty$, and from the third limit when $l$ stays fixed and $r_i|q_i|\to\infty$, since $r_i\mid l$. A bounded product contributes zero in the limit as well. These subsequence alternatives suffice, counting a missing stage as zero. Summable domination proves that all later contributions together tend to zero. This contradicts the bound $2h/P$ for the normalized coefficient of the final signature.
+\end{proof}
+
+\subsection*{Uniform control before many groups have formed}
+
+In the rest of the proof fix a desired small tolerance $\delta>0$. We record a uniform variant of Lemma~\ref{lem:regular}.
+
+\begin{lemma}\label{lem:uniform}
+Estimate \eqref{eq:regular} with $\delta$ in place of $\epsilon$ holds on the collar trimmed by a constant depending only on $\delta$, for all $d$ and $n$. For the groups given by Lemma~\ref{lem:cable} its character at each splitting has winding $(n/A_j)a_j$ for the corresponding coefficient $C_s$, and its order $d/\gcd(d,s)$ is exactly $r_j$.
+\end{lemma}
+
+\begin{proof}
+In the proof of Lemma~\ref{lem:regular}, the oscillation of the diameter-normalized centred entries $v_i$ on a circle is at most $\eta$, with $\eta$ arbitrarily small independently of $d$, by taking a sufficiently large fixed trimming. At the chosen point their diameter is one, and their largest modulus lies between $1/2$ and one. Relabel cyclically to put an entry of largest modulus first. Write $V_i=v_i/v_0$ there. The normalized centred entries at another point on the same circle obtained by shifting indices by $j$ are the cyclic shifts of the original entries times a common nonzero scalar. Since their oscillation is at most $\eta$, comparison of their diameters puts the modulus of that scalar within $2\eta$ of one. Comparing their zeroth entries and then all the others gives, uniformly,
+\[
+ \big||V_i|-1\big|=O(\eta),\qquad V_{i+j}=V_iV_j+O(\eta).
+\]
+These values are close to a character with error independent of $d$. Indeed let $b(i,j)=\log(V_iV_j/V_{i+j})$ in the small branch near zero. They are $O(\eta)$ and satisfy
+\[
+ b(i,j)+b(i+j,k)=b(j,k)+b(i,j+k)
+\]
+exactly, since the error modulo $2\pi i$ is small. Averaging over $k$ gives $b(i,j)=B_i+B_j-B_{i+j}$ with $B_i=d^{-1}\sum_k b(i,k)$. Then $V_i e^{-B_i}$ is a character of the cyclic group. It cannot be trivial by centring. Fourier projection to this character gives \eqref{eq:regular} with error $O(\eta)$, in the original labelling and at the original point. The unique largest coefficient again fixes the same index throughout the trimmed collar.
+
+Now take a parent in the topological decomposition and its $d$ entries in their cyclic order under return to this parent. The children are the residue classes modulo $r_j$. There exists a shift $l$ not divisible by $r_j$ for which $|\zeta_d^{sl}-1|\ge1/2$. If the generator already has this property use $l=1$. Otherwise take a power with distance at least $\sqrt{3}$ from one. The next power is still at distance greater than $1/2$, and one of the two exponents is not a multiple of $r_j$. For this pair \eqref{eq:regular} gives the winding of $C_s$ as the winding of their difference. By Lemma~\ref{lem:cable} it is $(n/A_j)a_j$. Since $d=(n/A_j)r_j$ and $a_j$ is prime to $r_j$, equivariance gives the asserted character order.
+\end{proof}
+
+\begin{lemma}\label{lem:pref}
+For every fixed $A_*$ there is a width threshold depending only on $A_*$ such that, if the collar has greater width, $q_j>0$ at every splitting with $A_{j-1}\le A_*$.
+\end{lemma}
+
+\begin{proof}
+Use $\delta=c(1+A_*)^{-10}$ in Lemma~\ref{lem:uniform} and take the same relative tolerance for Lemma~\ref{lem:harnack}. Up to and including the formation of the $A=A_{j-1}$ parents, every splitting has at most $A_*$ children. Inside a parent at the current splitting its entries lie in the annulus with radii $(1\pm\delta)b_\alpha$ about its centre, regardless of $r_j$. These are exactly the bounds needed in the proof of Proposition~\ref{prop:pos}. More explicitly, all separations between distinct parent centres use at most $A_*$ in place of $n$ in the regular polygon estimate. The product comparisons involve at most $A_*$ factors. Take $R_\beta=s_\beta/(8A_*)$ in the contour argument. The sums over entries of a single parent are divided by their number $d$ in the exponent, so all the error bounds there use only $A_*$ as well. This proves \eqref{eq:root} for this level. The winding calculation is unchanged with the actual $n$, since Lemma~\ref{lem:uniform} identifies the relevant integer. Positivity follows as before.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strong}]
+Put $B=\max(2,B(h))$ from Lemma~\ref{lem:sigs}, and choose $A_*>8(B+1)$. Use the width required in Lemma~\ref{lem:pref}. The exponents still give \eqref{eq:genus}, now allowing later signs. Dividing by $n$ gives
+\[
+ \frac{2h}{n}=\sum_{j=1}^k
+   \left(\frac1{A_{j-1}}-\frac1{A_j}\right)(q_j-1).
+\]
+We have $|q_j-1|\le B+1$ at all stages, including those with $|q_j|=1$. Terms with $A_{j-1}\le A_*$ are nonnegative and all others together have absolute value at most $(B+1)/A_*<1/8$. If $q_1\ge2$, the first term is at least $1/2$, so $n\le 16h/3$. Thus if $n>6h$ we must have $q_1=1$.
+
+In this case carry out the reduction of Section~4 using the uniform estimate in Lemma~\ref{lem:uniform}, say with $\delta<1/100$. The coefficient winding is $m=n/r_1$ and the reduction costs a constant amount of width independently of $n$. Repeating at most $1+\log_2 n$ times takes us to degree at most $6h$. At this bounded degree reserve the constant width required by Theorem~\ref{thm:collar} to reach $4h$. The total requirement has the asserted form.
+
+Finally, if \eqref{eq:better} fails, repeat the proof of Lemma~\ref{lem:gap} with $T=o(s^2/\log s)$ to get $D/\log s\to\infty$. Hence $L/(1+\log n)\to\infty$ and the improved reduction suffices to contradict \cite[Theorem~3.1]{proj}.
+\end{proof}
+
+\noindent The lower bound still permits extremely rapid growth and does not yield a nonembeddable surface. Its proof only uses the fixed genus of the compact core and the presence of the indicated annular projection.
+\begin{thebibliography}{9}
+\bibitem{proj} \emph{Bounded valence and the plane embedding problem for open Riemann surfaces}, companion working draft, 29 December 2026. Only the obstruction of Section~3 is used here. The argument for Theorem~\ref{thm:collar} uses no classification of knots or degenerations.
+\bibitem{jo} B.~J\"oricke, \href{https://arxiv.org/abs/1208.1405}{Braids, conformal module and entropy}, Theorem~1 and the discussion of Penner's estimate.
+\bibitem{gm} J.~Gonz\'alez-Meneses and B.~Wiest, \href{https://arxiv.org/abs/math/0305156}{On the structure of the centralizer of a braid}, Sections~2, 3 and~5.
+\bibitem{conway} A.~Conway, \href{https://arxiv.org/abs/1903.04477}{The Levine--Tristram signature: a survey}, Theorem~2.12.
+\bibitem{carter} D.~Carter, \href{https://arxiv.org/abs/2203.03217}{An elementary proof of the signature of satellite knots}, Theorem~1.
+\bibitem{bo} M.~Borodzik and K.~Oleszkiewicz, \href{https://arxiv.org/abs/1002.4500}{On the signatures of torus knots}, Proposition~1.1.
+\end{thebibliography}
+
+\noindent\small\emph{Research status.} These are proposed proofs with no claim of priority or independent verification. They do not settle the general embedding question.
+\end{document}

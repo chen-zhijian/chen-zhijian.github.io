@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Proper embeddings with accumulating complementary components}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Accumulating holes}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+
+
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Proper embeddings with accumulating\\[3pt] complementary components\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent We give an argument for countably many disjoint smooth closed discs removed from a compact Riemann surface, assuming a compact embedding after filling all but finitely many of them. It also allows a more general compact remainder, possibly uncountable, and interpolation on a closed discrete set. The point is that only \emph{isolated} discs need exposed points. We move any other boundary circles of a finite stage as whole compact loops. This is a research draft, without independent verification or a claim of priority.
+
+\section{Statement}
+
+Let $R$ be a compact connected Riemann surface and $\Omega=R\setminus E$ a connected domain, where $E$ is nonempty and compact. Write $B_r$ for the closed ball of radius $r$ in $\C^2$ centred at zero and allow the empty set as a protected set in place of a ball. A compact set in an open surface is called Runge if its complement has no relatively compact component. For a finite collection $I$ of disjoint smoothly bounded closed discs in $E$ put
+\[
+ M_I=R\setminus\bigcup_{D\in I}\mathring D .
+\]
+Throughout, a smooth closed disc is an embedded closed topological disc with smooth boundary. A compact embedding of $M_I$ means a $C^1$ embedding holomorphic in its interior.
+
+\begin{theorem}\label{thm:count}
+Suppose $E$ is a finite or countable union of pairwise disjoint smooth closed discs, and $M_{I_0}$ admits a compact embedding $f_0$ for some nonempty finite subcollection $I_0$. Then $\Omega$ embeds properly and holomorphically in $\C^2$.
+
+The proper embedding can approximate $f_0$ uniformly on any compact Runge $K\subset\Omega$. It can agree with $f_0$ to any prescribed finite orders on a finite subset $J\subset K$. At the same time one can prescribe
+\[
+ F(a_j)=b_j
+\]
+for any finite or closed discrete sequence of distinct points $a_j$ in $\Omega$ outside $K$ and any finite or closed discrete sequence of distinct points $b_j$ in $\C^2$ of the same length, provided $\{b_j\}\cap f_0(J)=\varnothing$.
+\end{theorem}
+
+For a torus the initial embedding always exists, using the cubic embedding with any chosen point inside a removed disc as the point at infinity. For the sphere one can use a planar coordinate with pole inside a disc. More generally the hypothesis holds whenever a punctured algebraic plane model embeds the complement of a finite set lying in the interiors of the initial discs.
+
+\heading{Relation to earlier work}
+For compact bordered surfaces we use the methods of Forstneri\v c and Wold \cite{fw09} and Alarc\'on and Forstneri\v c \cite{af}. For infinitely many holes our proof builds on the compact grouping and final shear of Forstneri\v c and Wold \cite[Sections~2--3]{fw13}. For the sphere the proper existence statement is already known \cite{fw13}. For arbitrary genus under the initial embedding hypothesis, \cite[Theorem~1.4]{af} gives an almost proper injective immersion with a hitting property. Almost proper means that the components over a compact set are compact. Here we need the whole preimage to be compact. The proof below keeps control over the full unprocessed part of $E$ at every step. It uses neither a size bound on the remaining discs nor the existence of accessible points on boundary components where other holes accumulate.
+
+\heading{A more general hypothesis}
+Call a compact connected set in $R$ cellular if it has a neighbourhood basis of open topological discs with closures smooth closed discs. This includes points and smooth closed discs. Assume
+\begin{enumerate}
+\item[(i)] Each component of $E$ is cellular.
+\item[(ii)] Every nonempty relatively open and closed union of components of $E$ contains a component that is a smooth closed disc isolated in $E$.
+\item[(iii)] For a nonempty finite family $I_0$ of smooth closed disc components of $E$, the surface $M_{I_0}$ has a compact embedding $f_0$.
+\end{enumerate}
+Here isolated means that the component is open in $E$, so there is a neighbourhood of the entire disc meeting no other component. The initial discs in (iii) can be nonisolated.
+
+\begin{theorem}\label{thm:general}
+Under \textup{(i)--(iii)} all the conclusions of Theorem~\ref{thm:count} hold.
+\end{theorem}
+
+In particular one may allow a Cantor set of point components if isolated smooth holes accumulate in every relatively clopen part of the complement containing such points. Neither theorem handles a complementary component which is an isolated point. The compact embedding in (iii) remains a substantial hypothesis in higher genus.
+
+\begin{proof}[Reduction of Theorem~\ref{thm:count} to Theorem~\ref{thm:general}]
+A compact connected metric space cannot be partitioned into countably many disjoint nonempty closed sets with more than one member, by Sierpi\'nski's theorem. Thus the given discs are precisely the components of $E$. The component space of a compact metric space is compact Hausdorff. Indeed the equivalence relation is closed, as also follows by passing to a Hausdorff limit of components, a continuum contained in one component. A nonempty clopen family of components gives a nonempty countable compact Hausdorff space. By Baire it has an isolated point. This gives (ii), and the other assumptions are immediate.
+\end{proof}
+
+\section{Separating groups of components on the source}\label{sec:top}
+
+We record the surface topology used in the proof. A family that is open and closed in $E$ will be called clopen, identifying a family with its union.
+
+\begin{lemma}\label{lem:group}
+Under \textup{(i)}, any compact union $E_1$ of components of $E$ admits, in any open neighbourhood $V$ of $E_1$, a cover by the interiors of finitely many pairwise disjoint smooth closed discs lying in $V$ with boundaries in $\Omega$. In particular the components of $E$ enclosed by these discs form a clopen family. The union of all components of $E$ which meet a given compact set is compact.
+\end{lemma}
+
+\begin{proof}
+The last assertion follows from the closed equivalence relation, or by taking a Hausdorff limit of a sequence of components meeting the compact set.
+
+Take an increasing smooth connected compact exhaustion $K_l$ of $\Omega$, with successive strict interior inclusions. The components of $R\setminus\mathring K_l$ are finitely many compact surfaces with boundary. For large $l$, each which meets $E_1$ is contained in one of a finite collection of open coordinate or topological discs with closures in $V$ and missing a fixed point of $\mathring K_1$. Choose this collection so that each entire component in $E_1$ lies in one of the discs. Such a finite choice is possible by cellularity and the closed equivalence relation, since the components contained in a given open set form an open family in the component space. If the asserted containment failed, pass to a Hausdorff limit of offending complementary surfaces. It is connected, is contained in $E$, and meets $E_1$. It lies in one of the chosen open discs, giving a contradiction.
+
+Each indicated complementary surface is itself a closed disc. Inside the containing topological disc it has genus zero. Any inner boundary would enclose a piece of $\mathring K_l$ separated by the complementary surface from the fixed point of $\mathring K_1$, contrary to connectedness. Its boundary is smooth and in $\Omega$. Taking these complementary surfaces gives the cover. The boundaries avoid $E$, so enclosed components are a clopen family.
+\end{proof}
+
+\begin{lemma}\label{lem:cuts}
+Take a connected smoothly bounded Runge compact domain $K\subset\Omega$. Each component $U$ of $R\setminus K$ meets $E$ and $U\cap\Omega$ is connected. Under \textup{(ii)} one can select a finite set $P$ of isolated smooth disc components including at least one in each $U$.
+
+Take $I\supset P$ any finite family of smooth disc components, $M=M_I$, and call the circles of $P$ active. Write $\Gamma_0$ for the remaining circles of $\partial M$, and
+\[
+ E_0=E\setminus\bigcup_{D\in I}D,\qquad
+ H_0=\Gamma_0\cup E_0 .
+\]
+Then $H_0$ is compact. Let $W$ be the interior of $M$ enlarged by short outer collars along all boundary circles. Each of
+\[
+ K,\qquad K\cup\Gamma_0,\qquad K\cup H_0
+\]
+is Runge in $W$. This remains true after adding finitely many points. In the last assertion one may also fill in finitely many pairwise disjoint smooth closed discs in $\mathring M\setminus K$ with boundaries in $\Omega$, disjoint from $\Gamma_0$.
+\end{lemma}
+
+\begin{proof}
+If $U$ missed $E$, it would be a relatively compact complementary component in $\Omega$. The set $E\cap U$ is clopen in $E$. Two given points of $U\cap\Omega$ can be joined in $U$ avoiding $E$, by enclosing $E\cap U$ in finitely many disjoint discs in $U$ missing the two points, using Lemma~\ref{lem:group}. A connected surface stays connected after removing finitely many disjoint closed interior discs. This proves the first statements, including the selection by (ii).
+
+Only the inactive circles can be limit points in $\partial M$ of $E_0$, giving compactness of $H_0$. In each $U$, the connected open set $U\cap\Omega$ has access through the full empty collar of a selected active circle to the corresponding outer end of $W$. Removing the extra filled discs leaves this set connected. To see it directly, group the remaining components of $E\cap U$ by Lemma~\ref{lem:group} away from the filled discs, avoiding any two points to be joined, and use the same finite-disc argument. This is possible since each added disc encloses a clopen family. Every point in the unremoved part of $\mathring M\setminus K$ can thus reach an outer end. For the cases where $E_0$ is not removed one may simply use the finite-disc argument with the members of $I$. Components on the collar sides of the removed circles already extend to the corresponding outer ends. Finite sets of points do not disconnect open surfaces. This proves the Runge assertions.
+\end{proof}
+
+\section{Moving compact loops as well as arcs}\label{sec:loops}
+
+We use two forms of automorphism approximation in $\C^2$. The first is Forstneri\v c and L{\o}w \cite[Theorem~2.1]{fl}, also used for arcs in \cite[Lemma~2.2]{af}. For a compact polynomially convex set $Y$, a smooth isotopy of disjoint compact smooth arcs and circles away from $Y$ can be approximated at the final time by automorphisms arbitrarily close to the identity on $Y$, provided that the union with $Y$ stays polynomially convex. We will have at least $C^4$ jointly in the curve parameter and time, as required for the theorem with $r=3$. The second is the usual holomorphic Anders\'en--Lempert theorem for an isotopy on a neighbourhood of a polynomially convex compact set with polynomially convex images \cite{stein}.
+
+\begin{lemma}\label{lem:loops}
+Let $Y\subset\C^2$ be polynomially convex and compact. Let $C$ be a finite disjoint union of smooth compact embedded arcs and smooth embedded circles in its complement. Suppose $Y\cup C$ is polynomially convex. Given $r>0$, there is an automorphism arbitrarily close to the identity on $Y$ sending $C$ outside $B_r$.
+\end{lemma}
+
+\begin{proof}
+First take a smooth isotopy $c_t$ of the parametrized curves in the complement of $Y$ with $c_0$ the initial curves and $c_1$ outside $B_{r+1}$. Here is one construction. A smooth proper strictly plurisubharmonic Morse function $\rho$ on $\C^2$ can be chosen with $\sup_Y\rho<\inf_C\rho$. Indeed, use a finite collection of separating polynomials of modulus less than one on $Y$, such that at each point of $C$ at least one has modulus greater than two. Sum squared moduli of their high powers, add a small positive multiple of the squared norm, and make a small generic real linear perturbation. The positive gradient flow, slowed down by a positive smooth factor so that it is complete, has stable manifolds of real dimension at most two since the Morse indices are at most two. A small simultaneous translation of the curves avoids the countably many stable manifolds, by transversality, and the translation isotopy stays above $\sup_Y\rho$. All these translated points then ascend past $\max_{B_{r+1}}\rho$ in finite time. Indeed a forward trajectory trapped in a compact sublevel has a connected limit set contained in the critical points and therefore converges to one of them. Compactness and monotonicity give a common time. Smooth time changes at the joins give the claimed isotopy.
+
+\heading{Keeping polynomial convexity}
+For arcs the union with any disjoint polynomially convex compact set is polynomially convex by Stolzenberg's theorem, for example \cite[Theorem~1.5]{is}. For circles we insert an algebraic arc. The relevant result of Izzo and Stout \cite[Corollary~1.4]{is} says in particular that a rectifiable simple closed curve meeting a polynomially convex compact set in just one point has polynomially convex union with it if an open subarc lies in a closed pure one-dimensional analytic variety and the entire curve does not. For a disjoint circle one first adjoins a single point of that circle to the compact set, using a point away from the subarc and from a witness off the variety. Adding one point preserves polynomial convexity.
+
+On each circle choose a local real parameter $s$ about $0$ and another point $b$ away from this interval. For an integer $l\ge 8$ form the polynomial
+\[
+ P_t(\zeta)=\sum_{j=0}^{l-1}
+ \frac{\partial_s^j c_t(0)}{j!}\zeta^j+v\zeta^l,\qquad v\in\C^2 .
+\]
+One fixed nonzero $v$ works for all $t$ so that $c_t(b)\notin P_t(\C)$. For $\zeta\ne0$ the forbidden vectors form the image of a smooth map from $[0,1]\times\C^*$ to $\C^2$, a set of measure zero. The case $\zeta=0$ is excluded by injectivity. Each $P_t$ is proper and nonconstant, so its image is a closed pure one-dimensional analytic variety.
+
+For $t>0$ replace $c_t(s)$ on this interval by
+\[
+ c_t(s)+\chi(s/(\delta t))\big(P_t(s)-c_t(s)\big)
+\]
+with $\chi$ smooth, one near zero and supported in $(-1,1)$. At $t=0$ use the original curve. The difference in parentheses is $s^l$ times a smooth function. For fixed $\delta>0$ each derivative of the change of total order $j\le4$ is $O(t^{l-j})$ as $t\to0$, so the result is $C^4$. The change is uniformly small in the spatial $C^1$ norm for small $\delta$. Thus all curves stay embedded and disjoint, they avoid $Y$ and the final curves miss $B_r$. At every positive time each circle has the stated subarc and the point $b$ is still off the corresponding variety.
+
+Adjoin the circles one at a time and then the arcs. This gives polynomial convexity for every $t>0$, and the time-zero case is a hypothesis. A neighbourhood of $Y$ is disjoint from the compact trace of the isotopy. Now apply \cite[Theorem~2.1]{fl}.
+\end{proof}
+
+\begin{lemma}\label{lem:discs}
+Let $Y$ be compact and polynomially convex and let $D_1,\ldots,D_h$ be pairwise disjoint holomorphically embedded closed discs in $\C^2\setminus Y$, each parametrized on a neighbourhood of the closed unit disc. Assume $Y\cup\bigcup D_i$ is polynomially convex. There is an automorphism arbitrarily close to the identity on $Y$ sending all $D_i$ outside $B_r$.
+\end{lemma}
+
+\begin{proof}
+First shrink each disc in its parametrization into a tiny disc around its centre, keeping $Y$ fixed. These are restrictions of holomorphic isotopies of embeddings on neighbourhoods, by using a transverse normal coordinate near each disc and shrinking that coordinate too. One can obtain the coordinate by choosing a transverse holomorphic vector field along a slightly larger parameter disc and taking short affine segments in that direction. The compact images stay polynomially convex. Indeed any smaller concentric closed parameter disc is polynomially convex by Runge approximation on the larger embedded disc and Oka--Weil on the original union. More explicitly, functions defined separately on the disjoint pieces and holomorphic near the full pieces can be approximated there by polynomials, so the hull cannot enlarge the smaller discs within the original union.
+
+Move the tiny discs by translations of their centres along disjoint smooth paths avoiding $Y$ and ending outside a slightly larger ball. Such paths exist since a polynomially convex compact set has connected complement. The translated discs can be chosen small enough to keep polynomial convexity throughout. At each collection of distinct centres outside $Y$, separate $Y$ and the individual points by a polynomial with values in pairwise disjoint small planar discs, using Oka--Weil on the union with the points. This still works in small neighbourhoods of the centres, and compactness of the paths gives a uniform size. Polynomial convexity then follows by approximating the separate characteristic functions using the separating polynomial. The entire isotopy, with smoothed time parameters, satisfies the holomorphic Anders\'en--Lempert theorem. This proves the assertion.
+\end{proof}
+
+\section{A compact set to be kept under control}\label{sec:hull}
+
+We use the following standard observation to obtain polynomial convexity before exposing curves to infinity. We give the details because the uncut boundary circles can be essential in the surface.
+
+\begin{lemma}\label{lem:hull}
+Let $H:W\to\C^2$ be a proper holomorphic embedding of an open Riemann surface, $L$ a polynomially convex compact set and $C\subset W$ a Runge compact set containing $H^{-1}(L)$. Then $L\cup H(C)$ is polynomially convex.
+\end{lemma}
+
+\begin{proof}
+Write $Z=H(W)$. The hull is contained in $L\cup Z$. Indeed for a point outside both sets multiply an entire function vanishing on $Z$ and nonzero at the point by high powers of a polynomial separating the point from $L$. Entire functions are enough to test a polynomial hull. The entire function exists by the ideal sheaf theorem for the closed complex submanifold $Z$.
+
+If a point of $Z\setminus H(C)$ lay in the hull, a holomorphic function on $W$ small on $C$ and large at its preimage could be extended from $Z$ to an entire function $u$. Normalize so that $|u|<1$ on $H(C)$ and $|u|>2$ at the point. The compact part of the hull in $Z$ where $|u|\ge1$ is disjoint from $L\cup H(C)$, since $Z\cap L\subset H(C)$. It is the closure, up to points with $|u|=1$, of a relatively open piece of the hull with relative boundary in $|u|=1$. Rossi's local maximum modulus principle on the hull rules out the indicated value. Equivalently take the relatively open set in the hull outside $L$ with $|u|>1$. Its closure stays away from $L$ by the same argument.
+\end{proof}
+
+\heading{Obtaining such an $H$}
+Suppose $h$ embeds a neighbourhood of $M$ and $h(M\setminus\mathring K)$ misses a fixed closed ball $L$ or $L$ is empty. We may approximate $h$ as closely as desired in $C^1(M)$ by a proper embedding $H$ on a slightly larger open bordered surface $W$ as in Lemma~\ref{lem:cuts}, with $H^{-1}(L)\subset\mathring K$. Here $K$ is Runge in $W$. For clarity, use two short successive collar enlargements $M\subset\mathring M'\subset M'\subset W$ with $h$ defined past $\overline W$ and still avoiding $L$ off $\mathring K$. Apply the boundary displacement lemma \cite[Lemma~1.1]{af} on $\overline W$, approximating on $M'$ and protecting $L$, to move $\partial W$ outside a ball containing $L$. Continue on $\overline W$, approximating on successive compact cores including $M'$ and the preimage of the last ball, protecting that ball and moving the boundary beyond the next ball. The compact cores can be chosen by deleting successively shorter boundary collars, hence are Runge. Summably small errors give an embedding by stability on every fixed core, proper by avoidance on the outer collars. On $M'$ the initial margin for avoidance off $\mathring K$ and Cauchy estimates give the assertion. A compact $C^1$ embedding holomorphic in the interior can first be approximated in $C^1$ by an embedding on a neighbourhood, by standard bordered-surface approximation \cite{af,fw09}.
+
+\heading{Rational shears on bounded projections}
+Write $(z,w)$ for the coordinates. For
+\[
+ S(z,w)=\left(z+\sum_j\frac{\epsilon_j}{w-\lambda_j},\,w\right)
+\]
+and a polynomially convex compact set $T$ with $|w|<\min_j|\lambda_j|$ throughout, $S(T)$ is polynomially convex. In fact a point of its hull has $|w|\le\max_T|w|$. Since the inverse shear is a limit of polynomial maps on compact subsets of that cylinder by geometric series, its inverse image belongs to $T$. This proves the assertion.
+
+\section{Displacing all the remaining components}\label{sec:step}
+
+We use the notation of Lemma~\ref{lem:cuts}. Thus $\Omega\subset\mathring M$, every active boundary circle has a collar free of other holes, and $H_0$ is compact. We allow finite sets of points to be protected along with $K$.
+
+\begin{lemma}\label{lem:step}
+Let $f$ be a compact embedding of $M$ with $f(M\setminus\mathring K)$ disjoint from a closed ball $L$ or $L=\varnothing$. Let $T\subset\Omega\setminus K$ be finite. Let $A\subset\Omega\setminus(K\cup T)$ be closed and discrete in $\Omega$. For any $r>0$ there is a compact embedding $F$ holomorphic on a neighbourhood of $M$ such that
+\begin{align*}
+ F(M\setminus\mathring K)\cap L&=\varnothing,\\
+ F(\partial M\cup E_0\cup A)\cap B_r&=\varnothing .
+\end{align*}
+The map can approximate $f$ arbitrarily closely near $K\cup T$ and agree with it to prescribed finite orders at $T$ and at finitely many points of $\mathring K$.
+\end{lemma}
+
+\begin{proof}
+Enlarge a nonempty $L$ to a slightly larger closed concentric ball $L^+$ while retaining avoidance. For empty $L$ take $L^+=\varnothing$. There will be strict margins throughout. Increase $r$ by a positive amount at the start to allow small final changes. We describe first the construction up to arbitrarily close approximation at the interpolation points.
+
+\heading{Expose only the active circles}
+Choose a point $p_j$ on each active circle. Use the boundary exposure construction of \cite[Theorem~4.2]{fw09}, as detailed in \cite[Section~2, Step~2]{af}, on these circles alone. This gives a smooth compact embedding $h$ as close as desired to $f$ on $K\cup T$ and on $H_0$, still avoiding $L^+$ off $\mathring K$, such that $w\circ h$ takes its value at $p_j$ just once on $M$ and has nonzero derivative there. Arrange
+\begin{equation}\label{eq:high}
+ \min_j |w(h(p_j))|>
+ 1+\max\{|w(x)|:x\in L^+\cup h(K\cup T\cup H_0)\}.
+\end{equation}
+Indeed the small neighbourhoods where control is lost in the exposing argument are disjoint from $K\cup T\cup H_0$. Attach a separate arc at each $p_j$ with image outside $L^+$ ending at a point with second coordinate of large modulus, with the resulting vertical levels meeting the extended image just at these endpoints. The Mergelyan approximation on the surface with arcs and the conformal maps carrying $p_j$ to the tips give the assertion. The compact margin away from the attaching arcs and the choice of arcs outside $L^+$ ensure avoidance on the new part. No arc is needed on an inactive circle.
+
+Replace $h$ by a proper embedding $H$ on $W$ as in Section~\ref{sec:hull}, close in $C^1(M)$. This preserves the strict inequality, exposure at the same parameters with the new projected values, and avoidance of $L^+$ on $W\setminus\mathring K$. Stability of exposure follows from local univalence on small boundary charts and compact separation from the rest of $M$. Set $\lambda_j=w(H(p_j))$ and apply the rational shear $S$ in Section~\ref{sec:hull} with sufficiently small nonzero residues. For
+\[
+ G=S\circ H\quad\hbox{on }M\setminus\{p_j\},
+ \qquad Y=S\big(L^+\cup H(K\cup T)\big),
+\]
+we have $L\subset\mathring Y$ if $L$ is nonempty and $G(M\setminus(\mathring K\cup\{p_j\}))$ misses a fixed slightly larger ball than $L$. In fact the inverse shear tends to the identity on that ball, whose inverse image is contained in $L^+$. Also $G$ is arbitrarily close to $f$ near $K\cup T$.
+
+Write
+\[
+ \Gamma=G\bigg(\bigcup_{D\in P}\partial D\setminus\{p_j\}\bigg),
+ \qquad C_0=G(\Gamma_0),\qquad H_1=G(H_0).
+\]
+By Lemmas~\ref{lem:cuts} and \ref{lem:hull} and \eqref{eq:high}, all three compact sets
+\begin{equation}\label{eq:sets}
+ Y,\qquad Y\cup C_0,\qquad Y\cup H_1
+\end{equation}
+are polynomially convex. The last remains so upon adjoining the images under $G$ of disjoint filled discs as in Lemma~\ref{lem:cuts} provided they avoid $T$ and lie in a sufficiently small neighbourhood of $H_0$. This follows by the same argument since the strict projection inequality persists on such a neighbourhood.
+
+\heading{Projection of the unbounded curves}
+The set $\Gamma$ is a disjoint union of properly embedded real lines. Near each end the first coordinate has the form $a/t+O(1)$ in a real boundary parameter $t$ vanishing at $p_j$, with derivative $-a/t^2+O(1)$ and $a\ne0$. The second coordinate stays bounded. Choose the phases of the residues so that the $2|P|$ asymptotic rays are distinct. With a projection $\pi=z+\eta w$ for arbitrarily small $\eta\in\C$, the tails outside a large projected disc are still disjoint graphs over simple projected arcs of strictly increasing modulus. Choose $\eta$ so that the projections of the countable set $G(A)$ are distinct and avoid $\pi(\Gamma)$. For pairs in the countable set this excludes at most countably many slopes. For an individual point and a curve the excluded slopes are contained in a countable union of images of smooth real one-dimensional parameter intervals, since the points are disjoint and we can solve for the slope wherever the second coordinates differ. Thus they have planar measure zero.
+
+Use coordinates $(\pi,w)$ for shearing in the remainder of the proof. Norms and target balls continue to refer to the original coordinates. Choose $s$ so large that $\pi(Y\cup H_1)$ lies strictly inside $|z|<s$, the projection of $\Gamma$ outside $|z|\le s$ has the described form, and no projected point of $G(A)$ has modulus $s$. In particular
+\[
+ C_1=\Gamma\cap\{|\pi|\le s\}
+\]
+is a disjoint union of finitely many compact smooth arcs. The set of points of $G(A)$ with $|\pi|\le s$ can accumulate only on $H_1\cup C_1$. This follows by compactness of $M$ and the poles at the $p_j$. The analogous statement holds for any larger projected disc.
+
+\heading{Moving the compact curves}
+The sets $Y\cup C_0\cup C_1$ and $Y\cup H_1\cup C_1$ are polynomially convex by \eqref{eq:sets} and the disjoint-arc theorem. Lemma~\ref{lem:loops} supplies an automorphism $\sigma_1$ close to the identity on $Y$ which sends $C_0\cup C_1$ outside $B_r$.
+
+\heading{Moving the remaining compact family}
+The points of $E_0$ whose images under $\sigma_1G$ meet $B_r$ form a compact subset of $\mathring M$ since the inactive circles have already been moved and the active circles are isolated. The union $E_1$ of components of $E$ meeting this compact set is compact by Lemma~\ref{lem:group}. It is disjoint from $\partial M$, $K$ and $T$. Enclose $E_1$ in finitely many disjoint closed discs $Q_\mu$ in $\mathring M\setminus(K\cup T)$ as in Lemma~\ref{lem:group}, near enough to $H_0$ to retain \eqref{eq:high}. We may assume that they are parametrized biholomorphically on neighbourhoods of the closed unit disc. Indeed, inside each preliminary disc take a sufficiently large concentric subdisc in a Riemann parametrization of the interior. Retain all the enclosed components by compactness and keep the new boundaries in $\Omega$.
+
+Put $Q=\bigcup_\mu Q_\mu$ and
+\[
+ Y_1=Y\cup G(H_0\setminus Q)\cup C_1 .
+\]
+Both $Y_1\cup G(Q)$ and $Y_1$ are polynomially convex. For the former use the filled-disc assertion following \eqref{eq:sets} and then adjoin the disjoint arcs. The latter is a clopen piece of the former, and clopen pieces of a polynomially convex compact set are polynomially convex by Oka--Weil applied to locally constant functions. The same assertions hold after applying $\sigma_1$, since automorphisms preserve polynomial convexity. Apply Lemma~\ref{lem:discs} to move $\sigma_1G(Q)$ outside $B_r$ by an automorphism $\sigma_2$ arbitrarily close to the identity on $\sigma_1(Y_1)$. Consequently $\sigma_2\sigma_1$ sends $H_1\cup C_1$ outside $B_r$ while approximating the identity on $Y$.
+
+\heading{Unassigned discrete points in the compact part}
+Among the points $x\in G(A)$ with $|\pi(x)|\le s$, only finitely many have images under $\sigma_2\sigma_1$ in $B_r$, since the accumulation set has been moved outside. Move those finitely many images outside $B_r$ by one more automorphism close to the identity on the image of $Y\cup H_1\cup C_1$ together with all the other points of this truncated list. This uses standard finite point interpolation off a polynomially convex compact set \cite{stein}. The compact set of approximation here is polynomially convex. Indeed adjoining countably many points with all their limit points on a polynomially convex compact set preserves polynomial convexity. To check this, separate a point outside the union from the original compact set by a polynomial and perturb the polynomial by a small linear form to distinguish that point also from all the added points. Outside a closed planar disc containing the original projected compact set but missing the test value, the added values form a discrete set. The test value is in the unbounded component of the complement of the combined projection and is separated by a planar polynomial.
+
+Write $\phi$ for the composition of the three automorphisms. It is arbitrarily close to the identity on $Y$, and
+\begin{equation}\label{eq:phi}
+ \phi\big(H_1\cup C_1\cup (G(A)\cap\{|\pi|\le s\})\big)\cap B_r=\varnothing .
+\end{equation}
+
+\heading{The tails}
+We include the last shear argument of \cite[Lemma~2.2]{af} to specify where isolation is used. Put $Z=\phi^{-1}(B_r)$, a polynomially convex compact set. Take $s'>s$ so that $|\pi|<s'$ on $Z$. On the disc $|\xi|\le s$ prescribe $u(\xi)=0$. Continue $u$ continuously along the disjoint projected tails of $\Gamma$ up to $|\xi|=s'$ so that
+\[
+  (\xi,w(\xi)+u(\xi))\notin Z
+\]
+in coordinates $(\pi,w)$ along those tails. At their starting points this follows from \eqref{eq:phi}. Such a continuation exists since the complement of each compact fibre $Z_\xi$ in the complex line is path connected. Indeed that fibre is polynomially convex by restriction of separating polynomials. A choice at one parameter works over a small interval by openness. Take a finite chain of such intervals, joining choices in a common fibre on the overlaps by compact paths avoiding that fibre. Each such path still avoids the varying fibres in a small interval there, so it can be traversed continuously within the overlap.
+
+Consider the projected points of $G(A)$ in $s<|\xi|\le s'$. They are distinct, off the tails, and can cluster only on the projected tails, including their starting points. This uses $|\pi|<s$ on $H_1$. Extend $u$ continuously to the projected points, for instance by a continuous planar extension of the data already given. Only finitely many of the corresponding shifted points can lie in $Z$ since otherwise there would be a limiting shifted point of a tail in $Z$. Change the values at these finitely many isolated arguments to avoid $Z$ as well.
+
+The union of the closed disc, the projected tail arcs and these points is compact with connected complement. The arcs attach at single points and run outwards separately. Removing a countable set from their open connected planar complement leaves it path connected, as is seen by perturbing polygonal paths. Thus Mergelyan's theorem gives a polynomial approximating $u$ there, since the function is zero on the disc and the additions have empty interior. Let $\psi$ be the shear adding this polynomial in $\pi$ to $w$. By compactness we can arrange
+\[
+ (\phi\circ\psi)\big(H_1\cup\Gamma\cup G(A)\big)\cap B_r=\varnothing
+\]
+and keep $\phi\circ\psi$ arbitrarily close to the identity on $Y$. Indeed \eqref{eq:phi} persists on the compact part, the shifted tails in the truncated annulus have a positive margin including the discrete data and their limits, and outside $|\pi|\le s'$ the projection already excludes $Z$. In this argument \emph{no projection condition on $H_1$ beyond boundedness} is needed. Isolating the exposed points has made it possible to include all the remaining complementary components in this compact part.
+
+\heading{Return to a compact embedding}
+The map $\phi\circ\psi\circ G$ is close to $f$ near $K\cup T$ and still avoids $L$ off $\mathring K$ in its domain. For the latter assertion the inverse image of $L$ under $\phi\circ\psi$ lies in any prescribed slightly larger ball inside $Y$ if the approximation on $Y$ is sufficiently close, by the degree of the identity on that ball. The same reasoning allows a small margin in the conclusion.
+
+Each $\lambda_j$ is a boundary value of the projected surface, with a smooth simple local boundary and no other preimage. Hence points outside $w(H(M))$ tend to $\lambda_j$. Move the poles of $S$ to such points, keeping the other data fixed. This gives embeddings holomorphic across $M$. On the compact $M$ the resulting maps converge uniformly in the one-point compactification of $\C^2$ to the preceding map with value infinity at the $p_j$. Near $p_j$ the corresponding fraction tends to infinity whenever both the source point and the shifted pole approach their indicated limits, and all other terms stay bounded there. The automorphism $\phi\circ\psi$ extends continuously fixing infinity. All the displacement assertions thus persist, since the closure of $\partial M\cup E_0\cup A$ is contained in that same set and the chosen inequalities have strict margins. Near the protected compact set we have ordinary uniform convergence.
+
+\heading{Finite jets}
+Approximation may be taken on small compact neighbourhoods of the designated parameters within $\mathring K$ and at $T$ (at $T$ use small discs in place of the isolated protected points). To see the latter explicitly, enlarge $K$ in the Runge assertions of Section~\ref{sec:top} by finitely many disjoint small closed discs about $T$ missing all other data. Removing them does not disconnect the open parts used in the proof. Keep the original $K$ in the avoidance condition. This change gives as much jet accuracy as desired by Cauchy's estimate.
+
+Use one last ambient automorphism near the identity to correct the jets exactly. A jet of an embedded parametrized curve close to a fixed such jet can be moved to it by a near-identity ambient jet, by adjoining a fixed transverse variable. Finite jets near those of the identity are realized by automorphisms tending to the identity on any fixed ball as the jet changes tend to zero, as used in \cite[proof of Lemma~2.2]{af}. One may also see this by using the finite-dimensional action on the joint jet space. Polynomial vector fields realize arbitrary infinitesimal jets by interpolation. By the algebraic density property of $\C^2$ they are Lie combinations of complete fields. At the identity jets the span of infinitesimal actions of complete fields therefore fills the tangent space, since their pushforwards by complete flows are complete and derivatives of those pushforwards give brackets in the same finite-dimensional span. Use finitely many such flows and the submersion theorem, also for nearby initial jets. The correction and its inverse can be made small on a ball containing the protected images and all balls in the avoidance statements. This suffices for both approximation and displacement, independently of how far other parts of the embedded surface lie. This proves the lemma.
+\end{proof}
+
+\section{Passage to a proper embedding}\label{sec:limit}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+First enlarge the given compact approximation set to a connected smooth compact Runge domain $K_0\subset\Omega$ containing it in its interior, missing the interpolation sequence $\{a_j\}$. We recall how to do this. A Runge compact set has arbitrarily small smooth Runge neighbourhoods, by holomorphic convexity and a strictly subharmonic exhaustion, or by filling holes in successively smaller smooth neighbourhoods. For the latter argument, a sequence of filled holes reaching a fixed distance away inside a fixed larger Runge compact would have limit points outside the original compact set that cannot be joined to the outside of the larger compact in its complement. Connect the finitely many pieces of a small smooth Runge neighbourhood by thin bands along a tree of arcs avoiding the discrete set. Each band joins different components of the neighbourhood and does not create a relatively compact complementary component, since its two ends are on distinct boundary circles of the complementary surface. This gives $K_0$. For empty initial data start with a small closed coordinate disc avoiding the sequence.
+
+Write $f_0$ also for a sufficiently close compact embedding on a neighbourhood of the initial $M_{I_0}$, retaining the required jets. Approximation in $C^1$ with those jets follows by small finite holomorphic interpolation corrections. We may ensure that its image misses all future targets $b_j$. In general, a compact embedded surface can be perturbed arbitrarily little off a finite set of fixed jets so as to miss a given countable set disjoint from the fixed images. On a neighbourhood of the compact surface take holomorphic perturbations vanishing to the required orders at the fixed points. The evaluation maps are submersive elsewhere by finite interpolation, and transversality avoids any one target by the dimension count $2<4$ in real dimensions, including at the boundary. Apply Baire to the countable list in the space of holomorphic pairs with the prescribed jets. Such changes can be made inside any finite list of strict stability margins.
+
+Fix a compact exhaustion $D_n$ of $\Omega$ and radii $r_n\to\infty$. At stage $n\ge1$ we will have a compact embedding $f_n$ of $M_{I_n}$, holomorphic across it, and a smoothly bounded connected Runge compact domain $K_n\subset\Omega$ containing $K_{n-1}\cup D_n$ in its interior. They satisfy
+\begin{enumerate}
+\item The families $I_n$ increase. The domain $K_n$ contains the already assigned $a_j$ in its interior and misses the later ones.
+\item The assigned images and prescribed jets are correct. The map $f_n$ misses all unassigned targets and is as close to $f_{n-1}$ on $K_{n-1}$ as required by the induction.
+\item $f_n(M_{I_n}\setminus\mathring K_n)$ misses $B_{r_n}$. Also
+\begin{equation}\label{eq:shell}
+ f_n(M_{I_n}\setminus\mathring K_{n-1})\cap L_n=\varnothing
+\end{equation}
+for protected balls $L_n$ tending to the whole plane, specified below. Initially some $L_n$ can be empty.
+\end{enumerate}
+
+\heading{Enlarging before displacement}
+Take $K=K_{n-1}$. Choose a smooth connected Runge compact domain $K'$ in $\Omega$ containing $K\cup D_n$ in its interior with no interpolation points on its boundary. Let $J_n$ be the finite set of indices of \emph{all} newly encountered source points in $K'$. For $n\ge2$ take
+\[
+ q_n=\min\left(\{r_{n-1}\}\cup\{|b_j|/2:j\in J_n\}\right)
+\]
+and $L_n=B_{q_n}$ if $q_n>0$. For $n=1$ or $q_n=0$ take $L_n=\varnothing$. These sets eventually contain any given ball because the finite batches $J_n$ are disjoint and the target sequence is closed discrete. Select active discs by Lemma~\ref{lem:cuts} for $K'$ and for $K$, taking the union of both selections. Enlarge $I_{n-1}$ to $I_n$ by these discs. Restrict $f_{n-1}$ to $M=M_{I_n}$.
+
+\heading{Making the next interpolations}
+Arrange the new values while retaining the previous jets and approximation on $K$ and avoiding $L_n$ off $\mathring K$. To do so, enlarge a nonempty $L_n$ a little to $L^+$, still missing all the new targets and the old image off $\mathring K$. Approximate the embedding on $M$ by a proper one $H$ as in Section~\ref{sec:hull}, close enough to keep all $b_j$, $j\in J_n$, off $H(K)$ and with $H^{-1}(L^+)\subset\mathring K$. The set $L^+\cup H(K)$ is polynomially convex by Lemma~\ref{lem:hull}. It misses both the $H(a_j)$ and the $b_j$ for the new batch. Finite point interpolation by automorphisms outside polynomially convex compacta sends the former ordered list to the latter while approximating the identity on this compact set. Hence the new map avoids $L_n$ off $\mathring K$, with a margin, by inverse control there. Correct the old jets and old assigned values if needed while fixing the new targets by the finite jet argument of Lemma~\ref{lem:step}. For $L_n$ empty the same argument uses $L^+=\varnothing$. If the new batch is empty simply retain the old map.
+
+\heading{Displacement and the next core}
+Apply Lemma~\ref{lem:step} with protected domain $K'$, ball $L_n$, $T=\varnothing$ and $A$ the unassigned source sequence, protecting all assigned values and jets. Require displacement beyond a radius \emph{larger} than $r_n$ and the norm of the current map on $K'$, with room to spare. Approximate closely enough on $K'$ that \eqref{eq:shell} holds also on $K'\setminus\mathring K$. By the perturbation at the start of this proof we can miss all future targets as well, retaining the finitely many assigned jets and the displacement conditions. This gives $f_n$.
+
+Use an intermediate regular level of $\|f_n\|^2$ on $M$, containing $K'$ and $f_n^{-1}(B_{r_n})$ in its strict sublevel while excluding the displaced sets $\partial M\cup E_0\cup A$. The closed sublevel is compact in $\Omega$ and Runge there by the maximum principle for the strictly subharmonic squared norm. Join its finitely many components by thin bands avoiding $A$ as for $K_0$ and smooth the boundary. This gives $K_n$ with the required properties. In particular the exhaustion is forced by the inclusion of $D_n$ in $K'$ before the displacement. Merely enlarging a core to contain the next ball preimage would not give this guarantee.
+
+\heading{Taking the limit}
+The successive errors on $K_{n-1}$ may be chosen arbitrarily small. Choose a summable sequence of upper bounds, with each new one also small enough that the accumulated tail on each earlier core preserves embedding on the preceding core. For example, after step $i$ choose $\delta_i>0$ so that a uniform change of size less than $\delta_i$ on $K_i$ preserves embedding on $K_{i-1}$ for holomorphic maps, by Cauchy estimates and stability. At step $n>i$ impose the additional bound $2^{-(n-i+1)}\delta_i$ for all $i<n$. Keep the total error below the requested approximation tolerance, allowing for the initial perturbation. The limit is holomorphic, is injective and immersive on all cores and has the prescribed jets and values.
+
+For $x\in K_n\setminus\mathring K_{n-1}$ the value $f_n(x)$ misses $L_n$ and the total later change is bounded by a common constant. Since $L_n$ eventually contains every fixed ball, the limit is proper. A proper injective immersion is an embedding. This finishes the proof.
+\end{proof}
+
+\section{Scope of the argument}
+
+The role of the isolated discs is local. They provide neighbourhoods of the exposed points entirely free of other complementary components. The unbounded shear then treats only curves and a discrete list of interpolation points. In particular the number, diameter and boundary regularity of the unprocessed components in the compact part have no direct role in that shear. Keeping whole loops in the compact part requires the active circle in each complementary region of the protected domain. Without it, adding an inactive loop to the protected domain may enclose a relatively compact hole, invalidating the polynomial convexity used here.
+
+For example, on a compact torus choose a Cantor set $C$ in a coordinate disc. Take a sequence of pairwise disjoint smooth closed discs in its complement, diameters tending to zero, locally finite away from $C$, with every point of $C$ a limit of the discs. Such a sequence can be chosen in finite batches near successively finer finite nets of $C$. Their union with $C$ is compact, its components are the isolated discs and the individual points of $C$, and its complement is connected by the same finite grouping argument, or by joining points away from $C$ and detouring around finitely many discs. Theorem~\ref{thm:general} applies, with the prescribed complex structure. Deleting just the Cantor set would give a different problem.
+
+The initial compact embedding has not been obtained for every bordered surface. For isolated punctures a neighbourhood of the end in the original compactification offers no boundary circle to which the exposure argument can be applied. These are two distinct limitations for the unrestricted question.
+
+\begin{thebibliography}{9}\small
+\bibitem{af} A. Alarc\'on and F. Forstneri\v c, \emph{Embedded complex curves in the affine plane}, Ann. Mat. Pura Appl. (2024), \href{https://arxiv.org/abs/2301.10304}{arXiv:2301.10304}.
+\bibitem{fw09} F. Forstneri\v c and E. F. Wold, \emph{Bordered Riemann surfaces in $\C^2$}, J. Math. Pures Appl. 91 (2009), 100--114, \href{https://arxiv.org/abs/0708.2887}{arXiv:0708.2887}.
+\bibitem{fw13} F. Forstneri\v c and E. F. Wold, \emph{Embeddings of infinitely connected planar domains into $\C^2$}, Anal. PDE 6 (2013), 499--514, \href{https://arxiv.org/abs/1110.5354}{arXiv:1110.5354}.
+\bibitem{fl} F. Forstneri\v c and E. L{\o}w, \emph{Global holomorphic equivalence of smooth submanifolds in $\C^n$}, Indiana Univ. Math. J. 46 (1997), \href{https://users.fmf.uni-lj.si/forstneric/papers/1997IndianaUniv.Math.J.pdf}{Theorem~2.1}.
+\bibitem{is} A. J. Izzo and E. L. Stout, \emph{Polynomially convex arcs in polynomially convex simple closed curves}, \href{https://arxiv.org/abs/2103.17214}{arXiv:2103.17214}, Theorems~1.3, 1.5 and Corollary~1.4.
+\bibitem{stein} F. Forstneri\v c, \emph{Stein Manifolds and Holomorphic Mappings}, second edition, Springer, 2017, especially Chapter~4.
+\end{thebibliography}
+\end{document}

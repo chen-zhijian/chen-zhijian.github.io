@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Which pointed compact surfaces occur in chains of covers?}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Classification of chains}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Which pointed compact surfaces occur\\[3pt] in chains of covers?\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent We give a classification for the covering construction, including at the exceptional punctures in \cite{reg}. The length of a chain over a compact piece may grow without bound and its intermediate surfaces can all vary. A finite chain on the \emph{entire} punctured curve is forced. For maps with second coordinates we give a bounded-valence consequence.
+
+\section{Statement}\label{sec:statement}
+
+Let $R$ be compact connected of genus $g\ge1$, let $p\in R$ and write $X=R\setminus\{p\}$. Let $X_j$ be the open complements of decreasing closed coordinate discs about $p$, exhausting $X$. Intermediate surfaces in chains are connected noncompact Riemann surfaces. Maps go from the top of a chain down towards a planar domain.
+
+Always allow holomorphic embeddings as steps. In addition, choose any combination of the following types and keep the choice fixed.
+\begin{enumerate}
+ \item Regular branched covers. These are quotient maps by properly discontinuous groups of holomorphic automorphisms, stabilizers allowed. One may impose a fixed upper bound on the order of the group.
+ \item Unbranched covering maps, possibly nonregular. One may impose a fixed upper bound on the degree.
+ \item Nonconstant holomorphic maps of valence at most a fixed positive integer $D$. They need not be proper.
+\end{enumerate}
+
+\begin{theorem}\label{thm:main}
+The following are equivalent.
+\begin{enumerate}
+ \item For arbitrarily large $j$ there is a finite chain of allowed steps from $X_j$ to a planar domain.
+ \item There is a sequence of pointed compact connected surfaces
+ \[
+ (R,p)=(B_0,b_0)\longrightarrow (B_1,b_1)
+ \longrightarrow\cdots\longrightarrow (B_s,b_s)=(\PP^1,\infty)
+ \]
+ of strictly decreasing genera. Every arrow is a finite holomorphic map of degree at least two for which the marked point is the only point above the next marked point. On deleting the marked points, every arrow has an allowed type with the specified degree bounds.
+\end{enumerate}
+\end{theorem}
+
+In particular $s\le g$. If only regular covers are used, every arrow in condition 2 is the quotient by a cyclic group fixing the marked point. For chains of double covers the test simply asks for successive holomorphic involutions fixing the current marked point and giving a sphere after taking quotients. The involutions are required on the compact surfaces themselves.
+
+\begin{example}
+For genus two, an exhaustion by domains in iterated double covers of planar surfaces exists exactly when the point is Weierstrass or is fixed by an involution with elliptic quotient. Indeed the only possibilities for a quotient by an involution are genus zero or one. The hyperelliptic involution fixes precisely the Weierstrass points, and an elliptic curve has an involution fixing any specified point and with quotient the sphere. In particular, this applies to a non-Weierstrass fixed point of $(x,y)\mapsto(-x,y)$ on the smooth completion of
+\[
+  y^2=(x^2-1)(x^2-2)(x^2-3).
+\]
+A double cover lifts into a trivial line bundle over its open base. This gives embeddings of every compact piece by successively shrinking normal coordinates. It leaves open properness on the full punctured surface.
+\end{example}
+
+\begin{theorem}\label{thm:lift}
+Suppose that for arbitrarily large $j$ there are chains from $X_j$ to a planar domain using embeddings and nonconstant holomorphic maps $q:Z\to Y$ of valence at most $D$ which lift, meaning that some holomorphic $v$ makes $(q,v):Z\to Y\times\C$ an injective immersion. Then every compact piece of $X$ has a plane embedding with a nonconstant coordinate of valence at most $D(2g-1)$ on that piece. One may also allow unbounded valence at steps preceding the first one where the image of the source fundamental group becomes cyclic, provided these maps still lift.
+\end{theorem}
+
+\noindent Thus allowing arbitrarily long chains of bounded-degree lifts on compact pieces does not enlarge the class obtained with some uniform finite-valence bound on a single plane coordinate, when the bound is allowed to change. The converse implication with some bound is immediate by taking a single step. Theorem~\ref{thm:main} itself records maps, without assuming or asserting that a general bounded-degree map lifts. The results here are working proofs, with no claim of priority or independent verification.
+
+\section{A limit at any noncyclic stage}\label{sec:limit}
+
+Fix free generators of $\Pi=\pi_1(X)$, using a common base point in $X_1$ and identifying $\pi_1(X_j)=\Pi$. Consider any sequence of holomorphic maps
+\[
+ a_j:X_j\longrightarrow Y_j
+\]
+with noncyclic image of $\Pi$. We describe a subsequential limit, also valid along any subsequence of domains tending to $X$.
+
+\heading{Lifted convergence}
+Use the uniformizations and lifts of \cite[Sections~3--4]{reg}. In detail, write $P:\D\to X$, $P_j:\D\to Y_j$ for universal covers based at zero, so $P_j(0)=a_j(P(0))$. The target covers exist with source $\D$ by noncyclicity. With $\Pi$ acting as deck group on the fixed disc, the lifts $A_j:P^{-1}(X_j)\to\D$ satisfy
+\[
+ A_j(0)=0,\qquad A_j\gamma=\rho_j(\gamma) A_j,\qquad
+ \rho_j:\Pi\to\Gamma_j=\operatorname{Deck}(P_j).
+\]
+The lifted domains are simply connected and increase to $\D$. The maps converge on compacta after extraction, and the transformations on the right converge on each fixed generator. Their limits give a nonconstant map $A$ and a homomorphism $\rho$ with nonabelian image. The groups $\Gamma_j$ are uniformly discrete. These statements use only the pair of bounded noncommuting generators and the elementary commutator argument in \cite[Lemma~3.1]{reg}. No exception for $p$ or assumption $g\ge2$ enters them. The peripheral loop has nonidentity parabolic image by \cite[Lemma~4.1]{reg}. That argument uses the open target and the one boundary circle of the core, and works also for $g=1$.
+
+\heading{Including all bounded deck transformations}
+Take a further subsequence so the groups converge geometrically to $\Gamma$. This means every limit of a convergent subsequence of elements belongs to $\Gamma$, and every member of $\Gamma$ is the limit of a sequence from the groups. To obtain this, take a Hausdorff limit of the closed subsets $\Gamma_j\cup\{\infty\}$ in the compact metrizable one-point compactification of $\operatorname{Aut}(\D)$ and discard the point at infinity. Products and inverses give the group property. Uniform discreteness gives discreteness, and a relation between finitely many limits holds for the approximants eventually. This excludes nontrivial torsion in $\Gamma$. In particular it acts freely. It contains $\rho(\Pi)$.
+
+\heading{The compact limit}
+There is a compact connected surface $B$ of genus $b\ge1$ with
+\begin{equation}\label{eq:limit}
+ B^*=B\setminus\{b_*\}=\D/\Gamma,\qquad
+ a:R\longrightarrow B,\quad a^{-1}(b_*)=\{p\},
+ \qquad d=\deg a\le\frac{2g-1}{2b-1},
+\end{equation}
+where $a$ is induced on $X$ by $A$. Indeed the nontrivial parabolic has a punctured-disc neighbourhood in the quotient by the horodisc estimate of \cite[Lemma~3.2]{reg}. Lifting the end first to the cyclic quotient, a punctured disc, gives extension to that cusp by boundedness and nonzero winding. Hence a filling at this single cusp receives an open map from $R$ with compact image and is itself compact. Nonabelian fundamental group before filling requires positive genus. The degree bound follows from Riemann--Hurwitz, including the ramification of order $d-1$ at $p$.
+
+\begin{lemma}\label{lem:val}
+On any fixed compact subset of $X$, the valence of $a_j$ is eventually at most $d$, including multiplicities.
+\end{lemma}
+
+\begin{proof}
+Otherwise choose $d+1$ preimages counted with multiplicity in that compact, and lift them to a fixed compact subset of $\D$ by local sections of $P$. Pass to convergent subsequences. The transformations identifying their $A_j$-values with the first have convergent subsequences, since the values lie in a compact subdisc. All limits belong to $\Gamma$, so all limiting points on $X$ are in one $a$-fibre. Within each group converging to one source point, use a common lift chart. Identifying transformations between values in this chart must be trivial eventually, by uniform discreteness and freeness of the limit at that point. Thus ordinary convergence of holomorphic functions and the argument principle bound each group's multiplicity by the local degree at its limiting source point. The sum is at most $d$.
+\end{proof}
+
+\section{Recording the genus by intersection numbers}\label{sec:intersection}
+
+Let $I_j(a_j)$ be the alternating form on $H_1(X,\Z)$ obtained by mapping cycles to $Y_j$ and taking their algebraic intersection. It is defined even for cyclic image, in which case it vanishes.
+
+\begin{lemma}\label{lem:int}
+In the convergence of Section~\ref{sec:limit}, the forms $I_j(a_j)$ eventually equal the pullback by $a_*$ of the intersection form on $B$. Their rank is eventually $2b$.
+
+The same assertion about intersections holds for discrete groups $\widehat\Gamma_j$ containing $\Gamma_j$ with uniform discreteness and geometric limit $\widehat\Gamma\supset\Gamma$, allowing finite stabilizers. Here the maps on the approximating surfaces are followed by the respective quotient maps, and on the limit by the map to the underlying quotient surface. Assume for this version that $\Gamma$ is normal of finite index in $\widehat\Gamma$, so this last surface is again a compact surface minus one point.
+\end{lemma}
+
+\begin{proof}
+Choose smooth representative loops of a fixed homology basis. They can be perturbed to avoid branch points of the limit map and project transversely to one another, avoiding also points with nontrivial stabilizer for the enlarged limit group. Indeed the limiting map on compactifications is finite and away from its branch points one can perturb the loops locally through local diffeomorphism charts. For the intersection pairing we consider different loops, with the diagonal entries automatically zero.
+
+Lift each loop over a full parameter interval to the fixed disc. The paths obtained by applying $A_j$ converge with first derivatives. Our paths lie eventually in one compact subdisc. Only finitely many limit transformations can take this subdisc to meet itself. All transformations contributing intersections along a subsequence are therefore near this finite list, by properness of the action of $\operatorname{Aut}(\D)$ on the disc and geometric convergence of the groups. Each element of the list has exactly one nearby approximant for large $j$, by the two directions of geometric convergence and uniform discreteness. No nontrivial stabilizer occurs along these paths for large $j$, since otherwise passing to a limit gives one on a limiting path, or a nontrivial sequence converging to the identity.
+
+Choose interval endpoints away from the finitely many intersections in question. The transverse intersections then persist uniquely with the same signs for the corresponding transforms, and compactness excludes additional intersections. This proves equality of the forms. Removing a single point does not change $H_1$ of a closed orientable surface or the intersection form. The induced homology map of a finite map of compact surfaces is onto over $\RR$, by injectivity of pullback on cohomology and the degree formula. Consequently the rank is twice the genus of the filled target.
+\end{proof}
+
+\begin{lemma}\label{lem:factor}
+Suppose $c_j=q_j a_j$ with holomorphic maps $q_j:Y_j\to Z_j$ and both source group images noncyclic. If the two sequences have limits $a:R\to B$ and $c:R\to C$ as in Section~\ref{sec:limit}, then
+\[
+ c=q a,\qquad q:B\to C,
+\]
+for a finite holomorphic map with just $b_*$ over $c_*$. Equal genera force $q$ to be an isomorphism of the pointed compact surfaces. This also applies when $q_j$ is an entire segment of the original chain.
+\end{lemma}
+
+\begin{proof}
+Lift $q_j$ to maps $Q_j:\D\to\D$ fixing zero for the normalized target covers. Take a locally uniform limit $Q$ after extraction. The composite lifts converge to $QA$, so $Q$ is nonconstant. For a convergent sequence $\gamma_j\to\gamma$ of deck transformations of $Y_j$ we have
+\[
+ Q_j\gamma_j=\eta_j Q_j
+\]
+for deck transformations of $Z_j$. The values $\eta_j(0)$ stay compactly inside the disc, hence a subsequence gives $\eta$ in the limiting group of $Z_j$ and $Q\gamma=\eta Q$. Thus $Q$ induces a map $q:B^*\to C^*$ with $c=qa$. As $y\to b_*$ all $a$-preimages tend to $p$, so $q(y)\to c_*$. This gives a finite extension with the stated fibre. The same Riemann--Hurwitz inequality as in \eqref{eq:limit} forces degree one in case of equal positive genera.
+\end{proof}
+
+\section{Which individual steps survive?}\label{sec:steps}
+
+We treat a step $q_j:Y_j\to Z_j$ starting after a noncyclic map $a_j$, with $c_j=q_j a_j$. We can assume $c_j$ either has noncyclic image throughout or has cyclic image throughout. In the former case the notation is that of Lemma~\ref{lem:factor}.
+
+\heading{Embeddings}
+An embedding preserves intersections of compact cycles. Such a step cannot lower the rank of the form.
+
+\heading{Unbranched coverings}
+Here $c_j$ necessarily has noncyclic image. The $Q_j$ in Lemma~\ref{lem:factor} are disc automorphisms fixing zero, so $Q$ is a disc automorphism. This makes $q$ unbranched off the marked point. If the covering degrees are bounded by $D_0$, then $\deg q\le D_0$. To see this, take a regular fibre in the limit and small disjoint chart discs about its points, lifted into the disc for $B^*$. Their images under $Q$ have a common value modulo the target group. Approximate the finitely many identifying transformations by transformations of $Z_j$. The inverse function theorem, or Rouch\'e on the chosen discs, then gives preimages of a common value in the approximants. The chart discs, after shrinking, remain disjoint in $Y_j$ by geometric convergence. This same regular-fibre argument works for arbitrary $q_j$ of bounded valence when $c_j$ has noncyclic image.
+
+\heading{Regular branched coverings}
+Let $\widehat\Gamma_j$ consist of all lifts to $\D$ of the group acting on $Y_j$. It is a discrete subgroup of the normalizer of $\Gamma_j$, and $\D/\widehat\Gamma_j$ has underlying surface $Z_j$. The groups $\widehat\Gamma_j$ are uniformly discrete even in the presence of torsion. Otherwise some nonidentity elements would tend to the identity and their commutators with the two bounded noncommuting elements of $\Gamma_j$ would tend to the identity in $\Gamma_j$. These would be trivial eventually. The centralizer of two noncommuting elements of $\Gamma_j$ in $\operatorname{Aut}(\D)$ is trivial.
+
+Extract a geometric limit $\widehat\Gamma$. Then $\Gamma$ is normal in $\widehat\Gamma$ by convergence of conjugates. The quotient $H=\widehat\Gamma/\Gamma$ acts faithfully on $B^*$ and therefore on $B$ fixing $b_*$. It is finite, also for genus one since the stabilizer of a marked point on an elliptic curve is finite. A finite group fixing a point is cyclic by the derivative representation, since a nonidentity finite-order germ cannot be tangent to the identity. If the original group orders are bounded, the same bound holds for $|H|$. Indeed representatives of distinct limiting cosets must approximate distinct cosets eventually, by geometric convergence of $\Gamma_j$.
+
+Let $\pi:B\to B/H$ denote the quotient. Lemma~\ref{lem:int} applied with the enlarged groups gives
+\begin{equation}\label{eq:rank}
+ \operatorname{rank} I_j(c_j)=2g(B/H)
+\end{equation}
+eventually. Thus a cyclic image forces $B/H$ to be the sphere. When the image is noncyclic, the limiting map $q$ is invariant under $H$. In fact the identity $Q_j\gamma_j=\eta_j Q_j$ also holds for $\gamma_j\in\widehat\Gamma_j$ by the quotient property. Taking limits as in Lemma~\ref{lem:factor} proves the assertion. Hence $q$ factors through $\pi$. Since $C$ and $B/H$ have the same positive genus by \eqref{eq:rank} and the marked fibre is a singleton, the remaining factor has degree one.
+
+\section{The bounded-valence step to cyclic image}\label{sec:cyclic}
+
+Assume $q_j:Y_j\to Z_j$ has valence at most $D$, while $a_j$ has noncyclic image and $c_j=q_j a_j$ has cyclic image on $\Pi$. We show that $B$ has a meromorphic function of degree at most $D$ whose pole set is the singleton $\{b_*\}$. The need to descend from $R$ to $B$ makes the choice of a covering of $Z_j$ important.
+
+\heading{Lifting consistently}
+The subgroup $\rho(\Pi)$ has finite index in $\Gamma=\pi_1(B^*)$. Indeed remove the finitely many additional branch values of $a$ and their preimages. The resulting connected covering gives a finite-index subgroup, and filling back those points is surjective on the target fundamental group. The group $\Gamma$ is free of finite rank. Choose approximants in $\Gamma_j$ for free generators to get homomorphisms
+\[
+ \ell_j:\Gamma\longrightarrow\Gamma_j,\qquad
+ \ell_j(\gamma)\to\gamma \quad(\gamma\in\Gamma).
+\]
+Uniform discreteness implies $\rho_j=\ell_j\rho$ for all sufficiently large $j$, by checking the fixed finite list of generators of $\Pi$.
+
+Use the subgroup $H_j=(q_j)_*\ell_j(\Gamma)$ of $\pi_1(Z_j)$, taking consistent based maps. Its subgroup $(q_j)_*\rho_j(\Pi)$ is cyclic of bounded index. Thus $H_j$ is cyclic or trivial. For example it is a subgroup of the free fundamental group of an open surface, and a free group containing a finite-index cyclic subgroup has rank at most one by the index formula. The covering of $Z_j$ corresponding to $H_j$ is conformally planar by uniformization. Choose a univalent plane coordinate and lift $c_j$ to that covering, giving a function $F_j:X_j\to\C$. Equivalently one lifts $q_jP_j$ on $\D$ to the covering, using the chosen base point, and composes with $A_j$. That lifted map on the disc is invariant under $\ell_j(\Gamma)$ by the definition of $H_j$.
+
+\heading{Normalization}
+By Lemma~\ref{lem:val}, on every fixed compact set $F_j$ has valence at most $dD$ eventually. Pass to a diagonal subsequence for which this bound holds on increasing compacta exhausting $X$. Normalize by affine changes to vanish at one fixed point with supremum one on a fixed compact coordinate disc about it. Then a subsequence converges on compacta to a nonconstant holomorphic $F:X\to\C$ of valence at most $dD$. Here are details as in \cite[Section~3]{proj}. Pass to limiting lists of preimages of zero and one in the increasing compacta, using $R$ and padding by $p$. Montel gives normality outside finitely many limits. The unit bound on the normalization disc excludes an identically infinite limit, and a finite limit somewhere gives a holomorphic limit by Hurwitz in reciprocal charts. Convergence on small circles about the finitely many remaining points yields convergence across them by the maximum principle. The normalization rules out constants. The argument principle bounds the valence, hence great Picard gives meromorphic extension to $R$. Necessarily its only pole is $p$.
+
+\heading{Descent}
+If $x,y$ are regular points above the same regular value of $a$ on $B^*$, choose lifts $\tilde x,\tilde y$ with $A(\tilde x)=\gamma A(\tilde y)$ for some $\gamma\in\Gamma$. Solve
+\[
+ A_j(\tilde x_j)=\ell_j(\gamma)A_j(\tilde y),\qquad \tilde x_j\to\tilde x,
+\]
+using regularity. Then $F_j(P(\tilde x_j))=F_j(y)$ by the invariance just proved, so $F(x)=F(y)$. Thus $F=f a$ with $f$ meromorphic on $B$. One may take the trace divided by $d$ to see extension over branch values. We get $\deg f\le D$ and $f^{-1}(\infty)=\{b_*\}$ as asserted.
+
+\section{Extracting the finite chain}\label{sec:extract}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The second condition implies the first by restriction and the allowed initial embedding. For the converse take the given sequence of chains, viewing each partial composition as a map out of $X_j$. Associate to it the integer half the rank of its intersection form. At the source this is $g$. At the bottom it is zero by planarity.
+
+For all sufficiently large $j$, every noncyclic stage of the chain has positive integer invariant. Otherwise selecting one offending stage at each index in a subsequence would contradict Lemma~\ref{lem:int}. A cyclic stage has invariant zero and all later stages remain cyclic. Moreover the positive invariants cannot increase for sufficiently large $j$, since selecting any offending pair of stages along a subsequence would contradict Lemma~\ref{lem:factor} and Riemann--Hurwitz. These arguments use no bound on the number of stages.
+
+Stop at the first zero. There are at most $g$ individual steps at which the invariant decreases. Pass to a subsequence making their number, successive values and step types fixed. Keep the maps just before and after each decrease, joining consecutive equal values by the compositions of the omitted steps. For the finitely many retained noncyclic positions extract simultaneous geometric and holomorphic limits as in Section~\ref{sec:limit}. At the start we can use $R$ as limit, since a limit of the identity maps has target genus $g$ and therefore has degree one by \eqref{eq:limit}.
+
+Each omitted segment now induces an isomorphism between the corresponding pointed limit curves by Lemma~\ref{lem:factor}. Each retained step between positive values is a finite map of the asserted type by Section~\ref{sec:steps}. The step to zero cannot be an inclusion or an unbranched covering. A regular quotient gives the required map to the sphere by \eqref{eq:rank}. For a general bounded-valence step it is supplied by Section~\ref{sec:cyclic}. Identify isomorphic pointed curves across the omitted segments. This gives exactly the claimed sequence, with strict genus decreases.
+\end{proof}
+
+\section{Shrinking the extra coordinates}\label{sec:shrink}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lift}]
+As before the first cyclic stage exists for sufficiently large $j$ by Lemma~\ref{lem:int} and planarity. Denote its map by $c_j=q_j a_j$, where $a_j:X_j\to Y_j$ still has noncyclic image. A mere embedding cannot be that step, by invariance of intersection numbers. Pass to a subsequence with limit \eqref{eq:limit}. On every fixed compact neighbourhood in $X$, $c_j$ has valence at most $dD$ eventually by Lemma~\ref{lem:val}. We need a lift on that compact piece. Here we only need the cyclic covering determined by $(c_j)_*\Pi$.
+
+Fix a large index and a compact core with one boundary, with several slightly larger compact neighbourhoods inside $X_j$. Start with the lift $(q_j,v_j)$ into $Z_j\times\C$. Work backwards through the preceding steps on compact neighbourhoods of the images of the core. At each stage suppose the present surface is embedded near the relevant compactum into $Z_j\times\C$. It has a holomorphic normal tube there. Indeed a smaller open surface containing the compactum is Stein, its normal line bundle is holomorphically trivial, and one uses the holomorphic tubular neighbourhood theorem after restriction to a neighbourhood of the embedded surface. A compact restriction of an injective immersion has an embedded neighbourhood after shrinking. If the preceding step has lift $(q,v)$, inserting $(q,\epsilon v)$ in that tube gives an embedding near the preceding compactum for sufficiently small nonzero $\epsilon$. For an inclusion just restrict. At each of the finitely many stages the first coordinate can be kept arbitrarily close to the previous one composed with that step.
+
+In this way we get a compact embedding into $Z_j\times\C$ whose first coordinate is arbitrarily close to $c_j$ on a neighbourhood of the core. Its valence on the core is still at most $dD$ when the approximation is sufficiently close. Otherwise take $dD+1$ points in the compact core, pass to limits and count multiplicities in slightly larger coordinate discs by the argument principle. Use the valence bound for $c_j$ on that larger compact neighbourhood, choosing $j$ large at the outset. Closeness also gives a homotopy of the first coordinates on the core and a small collar, so the new first coordinate has cyclic fundamental group image there. Lift it to the corresponding planar covering of $Z_j$ and take a univalent plane coordinate. Keeping the other coordinate produces a plane embedding with the bound $dD\le(2g-1)D$.
+\end{proof}
+
+\heading{Limit of the conclusion}
+The bounded-valence obstruction in \cite[Section~3]{proj} therefore applies to these constructions on a generic once-punctured compact surface. It does not apply to constructions in which the first step killing noncyclicity has genuinely unbounded valence and no regular quotient structure. The existence of arbitrary proper embeddings in $\C^2$ is unresolved here.
+
+\begin{thebibliography}{9}\small
+\bibitem{reg}\emph{A restriction on arbitrarily long chains of covers}, companion working draft, 29 December 2026. Only the disc group estimates and peripheral argument are used.
+\bibitem{proj}\emph{Bounded valence and the plane embedding problem for open Riemann surfaces}, companion working draft, 29 December 2026.
+\bibitem{stein} F. Forstneri\v c, \href{https://doi.org/10.1007/978-3-319-61058-0}{Stein Manifolds and Holomorphic Mappings}, second edition, Springer, 2017. Background on the Docquier--Grauert holomorphic tubular neighbourhood theorem.
+\end{thebibliography}
+\end{document}

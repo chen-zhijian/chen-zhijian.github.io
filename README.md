@@ -2,10 +2,11 @@
 
 [Visit the website](https://chen-zhijian.github.io/)
 
-This academic homepage lists twenty-three mathematical research projects, including two monographs and a survey. The GitHub Pages site is static. The homepage is in `index.html`, and the chapter guide and research downloads for *Dolbeault vanishing and Steinness* are in `dolbeault-steinness/`. No build step is required to preview the HTML.
+This academic homepage lists twenty-four mathematical research projects, including three monographs and a survey. The GitHub Pages site is static. The homepage is in `index.html`, and the chapter guide and research downloads for *Dolbeault vanishing and Steinness* are in `dolbeault-steinness/`. The guide, downloads and working drafts for *Proper holomorphic embeddings of open Riemann surfaces in the affine plane* are in `riemann-embeddings/`. No build step is required to preview the HTML.
 
 ## Research repositories
 
+- [Proper holomorphic embeddings of open Riemann surfaces in the affine plane](https://github.com/chen-zhijian/riemann-embeddings) · [Sections and research records](https://chen-zhijian.github.io/riemann-embeddings/)
 - [Dolbeault vanishing and Steinness](https://github.com/chen-zhijian/dolbeault-steinness) · [Chapters and research materials](https://chen-zhijian.github.io/dolbeault-steinness/)
 - [The bidisk corona problem](https://github.com/chen-zhijian/bidisk-corona) · [Monograph](https://chen-zhijian.github.io/bidisk-corona/)
 - [Kobayashi chains](https://github.com/chen-zhijian/kobayashi-chains)
@@ -43,6 +44,7 @@ For single papers, **Read paper** (or **Read survey**) opens the PDF hosted on t
 
 | Project | Website PDF |
 | --- | --- |
+| Proper holomorphic embeddings of open Riemann surfaces in the affine plane | [papers/riemann-embeddings.pdf](papers/riemann-embeddings.pdf) |
 | Dolbeault vanishing and Steinness | [papers/dolbeault-steinness.pdf](papers/dolbeault-steinness.pdf) |
 | Kobayashi chains | [papers/kobayashi-chains.pdf](papers/kobayashi-chains.pdf) |
 | Plurisubharmonic exhaustions | [papers/psh-exhaustion.pdf](papers/psh-exhaustion.pdf) |
@@ -65,6 +67,8 @@ For single papers, **Read paper** (or **Read survey**) opens the PDF hosted on t
 | Null directions of the Kobayashi metric | [papers/kobayashi-null-directions.pdf](papers/kobayashi-null-directions.pdf) |
 | Local volumes of cones | [papers/cone-volumes.pdf](papers/cone-volumes.pdf) |
 | Growth of Watanabe’s plurigenera | [papers/plurigenus-gap.pdf](papers/plurigenus-gap.pdf) |
+
+For *Proper holomorphic embeddings of open Riemann surfaces in the affine plane*, keep [the section guide](riemann-embeddings/index.html), both downloadable ZIPs, the bibliography and the [download checksums](riemann-embeddings/SHA256SUMS.txt) together. The PDF beside the guide and [the manuscript in papers](papers/riemann-embeddings.pdf) are identical. The individual drafts preserve the original files. The two additional reading copies are typeset from the original Markdown notes, with their TeX provided beside them.
 
 For *Dolbeault vanishing and Steinness*, copy the two ZIPs in `downloads/` from the same research revision as the PDF. The research repository’s `tools/web_notes.py` prepares browser-friendly copies of the eight original notes. Update the [chapter guide](dolbeault-steinness/index.html) and [download checksums](dolbeault-steinness/SHA256SUMS.txt) with each edition.
 

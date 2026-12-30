@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Proper plane embeddings after discrete deletions}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Discrete deletions}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Proper plane embeddings after discrete deletions\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent The question is whether an arbitrary open Riemann surface $X$, with its given complex structure, embeds properly and holomorphically into $\C^2$. The following argument gives a partial result allowing additional punctures. It is a research draft, with no claim of priority or independent verification.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a connected open Riemann surface, $Q\subset X$ any dense subset and $A\subset Q$ closed and discrete in $X$. There is a closed discrete set $P$ in $X$ satisfying $A\subset P\subset Q$ for which $X\setminus P$ admits a proper holomorphic embedding into $\C^2$.
+The first coordinate can be chosen holomorphic on $X$, and the second meromorphic on $X$ with simple poles at precisely $P$.
+\end{theorem}
+
+\begin{theorem}\label{thm:approx}
+Let $K$ be a connected compact Runge domain with smooth boundary in $X$ and $F_0$ a holomorphic embedding of a neighbourhood of $K$ into $\C^2$. Let $Q\subset X\setminus K$ be dense there. For every $\epsilon>0$ the set $P$ and embedding $G$ can be chosen with $P\subset Q$ closed and discrete in $X$ and $\|G-F_0\|_{C^1(K)}<\epsilon$. If a compact polynomially convex set $L_0\subset\C^2$ misses $F_0(\partial K)$, one can also require $G(X\setminus(P\cup\mathring K))\cap L_0=\varnothing$. Here no prescribed deletions are required.
+\end{theorem}
+
+\noindent For instance, one may require all the added points to lie in a specified countable dense set. The construction does not ensure that they can be dispensed with. Applied to a compact surface with a single point removed, it allows a sequence accumulating only at that point. In this application one can force infinitely many punctures by choosing $A$ to be such a sequence. The original conformal structure is retained away from the deleted points.
+
+\heading{Method}
+Construct a proper immersion $F=(f,g):X\to\C^2$ such that its double points project by the first coordinate to a closed discrete set $S\subset\C$. All points in every fibre over $S$ will lie in $Q$, and $f(A)\subset S$. A single division then sends these fibres to infinity. The essential issue is to keep the projected double points locally finite, even though $f$ can have infinitely many sheets over a small disc.
+
+We use three ingredients. First we arrange that sufficiently far out on the source, the part above any fixed base disc consists of disjoint discs projecting one-to-one. Next we use Runge approximation to separate these discs from one another and the old part by their second coordinate. Finally, over a compact disc in the base only finitely many marked fibres need attention at a time. Interpolation lets us place their source points in $Q$ and retain those points at all later steps.
+
+\heading{Context}
+Kutzschebauch and Poloni \cite[Proposition 2.2]{kp} use division in a fibre coordinate for isolated punctures of embedded curves. Our argument first constructs an immersion with control over \emph{all} fibres above the projected crossings. It uses no assertion that a generic proper immersion by itself enjoys this control.
+
+\section{Extending the first coordinate}\label{sec:first}
+
+Use $D_r=\{z\in\C:|z|<r\}$. We use compact connected Runge domains with real analytic boundary exhausting $X$, each contained in the interior of the next. Runge means that no complementary component is relatively compact in $X$. Such exhaustions follow, for example, from regular levels of a strictly subharmonic exhaustion, filling holes and approximating the boundary curves. The boundaries can avoid any fixed closed discrete set. We use standard Stein facts for open surfaces \cite{stein}, including Runge approximation with finite jet interpolation.
+
+\begin{lemma}\label{lem:step}
+Let $K\subset\mathring L$ be two such domains. Suppose $f_0\in\OO(X)$ satisfies $|f_0|>r$ on $\partial K$, with $r>0$. Given $R>r$ and a finite set $T\subset L\setminus K$, one can approximate $f_0$ arbitrarily closely in $C^1(K)$ by $f_1\in\OO(X)$, retaining specified finite jets in $\mathring K$, such that
+\begin{enumerate}
+\item $|f_1|>R$ on $\partial L\cup T$ and $|f_1|>r$ on $\partial K$.
+\item On $L\setminus\mathring K$ the part above $\overline D_r$ is a finite disjoint union of compact discs, each carried biholomorphically onto $\overline D_r$, with the same assertion for a slightly larger radius.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On $M=L\setminus\mathring K$ solve the Dirichlet problem with values $0$ on $\partial K$ and $1$ on $\partial L$. Every component touches both boundaries by connectedness of $L$ and the Runge property of $K$. The solution $u$ satisfies $0<u<1$ in the interior, extends harmonically across the analytic boundaries by reflection, and has nonzero differential near $\partial K$ by the Hopf lemma. Choose $\delta>0$ and $s>0$ small enough that the set $0\le u\le 3s$ in $M$ consists of inner collars, misses $T$, and satisfies
+\[
+ |f_0|>r+4\delta,\qquad |du|>c>0 .
+\]
+Norms can be taken in a fixed smooth conformal metric on a neighbourhood of $L$.
+
+\heading{Exponentiating with integral periods}
+On a slightly enlarged open neighbourhood $V$ retracting to $M$, $\alpha=2\partial u$ is holomorphic with purely imaginary periods. For integers $N\to\infty$ choose holomorphic one-forms $\beta_N$ on $V$, bounded on a fixed compact neighbourhood of $M$, so that $N\alpha+\beta_N$ has periods in $2\pi i\Z$. In fact take a homology basis, choose holomorphic one-forms with the dual periods, and round the imaginary periods of $N\alpha$ to the nearest multiples of $2\pi$. The coefficients in this finite correction are bounded. The existence of dual forms follows from the exact sequence of sheaves
+\[
+ 0\longrightarrow\C\longrightarrow\OO\xrightarrow{d}\Omega^1\longrightarrow0
+\]
+and $H^1(V,\OO)=0$.
+
+Exponentiate a primitive of $N\alpha+\beta_N$, choosing its real integration constant on each component so the resulting unit $H_N$ satisfies
+\[
+ \log|H_N|=N(u-2s)+O(1),\qquad dH_N=H_N(N\alpha+\beta_N).
+\]
+The first estimate is uniform on $M$, using paths of bounded length from fixed base points and $\operatorname{Re}\alpha=du$.
+
+\heading{Gluing to zero}
+Cut $H_N$ off to zero toward $K$ with a fixed smooth function $\chi$ equal to zero for $u\le s/2$ and one for $u\ge s$. Extend $\chi H_N$ by zero across $K$. Its $\bar\partial$ error, supported in $s/2\le u\le s$, extends by zero to $X$ and tends to zero in $C^\infty$ there, since derivatives cost at most polynomial factors in $N$ on the support and $|H_N|=O(e^{-Ns})$. Choose $\bar\partial$ solutions $v_N\to0$ in $C^\infty$ on compact sets. To justify this choice, $\bar\partial:C^\infty(X)\to C^\infty_{0,1}(X)$ is onto by Stein vanishing and the Dolbeault theorem, hence open between Fr\'echet spaces. Preimages of the errors can therefore be chosen tending to zero by a diagonal choice of successively smaller neighbourhoods of zero.
+
+The function $h_N=\chi H_N-v_N$ is holomorphic near $L$ and tends to zero near $K$. Subtract a holomorphic interpolation correction tending to zero on $L$ with its first derivatives to make the prescribed perturbation jets zero. Such corrections are linear combinations of fixed functions realizing a basis of the finite jet space. By Runge approximation with interpolation on a slightly enlarged Runge neighbourhood of $L$, approximate the result by a global holomorphic function with $C^1(L)$ error tending to zero. Thus we can write the new global function on $L$ as
+\[
+ f_1=f_0+\chi H_N+o(1)
+\]
+with the error small in $C^1$ and the required jets fixed.
+
+\heading{Control on the new part}
+On $u\ge3s$ the exponential dominates uniformly. On $u\le s$ the perturbation is small. Thus the new points with $|f_1|\le r+\delta$ lie in $s<u<3s$. At such points $|H_N|\ge 2\delta$ for all large $N$, so
+\[
+ |dH_N|\ \ge\ 2\delta(c' N-C)
+\]
+for some $c'>0$. This dominates $df_0$ and the error. Hence the preimage over $D_{r+\delta}$ in the new part is relatively compact and has no critical points. Its map to the disc is proper and unbranched, so each component is a one-sheeted disc. There are only finitely many since the fibre at zero is compact and discrete. Restriction to a slightly smaller closed disc gives the assertion.
+\end{proof}
+
+\section{Keeping track of the affected fibres}\label{sec:local}
+
+For $F=(f,g)$ and a compact $K$ with $|f|>r$ on $\partial K$, consider the part
+\[
+ W=K\cap f^{-1}(\overline D_r).
+\]
+We call a value in $\overline D_r$ \emph{marked} if it is the first coordinate of a double point of $F|_W$, or the $f$-value of a point of $A\cap W$. All the points of $W$ above these values must be dealt with, including those that are not preimages of double points.
+
+\begin{lemma}\label{lem:mark}
+One can perturb a holomorphic pair on $X$ arbitrarily little on a neighbourhood of $K$ so that the following hold.
+\begin{enumerate}
+\item The pair is immersive on $W$, with only transverse double points, finitely many, and none over $|z|=r$. Also no member of $A\cap K$ projects onto this circle.
+\item The first coordinate is regular at every point of $W$ over every marked value.
+\item All points of $W$ over the marked values belong to $Q$.
+\end{enumerate}
+The perturbation may preserve previously fixed first jets at a finite set $J\subset Q\cap\mathring K$ over $|z|<r$, provided the fixed points there are regular for $f$ and the coincidences among their fixed images are only transverse double points. We assume the fixed points lie over values already marked by their fixed data.
+\end{lemma}
+
+\begin{proof}
+First arrange the first two conditions by general position. Here are details of the dimension counts and the role of the fixed jets. On tuples of distinct source points outside $J$, values and first derivatives of both functions can be varied independently by global holomorphic perturbations vanishing to order two at $J$. This is finite interpolation on a Stein surface of complex dimension one. On a compact set of such tuples, a finite number of perturbation directions gives simultaneous surjectivity by compactness. Finite-dimensional parametric transversality on a countable exhaustion and Baire's theorem in the affine space of pairs with fixed jets give the usual multijet general position conclusions. We describe the relevant conditions explicitly.
+
+Vanishing of both derivatives has complex codimension two in one source variable. For two free points equality of images has codimension two, so the pairs are transverse and isolated. Three coinciding images have codimension four in three variables. A free point hitting one of the finitely many fixed images is avoided by codimension two. Adding the real condition $|f|=r$ excludes double points over the boundary circle. The finitely many free $A$-points in $K$ avoid it by varying their values.
+
+A critical point of $f$ at either preimage of a double point adds one complex condition to equality of images. A third point critical for $f$ in the same fibre adds two conditions in one additional variable. Above a prescribed point of $A$, a distinct free critical point in its fibre has two conditions in one variable. Criticality at the prescribed point itself is avoided by jet interpolation. The same two-condition count excludes a free critical point over any fixed value. Finally the first coordinate is already regular at the fixed points. These counts also apply after restricting to tuples in any local charts. On the compact $W$ local injectivity near the diagonal and transversality off it give finiteness of the double points.
+
+\heading{Placing a finite list in the dense set}
+There are now finitely many points in the marked fibres of $W$. Keep the ones in $J$ or $A$ in place. Replace each remaining one by a nearby point of $Q$, using disjoint coordinate discs and avoiding all other prescribed points. At each replacement prescribe the old pair of values. Correct both functions by arbitrarily small holomorphic perturbations implementing those prescriptions and retaining the jets at the points kept in place. Indeed at the original list finite interpolation gives an invertible square evaluation matrix, including the fixed jet conditions. It remains invertible with bounded inverse as the evaluation points move slightly, and the required changes in values tend to zero.
+
+The list remains complete. Regular preimages persist uniquely near their old locations by the inverse function theorem or Rouch\'e's theorem, and compactness excludes other preimages over these finitely many fixed values. The old double pairs have been retained at their moved locations. Transversality gives a unique nearby solution of the two coincidence equations for each ordered pair. There are no new solutions away from these neighbourhoods by compactness, using also uniform local injectivity near the diagonal. The conditions on the boundary circle preclude a new pair or a new prescribed point entering through it under sufficiently small perturbations. This proves the lemma.
+\end{proof}
+
+\section{Induction and properness}\label{sec:induction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose an exhaustion $K_1\subset\mathring K_2\subset\cdots$ as in Section~\ref{sec:first} with boundaries disjoint from $A$. We construct global pairs $F_n=(f_n,g_n)$ converging uniformly on compact sets. The constraints at stage $n$ are as follows.
+\begin{enumerate}
+\item $|f_n|>n+2$ on $\partial K_n$.
+\item On $W_n=K_n\cap f_n^{-1}(\overline D_n)$, Lemma~\ref{lem:mark} holds. Write $S_n$ for the marked values there and $J_n$ for their full preimages within $K_n$. The first jets of $F_n$ on $J_n$ are fixed from now on.
+\item For $n\ge2$, over $\overline D_{n-1}$ in $K_n\setminus\mathring K_{n-1}$ the first coordinate has no critical points and the pair is injective there. The second coordinate on this part has modulus greater than $n$ and its values are disjoint from $g_n(K_{n-1})$. There are no points of $A$ in this part.
+\item $S_n\cap\overline D_{n-1}=S_{n-1}$ and $J_{n-1}\subset J_n$ for $n\ge2$.
+\end{enumerate}
+
+For the first step take $K_1$ to be a small Runge coordinate disc. A global Runge approximation to a sufficiently large multiple of its coordinate gives (1). Apply Lemma~\ref{lem:mark} with $J=\varnothing$ to obtain (2).
+
+\heading{From $n$ to $n+1$}
+Apply Lemma~\ref{lem:step} with $K=K_n$, $L=K_{n+1}$, $r=n$, $R=n+4$ and $T=A\cap(L\setminus K)$. Retain the jets on $J_n$. Over $\overline D_n$ in the new part there are finitely many disjoint closed discs, projecting one-to-one. Slightly enlarge these discs within the larger radius of the lemma. Their union with $K_n$ is Runge. Indeed removing finitely many disjoint closed interior discs from a complementary surface component does not disconnect it or take away its noncompact ends.
+
+Choose the new second coordinate by Runge approximation with interpolation. Approximate $g_n$ on $K_n$ with the fixed jets and on each new disc approximate a different constant, all of modulus greater than $n+3+\max_{K_n}|g_n|$ and pairwise distances greater than $4$. Approximation within $1/4$ on the discs suffices. This gives (3) with a margin, since equality within a disc is already excluded by the first coordinate. The same conditions persist after a sufficiently small perturbation on a neighbourhood of $K_{n+1}$, using the slightly enlarged discs and the strict bounds. On $K_n$ the old marked data over $\overline D_n$ persist unchanged by closeness and the fixed jets, by the stability argument in Lemma~\ref{lem:mark}. Thus no new marked value has appeared over $\overline D_n$, although the old marked fibres may now contain new points.
+
+Apply Lemma~\ref{lem:mark} at radius $n+1$ on $K_{n+1}$, fixing only the previous jets on $J_n$ and making the changes sufficiently small. In particular the newly appearing points in the old marked fibres are placed in $Q$ as well. This yields (1)--(4) and completes the step.
+
+\heading{Convergence and stability}
+At stage $n$ choose a positive tolerance $\eta_n<1$ on $K_n$ for $C^1$ changes of the pair preserving the recorded jets. It can be chosen so that (1)--(3) hold there with the same marked list and full preimage list within $K_n$. For (3), use the compact part over the closed disc, the strict separation in the construction, the absence of a boundary encounter on either source boundary and the inverse function theorem on the finitely many discs. For (2), the lists are fixed by the jets and the stability argument above. At every later step $k\to k+1$ impose $C^1(K_n)$ changes less than $2^{-(k-n+2)}\eta_n$ for each $n\le k$. There are only finitely many requirements at a step and approximation on $K_k$ was arbitrary. Thus the limit $F=(f,g)$ is holomorphic and retains all the asserted conditions on every fixed $K_n$.
+
+The map $F$ is proper. For $x\in K_n\setminus\mathring K_{n-1}$ either $|f(x)|>n-1$ or $|g(x)|>n$ by (3). It is immersive since every point eventually lies in a controlled part over $\overline D_n$. Set
+\[
+ S=\bigcup_{n\ge1}S_n,\qquad P=f^{-1}(S).
+\]
+By (4), $S\cap\overline D_n=S_n$ is finite, so $S$ is closed and discrete. The nonconstant function $f$ then has closed discrete preimage $P$. Every point of $A$ and every pair of coincident images eventually occurs in a controlled part over $\overline D_n$, hence projects into $S$. Conversely, for $x\in P$, take $n$ large enough that $x\in K_n$ and $f(x)\in S_n$. Then $x\in J_n\subset Q$ and $df(x)\ne0$.
+
+\heading{One division}
+By Weierstrass factorization choose an entire $b$ with simple zeros exactly $S$ (use $1$ if $S=\varnothing$). Choose $c\in\C\setminus g(P)$, possible by countability. Define
+\begin{equation}\label{eq:division}
+ G=\left(f,\frac{g-c}{b(f)}\right)\colon X\setminus P\longrightarrow\C^2.
+\end{equation}
+The transformation is biholomorphic off the marked vertical lines, so $G$ is immersive and injective. Its second coordinate has simple poles at $P$. The entire map $(z,w)\mapsto(z,b(z)w+c)$ recovers $F$ from $G$. Consequently a sequence with bounded $G$ has a subsequence converging in $X$ by properness of $F$, and its limit cannot be a pole. This proves properness in $\C^2$.
+\end{proof}
+
+\section{Approximation on a given embedded piece}
+
+We first convert escape in norm along a boundary into escape in a single coordinate. Write $\mathbb B_r\subset\C^2$ for the Euclidean ball of radius $r$.
+
+\begin{lemma}\label{lem:shear}
+Let $r>0$ and let $\Gamma\subset\C^2\setminus\overline{\mathbb B}_{6r}$ be a finite disjoint union of smooth embedded closed real curves. There exist holomorphic automorphisms arbitrarily close to the identity on $\overline{\mathbb B}_r$, with inverses also close there, that send $\Gamma$ to $\{|z|>r\}$ in coordinates $(z,w)$.
+\end{lemma}
+
+\begin{proof}
+After an arbitrarily small unitary change, the $w$-projection of $\Gamma$ is an immersion with finitely many self-intersection pairs. Indeed varying a complex linear functional on any nonzero tangent or any difference of distinct points gives all complex values. Transversality on the tangent and pair spaces gives the assertion, since the pair zeros are isolated and uniform local injectivity keeps them off the diagonal. Normalizing the functional does not change these properties.
+
+Choose a circle with radius between $2r$ and $3r$ transverse to the projected curves and missing their crossings. Deform it in this annulus to a real analytic Jordan curve $\gamma$ enclosing $\overline D_{2r}$ which meets the projected curves orthogonally, at a finite set of distinct points $w_i$. Here is a construction. In local conformal coordinates straighten the circle to the real axis and write a transverse arc as $x=a(y)$, $a(0)=0$. Replace the axis locally by $y=-a'(0)x\chi(x)$ with a nonnegative smooth cutoff equal to one near zero. This makes the tangents orthogonal without new crossings, by the opposite signs in the defining equation when $a'(0)\ne0$. Use disjoint small charts. Approximate a smooth periodic parametrization in $C^2$ by trigonometric polynomials, retaining the values and first derivatives at the finitely many contacts. Finite trigonometric interpolation corrects those jets with arbitrarily small $C^2$ change. Transversality and compactness keep precisely those contacts.
+
+Let $\psi$ map the exterior of $\gamma$ conformally to the exterior unit disc, fixing infinity. It extends biholomorphically to a collar by analytic reflection. At each contact, let $(z_i,w_i)$ be the point of $\Gamma$ over $w_i$. We have $|z_i|>4r$. Choose polynomials $B_N$ of bounded degree and bounded coefficients by interpolation of purely imaginary values in $[-i\pi,i\pi]$ so that
+\[
+ U_N(w)=e^{B_N(w)}\psi(w)^N,\qquad U_N(w_i)=z_i/|z_i|.
+\]
+The boundedness follows from using a fixed interpolation matrix. If there are no contacts, take $B_N=0$.
+
+Take a level curve $|\psi|=\sigma<1$ just inside the collar. Split $U_N$ into an entire part $h_N$ and an exterior part vanishing at infinity by the Cauchy integral on this curve. More explicitly the Cauchy integral of $U_N(\xi)/(\xi-w)$ with factor $1/(2\pi i)$ and positive orientation defines $h_N$ on the inside. Its exterior value plus $U_N$ continues that function to the outside. On closed sets at positive distance on the exterior side, $h_N-U_N=O(\sigma^N)$. On compact subsets in the interior of $\gamma$, $h_N\to0$ by the maximum principle on an intermediate level. Take the collar thin enough that $\overline D_{2r}$ is strictly inside the inner level.
+
+It remains to exclude cancellation in $z+h_N(w)$. If it had modulus at most $r$ along a subsequence of points of $\Gamma$, a limit point would have to project onto $\gamma$, by decay on the inside, growth on the outside and $|z|>4r$ where $|w|\le3r$. Near a contact, $|U_N|$ at such points would be bounded above and away from zero. Thus $\log|\psi|=O(1/N)$. In a local real parameter $\tau$ of the projected arc centred at the contact, transversality implies $\tau=O(1/N)$. Orthogonality gives
+\[
+ \arg\psi(w(\tau))-\arg\psi(w_i)=O(\tau^2)
+\]
+on a local branch, since the derivative of the argument vanishes in the normal direction to a level of the modulus. It follows that the phase of $U_N$ differs from that at $w_i$ by $O(1/N)$, including the uniformly bounded derivative contribution from $B_N$. The two summands point in asymptotically the same direction, a contradiction. Now use the shear $(z,w)\mapsto(z+h_N(w),w)$ after the unitary change. Its inverse has the required approximation as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:approx}]
+Choose a slightly enlarged polynomially convex compact set $L_1$ containing $L_0$ in its interior, still disjoint from $F_0(\partial K)$, using polynomial polyhedra. Take two successively slightly larger Runge domains $K'\subset\mathring M$ around $K$, with $M$ having analytic boundary, in the embedding neighbourhood and so close that $F_0(M\setminus\mathring K)$ misses $L_1$. Choose $r>10$ large enough that $F_0(K')$ and $L_1$ are inside $\mathbb B_{r/4}$.
+
+By \cite[Lemma 1.1]{af} there is a holomorphic embedding on $M$ approximating $F_0$ on $K'$ with boundary outside $\overline{\mathbb B}_{6(r+3)}$ and mapping $M\setminus\mathring K'$ off $L_1$. Use a compact set intermediate between $L_0$ and $L_1$ if necessary to keep a margin on $K'\setminus\mathring K$. Closeness on $K'$ gives $C^1$ approximation on $K$. Apply Lemma~\ref{lem:shear} with $r+3$ to this boundary. Its inverse is close to the identity near $L_0$, so the new image of $M\setminus\mathring K$ misses $L_0$ with a positive margin. The first coordinate now has modulus greater than $r+3$ on $\partial M$. Approximate this pair on $M$ in $C^1$ by a global pair on $X$ using Runge approximation. This preserves the embedding on $M$ and the strict inequalities with a small loss.
+
+Start the induction with $K_1=M$, the initial base radius $r$, and $A=\varnothing$. Use radii $r+n-1$ in place of $n$ throughout, also in the lower bounds for the new second coordinates. No value in $\overline D_r$ is marked at the first stage. All later points that must be placed in $Q$ thus lie outside $K$, since the first coordinate has modulus $<r/2$ on $K$ and this is retained by approximation. In each subsequent shell, points with $|f|\le r$ have $|g|>r$. Take the total changes on $M$ sufficiently small to retain the approximation and avoidance with a margin.
+
+In \eqref{eq:division} the entire $b$ can be chosen arbitrarily close to $1$ on $\overline D_r$ since $S$ misses this disc. Multiply an initial choice by the exponential of a polynomial approximating the negative of its logarithm there. Take $c$ arbitrarily small outside $g(P)$. The change preserves $C^1$ approximation on $K$ by Cauchy estimates and the avoidance on $M$ since the inverse transformation is close to the identity on $L_0$. Beyond $M$, either $|f|>r$ or $|g|>r$ and $|b(f)|$ is close to one when $|f|\le r$. Both cases keep the image out of $L_0\subset\mathbb B_{r/4}$. This proves the claim.
+\end{proof}
+
+\section{Consequences and the remaining obstruction}
+
+\begin{corollary}
+For every open Riemann surface there is a properly embeddable domain obtained by deleting a closed discrete set avoiding any preassigned meagre subset of the surface. In particular it can avoid any given countable union of smooth real curves.
+\end{corollary}
+\begin{proof}
+The complement of the meagre set is dense by the Baire theorem. Take it as $Q$ and take $A=\varnothing$.
+\end{proof}
+
+\begin{corollary}
+Let $R$ be a compact connected Riemann surface and $B\subsetneq R$ a nonempty closed set with connected complement. There exists a countable set $P\subset R\setminus B$ whose accumulation set is precisely $\partial B$ and for which $R\setminus(B\cup P)$ embeds properly into $\C^2$.
+\end{corollary}
+\begin{proof}
+Choose a closed discrete set $A$ in $R\setminus B$ accumulating on all of $\partial B$ by approximating finite $1/n$-nets of $\partial B$ from within the domain. Use Theorem~\ref{thm:main} with $Q=R\setminus B$. Since $P$ is discrete and closed in this domain, any accumulation points in $R$ belong to $\partial B$, and $A\subset P$ gives the reverse inclusion.
+\end{proof}
+
+\heading{Why division loses points}
+At a transverse node with regular first coordinate and common value $(s,v)$, one could instead choose a holomorphic numerator $g-u(f)$ with $u(s)=v$. Division by $f-s$ would extend at both branches and their two slopes would separate them. But a third point of that fibre with a different second coordinate becomes a pole. There may be infinitely many such points. Formula~\eqref{eq:division} makes no attempt to retain them. Requiring $P$ to be empty would require an additional argument.
+
+\heading{A separate issue}
+The density assumption alone cannot require $P$ to miss a compact set with nonempty interior. Theorem~\ref{thm:approx} uses an existing embedding there. A sequence of embeddings obtained using different dense sets need not converge on any common exhaustion of $X$. The results do not imply that every compact bordered surface embeds, nor that every open surface embeds without deletions.
+
+\begin{thebibliography}{9}\small
+\bibitem{kp} F. Kutzschebauch and P.-M. Poloni,
+\href{https://arxiv.org/abs/1811.08157}{Embedding Riemann surfaces with isolated punctures into the complex plane}, Proposition 2.2 and Corollaries 2.3--2.6.
+\bibitem{af} A. Alarc\'on and F. Forstneri\v c,
+\href{https://doi.org/10.1007/s10231-023-01418-8}{Embedded complex curves in the affine plane}, Ann. Mat. Pura Appl. \textbf{203} (2024), 1673--1701. \href{https://arxiv.org/abs/2301.10304}{Open manuscript}, Lemma 1.1.
+\bibitem{stein} F. Forstneri\v c, \href{https://doi.org/10.1007/978-3-319-61058-0}{Stein Manifolds and Holomorphic Mappings}, second edition, Springer, 2017. Background on Stein theory, approximation, interpolation and transversality.
+\end{thebibliography}
+\end{document}

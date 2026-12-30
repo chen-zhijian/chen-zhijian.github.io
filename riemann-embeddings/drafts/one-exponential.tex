@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Algebraization with one common exponential}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}One exponential}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries Algebraization with one common exponential\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent A candidate obstruction for a class of formulas in the open Riemann surface embedding problem. Both coordinates may have essential singularities and infinite valence. The restriction is on their joint form. This is a research draft, with no claim of priority or independent verification.
+
+\section{Statement and method}
+
+Let $R$ be a compact connected Riemann surface, $p\in R$ and $X=R\setminus\{p\}$. Denote by $\mathcal A$ the ring of meromorphic functions on $R$ holomorphic on $X$. These are the regular functions on the smooth affine curve $X$, using the classical algebraic structure on a compact Riemann surface.
+
+\begin{theorem}\label{thm:main}
+Suppose an injective holomorphic immersion $F:X\to\C^2$ is given by
+\begin{equation}\label{eq:family}
+ F(x)=\Phi(x,e^{H(x)}),\qquad
+ \Phi(x,s)=\sum_{j=-m}^m A_j(x)s^j,\qquad A_j\in\mathcal A^2,\quad H\in\OO(X).
+\end{equation}
+Then there is a proper algebraic embedding of $X$ in $\C^2$. If the algebraic map $\Phi:X\times\C^*\to\C^2$ is dominant, some constant $s_0\in\C^*$ gives such an embedding by $x\mapsto\Phi(x,s_0)$.
+\end{theorem}
+
+\noindent No growth bound on $H$ at $p$ is assumed. Properness of the original pair is unnecessary. In the dominant case we will choose the constant by centering the exponent so that the relations forced by coincidences become homogeneous. We claim no ambient automorphism carrying the original curve to the algebraic one.
+
+\begin{corollary}\label{cor:general}
+If $R$ has genus $g\ge2$ and $K_R\not\sim(2g-2)p$, no injective holomorphic immersion of the form \eqref{eq:family} exists. For fixed $R$ this excludes all but finitely many $p$. In particular it excludes every non-Weierstrass point of a hyperelliptic curve of genus at least two.
+\end{corollary}
+
+\begin{proof}
+A smooth closed affine plane curve $D(z,w)=0$ carries the nowhere vanishing algebraic differential $dz/D_w=-dw/D_z$. Pulled back to $X$ under the resulting algebraic embedding it has a meromorphic extension to $R$ with divisor supported at $p$, proving the necessary canonical class condition. The Abel--Jacobi map is injective on points of a positive genus curve, and multiplication by $2g-2$ on the Jacobian has finite fibres. Thus the condition holds only at finitely many points. A differential vanishing to order $2g-2\ge g$ at $p$ makes $p$ a Weierstrass point by the gap theorem.
+\end{proof}
+
+\heading{Strategy}
+For distinct $x,y$ consider the two algebraic equations
+\begin{equation}\label{eq:equal}
+ \Phi(x,s)=\Phi(y,t),\qquad s,t\in\C^* .
+\end{equation}
+If the algebraic incidence projects dominantly to $(x,y)$, local inverse branches near $(p,p)$ give an actual coincidence with $s=e^{H(x)},t=e^{H(y)}$. This is the part where the isolated end is used. If $H$ is meromorphic the mechanism is also related to exponential-algebraic closedness for dominant projections, as studied in \cite{akm}. We give the argument including an essential singularity.
+
+Thus only finitely many algebraic correspondences of pairs remain. Over each of them the equations have one-dimensional common zero sets in the two auxiliary variables. A zero-free exponential sum argument on the compactified correspondence forces a relation between the two exponents. Finite equivalence classes permit a common centering. After centering, scaling the exponent all the way to zero can create failures of embedding only at a fixed finite set. Persistence of isolated zeros, applied also to divided differences on the diagonal, then rules out those failures.
+
+\section{Meeting a dominant algebraic correspondence}\label{sec:meet}
+
+We first give a local fact. Write $u$ for a coordinate at a puncture with $u=0$ at the missing point.
+
+\begin{lemma}\label{lem:scales}
+Suppose $H$ is holomorphic on a punctured disc with an essential singularity at zero. There are $u_n\to0$, positive $N_n,M_n\to\infty$ and a real $\theta$ such that, locally uniformly in $\xi\in\C$,
+\begin{equation}\label{eq:scale}
+ \frac{H(u_n e^{-\xi/N_n})}{M_n}\ \longrightarrow\ e^{i\theta+\xi},
+ \qquad \log |u_n|^{-1}+\log N_n=o(M_n).
+\end{equation}
+The expressions need only be defined on each compact set for sufficiently large $n$.
+\end{lemma}
+
+\begin{proof}
+Split $H(1/z)=G(z)+O(1/z)$ near infinity with $G$ transcendental entire, by the Laurent expansion. Put
+\[
+ A(v)=\log\max_{|z|=e^v}|G(z)|,\qquad N(v)=A'_+(v).
+\]
+By the three-circles theorem $A$ is convex, and $N(v)$ increases to infinity since $G$ is transcendental. Work far enough out that $A,N>1$. For each $n$ choose $v_n\to\infty$ such that
+\begin{equation}\label{eq:stable}
+ N(v_n)\le A(v_n)^2,\qquad
+ N(v_n+2n/N(v_n))\le(1+1/n)N(v_n).
+\end{equation}
+Indeed the exceptional set for the first condition has finite length by integrating $A'/A^2$. For fixed $n$, group the $v$ by $a^j\le N(v)<a^{j+1}$ with $a=1+1/n$. A failure of the second condition must lie within $2n/a^j$ of the upper end of that interval, by monotonicity. The lengths sum to a finite number for $j\ge0$. Hence arbitrarily large choices are available.
+
+Set $N_n=N(v_n)$, $w_n=v_n+n/N_n$ and take $z_n$ of modulus $e^{w_n}$ where $|G(z_n)|=M_n=e^{A(w_n)}$. For $|\xi|\le n$, convexity and \eqref{eq:stable} give
+\[
+ \left|\frac{G(z_n e^{\xi/N_n})}{G(z_n)}\right|
+ \le \exp\big(\operatorname{Re}\xi+|\operatorname{Re}\xi|/n\big).
+\]
+Every subsequential holomorphic limit, after multiplication by $e^{-\xi}$, has modulus at most one and value one at zero. Normality and the maximum principle thus give convergence to $e^\xi$. Pass to a subsequence for the phase of $G(z_n)$. Take $u_n=1/z_n$. The omitted $O(1/z)$ term is negligible. Finally $A(w_n)$ grows faster than $w_n$ and $\log N_n\le2\log A(w_n)$. This proves \eqref{eq:scale}.
+\end{proof}
+
+\begin{lemma}\label{lem:dominant}
+Let $H\in\OO(X)$ be nonconstant. Suppose a locally closed algebraic subset $W$ of
+\[
+ (X^2\setminus\operatorname{diag})\times(\C^*)^2
+\]
+projects dominantly to $X^2$. Then $W$ contains points $(x,y,e^{H(x)},e^{H(y)})$ with $x,y$ arbitrarily close to $p$.
+\end{lemma}
+
+\begin{proof}
+\heading{Choosing algebraic branches}
+There is a nonempty Zariski open base $U\subset X^2\setminus\operatorname{diag}$ over which one can select points of $W$ on a finite unramified cover. To see this, take a closed point of the nonempty generic fibre over the function field of $X^2$. Its field is a finite separable extension of the function field. Take its closure and shrink the base to obtain a finite \'etale cover mapping to $W$. Equivalently one can use a primitive element, remove the discriminant and denominators, and write $s,t$ there as rational functions of a root. On any simply connected bidisc in $U$ a chosen sheet gives nonvanishing holomorphic branches $s,t$ solving their algebraic relations.
+
+Use local coordinates $u,v$ from the same chart at $p$ for $x,y$. There is a finite list of nonzero holomorphic germs $B(u,v)$ at $(0,0)$ whose common nonvanishing ensures membership in $U$ locally and bounds on the algebraic branches as follows. Include a germ vanishing on the local excluded set, including the diagonal and coordinate axes. Use polynomial equations for $s,t$ over the function field, clearing local denominators to make coefficients holomorphic. Include their nonzero leading and constant coefficients among the germs. The other coefficients are bounded near the origin. If all listed germs have modulus at least $e^{-E}$ on a parameter bidisc, the elementary root bounds for the polynomials and their reversals give
+\begin{equation}\label{eq:logbound}
+ |\log|s||+|\log|t||\le C(1+E).
+\end{equation}
+The branches here are taken on a simply connected parameter bidisc mapped into $U$.
+
+\heading{Choosing two boxes}
+Since $H$ is nonconstant, its isolated singularity is a pole or essential. In the latter case use Lemma~\ref{lem:scales} and put
+\[
+ u=u_n e^{-\xi/N_n},\qquad v=u_n e^{-\eta/N_n}.
+\]
+We claim there are distinct centres $\xi_0,\eta_0$ on the horizontal line of imaginary part $\pi/2-\theta$ and fixed small closed discs about them such that on their product, along a subsequence, each $|B|$ is bounded below by a fixed positive constant times a fixed power of $|u_n|/N_n$.
+
+Here are details for the claim. Factor out a power of $u$ from each germ so the restriction at $u=0$ does not vanish identically. By Weierstrass preparation the remaining factor, up to a unit, is a product of factors $v-\rho(u)$ with convergent Puiseux branches. One can obtain these expansions directly by taking the reduced polynomial, continuing its roots on a punctured disc and using a finite power cover to remove permutation monodromy. The roots are bounded so extend there. Choose a subsequence with $u_n/|u_n|$ convergent and work in one angular sector with all the branches fixed.
+
+A branch not asymptotic to $u$ has $|v-\rho(u)|\ge c|u_n|$ on bounded parameter sets for large $n$, by its leading term. For each of the finitely many branches asymptotic to $u$ take a subsequence on which
+\[
+ L_n=N_n\big(\rho(u_n)/u_n-1\big)\longrightarrow L\in\PP^1 .
+\]
+Since $\rho'(u)\to1$ in the sector, locally uniformly we have
+\[
+ \frac{N_n}{u_n}\big(v-\rho(u)\big)=\xi-\eta-L_n+o(1).
+\]
+Choose the two real parts so their difference avoids all the finite $L$ and zero, then take small discs with that property throughout. This proves the claim.
+
+If instead $H$ has a pole of order $d$, take a coordinate in which $H(u)=u^{-d}$, choose positive $u_n\to0$, set $N_n=d$, $M_n=u_n^{-d}$ and $\theta=0$. The scaled formula in \eqref{eq:scale} is exact. For each $B$ the first nonzero homogeneous term at $(e^{-\xi/d},e^{-\eta/d})$ stays away from zero on suitable small boxes centred at the indicated imaginary part. Indeed the ratio of the two coordinates at the centres can be any positive number, and there are only finitely many forbidden ratios. This gives the same claim in the pole case.
+
+\heading{Solving both equations}
+In either case \eqref{eq:logbound} holds on the boxes with
+\[
+ E=O\big(1+\log|u_n|^{-1}+\log N_n\big)=o(M_n).
+\]
+Choose holomorphic logarithms of $s,t$ there with imaginary parts at the centre bounded by $\pi$. On slightly smaller boxes both logarithms have modulus $o(M_n)$ by the Borel--Carath\'eodory estimate, applied on complex lines through the centre. Take integers $k_n,l_n$ such that
+\[
+ 2\pi i k_n/M_n\to e^{i\theta+\xi_0},\qquad
+ 2\pi i l_n/M_n\to e^{i\theta+\eta_0}.
+\]
+This is possible by the choice of imaginary parts. The two holomorphic functions
+\[
+ \frac{H(u)-2\pi i k_n-\log s}{M_n},\qquad
+ \frac{H(v)-2\pi i l_n-\log t}{M_n}
+\]
+converge uniformly on the smaller boxes to
+$e^{i\theta}(e^\xi-e^{\xi_0})$ and $e^{i\theta}(e^\eta-e^{\eta_0})$. They have a common zero near the centres for all large $n$ by stability of a simple zero. Exponentiating gives the required points. Nonvanishing of the listed germs ensured $x\ne y$.
+\end{proof}
+
+\section{A zero-free sum on a punctured compact curve}\label{sec:borel}
+
+Here we give the special case of the Borel-type argument needed for the one-dimensional correspondences. A proof is included to handle arbitrary orders of growth at the punctures.
+
+\begin{lemma}\label{lem:units}
+On a connected compact Riemann surface $S$ minus finitely many points, let $U_1,\ldots,U_m$ be nowhere zero holomorphic functions in a minimal complex linear dependence, meaning every proper subfamily is linearly independent. Then all quotients $U_i/U_j$ extend meromorphically to $S$.
+\end{lemma}
+
+\begin{proof}
+After absorbing constants and dividing by the last term we have
+\[
+ F_1+\cdots+F_a=1
+\]
+where the $F_i$ are linearly independent and zero-free. Near each puncture write $z$ for an exterior coordinate with the puncture at infinity. For $|z|$ large,
+\[
+ F_i(z)=z^{m_i}\exp(G_i(z)+B_i(z)),
+\]
+with $m_i\in\Z$, $G_i$ entire and $B_i$ holomorphic at infinity. This follows by removing the winding, taking a logarithm and splitting its Laurent series. Put
+\[
+ m(r,F)=\frac1{2\pi}\int_0^{2\pi}\log^+|F(re^{it})|\,dt,\qquad
+ T(r)=1+\log r+\sum_i m(r,e^{G_i}).
+\]
+Then $T$ is continuous nondecreasing for large $r$, and
+$T(r)\le C(1+\log r+\sum_i m(r,F_i))$.
+
+Differentiate the linear identity through order $a-1$. The matrix with entries $F_i^{(j)}/F_i$ for $0\le j<a$ has determinant $D$ not identically zero, by linear independence and the holomorphic Wronskian criterion. The system has right side $(1,0,\ldots,0)$ and unknowns $F_i$. Each entry is a polynomial in derivatives of the logarithms, with the row for $j=0$ equal to one.
+
+For $R>r$ large, derivatives of $G_i$ of positive order $j$ on the circle of radius $r$ have modulus at most
+\[
+ C_j R\big(T(R)+1\big)/(R-r)^{j+1}.
+\]
+Indeed use the Schwarz integral formula from the real part on the radius-$R$ circle. The mean absolute value of that real part is controlled by twice its mean positive part plus $|\operatorname{Re}G_i(0)|$. The other logarithmic derivatives from $m_i\log z+B_i$ are bounded. Hence for $r<R\le r+1$ the means $m(r,D)$ and those for the Cramer numerators are at most
+\[
+ C\big(1+\log R+\log T(R)+\log(1/(R-r))\big).
+\]
+The mean of $\log|D|$ is bounded below by $-C(1+\log r)$, since it is convex as a function of $\log r$ on the exterior annulus by subharmonicity. This remains true at circles containing zeros by local integrability. Thus $m(r,1/D)\le m(r,D)+C(1+\log r)$, and Cramer's rule gives
+\begin{equation}\label{eq:T}
+ T(r)\le C'\big(1+\log R+\log T(R)+\log(1/(R-r))\big).
+\end{equation}
+
+There are arbitrarily large $r$ with $T(r+1/T(r))\le2T(r)$. Otherwise iteration of $r\mapsto r+1/T(r)$ would double $T$ at each step while the radii stay bounded. On this sequence take $R=r+1/T(r)$ in \eqref{eq:T}. We get $T(r)=O(\log r)$ there, by absorbing a constant multiple of $\log T(r)$. The coefficients of each $G_i$ in positive degree $j$ are bounded by $C_j(T(r)+1)/r^j$ by the same real-part integral formula at zero. They vanish. Thus every $F_i$ extends meromorphically at that puncture, proving the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:sum}
+Let $Q_j$ be holomorphic functions on a compact connected curve minus finitely many points and $a_j$ nonzero meromorphic functions on its compactification. Suppose $\sum a_j e^{Q_j}$ is nonzero except at finitely many points and is not identically zero. Group its terms by $Q_j-Q_i$ constant. After combining each group, exactly one group is nonzero.
+\end{corollary}
+
+\begin{proof}
+Delete all poles and zeros of the coefficients and the sum, so that the terms and the sum are units. In any linear relation among finitely many units, the contribution from each class modulo meromorphic quotients vanishes separately. Indeed every relation is a linear combination of minimal relations by reducing support, and Lemma~\ref{lem:units} applies to each. A quotient $e^{Q_j-Q_i}$ meromorphic on the compactification has no zeros or poles there because it has winding zero at every puncture. It is therefore constant. The classes of terms are exactly the stated groups. Apply the relation assertion with the sum itself included as one more unit.
+\end{proof}
+
+\section{The algebraic incidence of distinct source points}\label{sec:incidence}
+
+We now prove Theorem~\ref{thm:main}. A constant $H$ already gives an algebraic pair. A nonconstant algebraic pair holomorphic on $X$ has a pole in some coordinate at $p$ by compactness, and hence is proper on $X$. If $\Phi$ is not dominant, its image is contained in an irreducible algebraic curve. Choose two independent linear forms each nonconstant on that curve. Each restricts to a function of bounded valence on the image curve by intersection with lines, hence also after composition with the injective $F$. Great Picard gives meromorphic extension of these functions at $p$, proving the result in this case too. A proper injective algebraic immersion here is a closed algebraic embedding. For instance the image is a closed analytic curve and an algebraically constructible subset of its Zariski closure, so equals the closure. It is smooth by the embedding, and the birational inverse is regular on the smooth curve.
+
+Henceforth assume $H$ nonconstant and $\Phi$ dominant. Write $W$ for \eqref{eq:equal} with $x,y\in X$, $x\ne y$ and $s,t\ne0$. Let $Z$ be the Zariski closure in $R^2$ of its projection to $(x,y)$. By Lemma~\ref{lem:dominant} it is proper, since otherwise $F$ is not injective. Its components are points and curves. The diagonal is not a component, since the projection is constructible, disjoint from the diagonal, and dense in $Z$.
+
+\heading{Persistence}
+There are no isolated solutions in $(s,t)$ of \eqref{eq:equal} for a fixed pair $x\ne y$. An isolated solution of two holomorphic equations in two variables has positive local degree and persists under small variation of $x,y$. This would put an open set in $Z$, impossible. Here and below the local degree fact can be obtained by restricting to a small ball without boundary zeros. A nearby regular value has finitely many preimages near an isolated zero, all with positive orientation, and the total multiplicity is positive by the local finite mapping theorem.
+
+\heading{The equivalence relation}
+Except for finitely many $x$, the function $\Phi_x:s\mapsto\Phi(x,s)$ is nonconstant, by dominance and the algebraic coefficients. For such $x$ let $C_x$ be the irreducible algebraic curve which is the closure of its image. For two such points $x\ne y$,
+\begin{equation}\label{eq:relation}
+ \Phi_x(\C^*)\cap\Phi_y(\C^*)\ne\varnothing
+ \quad\Longleftrightarrow\quad C_x=C_y .
+\end{equation}
+In fact two distinct irreducible curves have finite intersection, and the nonconstant parametrizations have finite fibres there. Any intersection would give an isolated solution. Conversely each parametrized image contains a nonempty Zariski open subset of its closure.
+
+Every curve component of $Z$ dominates both source factors. Otherwise some fixed $y$ would have $\Phi_y(\C^*)$ meeting $\Phi_x(\C^*)$ for generic $x$, by constructibility. If $\Phi_y$ is nonconstant this makes all generic $C_x$ equal, contradicting dominance of $\Phi$. If $\Phi_y$ is constant the generic images all contain one point, contradicting properness of $Z$ by taking generic pairs. The same holds with $x,y$ interchanged. In particular for generic $x$ its equivalence class under equality of $C_x$ is finite.
+
+\heading{The equations on a correspondence}
+Let $T$ be a curve component of $Z$, with function field $K=\C(T)$ and compact normalization $S$. The two coordinate functions in \eqref{eq:equal}, after subtraction, are Laurent polynomials in $s,t$ over $K$. They have a common nonunit factor. Moreover, for all but finitely many pairs of $T$, solutions in $(\C^*)^2$ are exactly the zeros of their Laurent polynomial greatest common divisor $D_T(s,t)$, specialized at that pair.
+
+To justify this, remove poles of the finitely many coefficients. Factor out the greatest common divisor in $K[s^{\pm1},t^{\pm1}]$, using the nonzero equation itself if the other equation vanishes identically. The remaining relatively prime equations have at most finitely many common solutions on the generic two-dimensional torus, and the same holds on a nonempty Zariski open part of $T$. This follows from the fibre dimension theorem, or from elimination over the function field after clearing denominators. Any remaining solution off the divisor of $D_T$ would be isolated, already ruled out. Since the original equations have solutions on an open part of $T$ by constructibility, $D_T$ is a nonunit. It has at least two monomials with different exponent vectors.
+
+Denote the two projections from the normalization by $x,y:S\to R$ and write $H_x=H\circ x$, $H_y=H\circ y$ on the complement of the points above $p$. Substitute $s=e^{H_x}$ and $t=e^{H_y}$. The resulting sum
+\begin{equation}\label{eq:poly}
+ \sum_{(i,j)}a_{ij}e^{i H_x+j H_y}
+\end{equation}
+is nonzero off a finite set by injectivity of $F$, since zeros there give coincidences. In \eqref{eq:poly} the letters $i,j$ are integer indices. By Corollary~\ref{cor:sum} at least two distinct monomials have exponents differing by a constant. Neither $H_x$ nor $H_y$ is constant. Consequently
+\begin{equation}\label{eq:linear}
+ H_y=L_T(H_x),\qquad L_T(z)=a_T z+b_T,\qquad
+ a_T\in\mathbb Q\setminus\{0\}.
+\end{equation}
+
+\heading{A common centre}
+The affine transformations $L_T$ generate a finite group. Reversing the two factors gives the inverse transformation, by nonconstancy in \eqref{eq:linear}. To see finiteness, start at a generic point $x_0$ and successively follow correspondences. Away from finitely many excluded points on each curve component, both projections are finite onto their images, \eqref{eq:linear} holds, and \eqref{eq:relation} gives equality of the curves $C_x$. We can choose the initial point so every prescribed finite word can be followed, with none of the intermediate points exceptional. More explicitly, discard the finite exceptional images in $R$ and all their iterated preimages under the finitely many finite correspondences. This discards at most a countable set. Every word then has its value at $H(x_0)$ among the $H$-values on a finite equivalence class. Choose two such starting points with distinct $H$-values. The images of these two numbers determine an affine transformation, giving only finitely many possibilities.
+
+A finite affine group has a common fixed point $c$, obtained by averaging the orbit of zero. If there are no correspondences take $c=0$. Thus with $J=H-c$ and $s_0=e^c$ we have $J_y=a_T J_x$ on every $T$.
+
+\section{Specializing the exponential}\label{sec:specialize}
+
+Consider the entire parameter family
+\begin{equation}\label{eq:homotopy}
+ F_\lambda(x)=\Phi(x,s_0e^{\lambda J(x)}),\qquad
+ \lambda\in\C,\qquad F_1=F .
+\end{equation}
+We first show that coincidences for the whole family can occur only at a fixed finite set of pairs. Off $Z$ none can occur. On each curve component $T$, the substituted polynomial becomes
+\begin{equation}\label{eq:scaled}
+ \sum_{\mu}
+ \left(\sum_{i+a_Tj=\mu}a_{ij}s_0^{\,i+j}\right)e^{\lambda\mu J_x}.
+\end{equation}
+At $\lambda=1$ the groups are precisely the groups modulo constant exponent differences. Since $J_x$ is nonconstant, exactly one inner coefficient in parentheses is a nonzero meromorphic function, by Corollary~\ref{cor:sum}. The coefficients are independent of $\lambda$. Thus outside its finitely many poles and zeros and the finitely many algebraic exceptions of Section~\ref{sec:incidence}, expression \eqref{eq:scaled} never vanishes for any $\lambda$, including zero. This proves the claimed fixed finite list of possible double pairs.
+
+\heading{Immersion away from a finite set}
+Since the diagonal is not a component of $Z$, only finitely many $x$ have $(x,x)\in Z$. Exclude these and the finitely many constant parametrizations. For any remaining $x_0$ there is a coordinate disc $U$ about $x_0$ with $(U\times U)\cap Z=\varnothing$. We claim that for every $s_*\in\C^*$ the base coordinate on $U$ locally factors holomorphically through $\Phi$ near $(x_0,s_*)$.
+
+Indeed the fibre of $\Phi$ through this point is locally isolated. Its first variable must be $x_0$, and the second ranges over a finite set by nonconstancy of $\Phi_{x_0}$. By the local finite mapping theorem the map, on suitable neighbourhoods, is a finite holomorphic map onto a small neighbourhood of its value. Write $u$ for the source coordinate on $U$. Over every regular value in that neighbourhood take the mean of the $u$-coordinates of the inverse images in the local finite map. All those $u$-coordinates coincide since $(U\times U)\cap Z=\varnothing$. The mean is holomorphic off the branch set, locally bounded, and hence extends across it. Its pullback equals $u$ by continuity. This proves the claim. In particular the differential along any local graph over $U$ is nonzero, since the graph followed by that local holomorphic function gives $u$. It follows that failures of immersion of $F_\lambda$ also belong to a fixed finite set, for all $\lambda$.
+
+\heading{Persistence at the endpoint}
+At each of the finitely many possible double pairs, the equality of the two values is a holomorphic condition on $\lambda$, false at $\lambda=1$. Each possible vanishing derivative likewise gives a proper analytic condition. Hence there is a sequence $\lambda_n\to0$ for which $F_{\lambda_n}$ is an injective immersion everywhere on $X$.
+
+If $F_0$ had a double pair of distinct points it would be isolated in the product of two disjoint coordinate discs, by the fixed finite list. The two coincidence equations would have a nearby common zero for $F_{\lambda_n}$, a contradiction. Similarly, in a coordinate $u$ near any critical point of $F_0$ consider the holomorphic divided difference
+\[
+ (u,v)\longmapsto
+ \frac{F_\lambda(u)-F_\lambda(v)}{u-v},
+\]
+extended by the derivative on the diagonal. Any zero at $\lambda=0$ is isolated, because ordinary double pairs and possible derivative zeros form a finite set. It too would persist, contradicting injectivity and immersion at $\lambda_n$. Thus $F_0=\Phi(\,\cdot\,,s_0)$ is an injective algebraic immersion and, as observed above, proper. This proves Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Examples and limits of the conclusion}
+
+\heading{Both coordinates can be transcendental}
+Take a smooth affine curve $y^2=x^5-1$, completed by its unique point at infinity. For a nonconstant entire $B$ with $e^B$ transcendental, apply the ambient automorphism
+\[
+ (x,y)\longmapsto (x e^{B(xy)},\, y e^{-B(xy)}).
+\]
+It has inverse given by negating $B$, since $xy$ is unchanged. Both coordinates acquire an essential singularity at infinity. The resulting embedding belongs to \eqref{eq:family}, and constant specialization recovers an algebraic embedding up to rescaling.
+
+\heading{A restriction on a proposed construction}
+If $R$ has genus two, any point which is not a branch point of its hyperelliptic projection is excluded by Corollary~\ref{cor:general}. For example on the completion of $y^2=(x^2-1)(x^2-2)(x^2-3)$ take $p=(0,\sqrt{-6})$. Even allowing arbitrary positive and negative powers of a common exponential and arbitrary pole orders of the coefficients at $p$ does not give an injective immersion of the prescribed form. This leaves open embeddings by unrestricted pairs.
+
+\heading{Precise scope}
+The coefficients in \eqref{eq:family} must be holomorphic on $X$. Cancellation of coefficient poles in the interior by specially chosen exponential values would not in general persist in \eqref{eq:homotopy}. The proof uses a single shared exponential with a global logarithm. It supplies no reduction of arbitrary holomorphic pairs to this form. The dominant intersection lemma involves two auxiliary variables and a two-dimensional source product. Replacing one exponential by several unrelated ones would require additional arguments.
+
+\begin{thebibliography}{9}\small
+\bibitem{akm} V. Aslanyan, J. Kirby and V. Mantova, \href{https://arxiv.org/abs/2105.12679}{A geometric approach to some systems of exponential equations}, in particular the dominant projection case for algebraic tori. The local argument in Section~\ref{sec:meet} is given independently.
+\bibitem{af} A. Alarc\'on and F. Forstneri\v c, \href{https://arxiv.org/abs/2301.10304}{Embedded complex curves in the affine plane}, Ann. Mat. Pura Appl. \textbf{203} (2024), 1673--1701. Context for the unrestricted embedding problem.
+\end{thebibliography}
+\end{document}

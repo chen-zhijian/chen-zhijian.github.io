@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.01in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152A40}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rulecolor}{HTML}{99BBB9}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A boundary braid test for holomorphic lifts}}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\small\sffamily\color{sea}Open Riemann surfaces\hfil\color{ink}Boundary braids}%
+\def\@oddfoot{\small\sffamily\color{ink}Research draft \quad / \quad 29 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\val}{\operatorname{val}}\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{sea}SEVERAL COMPLEX VARIABLES\quad / \quad RESEARCH NOTE\qquad 29 DECEMBER 2026}
+\par\smallskip
+\noindent{\color{ink}\LARGE\bfseries A boundary braid test for holomorphic lifts\par}
+\medskip
+\noindent{\color{rulecolor}\rule{\textwidth}{0.9pt}}
+
+\noindent Fix a proper finite projection of a compact bordered Riemann surface onto the disc. Can one find a holomorphic second coordinate giving an embedding? This note reduces the question to crossing orders on boundary circles and real linear inequalities on meromorphic differentials. The test for a fixed order has a finite certificate when it succeeds. The choice of an order and of a projection remains a separate problem. These are working arguments with no assertion of priority or independent verification.
+
+\section{The test}\label{sec:test}
+
+Let $M$ be a connected compact bordered Riemann surface of genus $g$ with $r\ge1$ analytic boundary components. Write $\widehat M$ for its double, with reflection $\tau$ and genus
+\[
+ G=2g+r-1=\operatorname{rank} H_1(M,\Z).
+\]
+An object on the double is called real if it is invariant under reflection followed by complex conjugation. In particular real differentials have real values on the oriented boundary. We use the positive orientation with the interior on the left.
+
+Suppose $f:M\to\overline\D$ is holomorphic on a neighbourhood, is a proper map of interiors of degree $d$, and maps the boundary onto the circle without critical points there. The total interior ramification, counting multiplicity, is
+\begin{equation}\label{eq:b}
+ b=d-\chi(M)=d-1+G
+\end{equation}
+by Riemann--Hurwitz. We do not require simple branching. A lift on $M$ means a $C^\infty$ function $h$ holomorphic in the interior for which $(f,h)$ is an injective immersion up to and including the boundary.
+
+\heading{Boundary data}
+Follow the $d$ sheets $x$ of $f^{-1}(e^{it})$ in the positive direction around the circle. An order of the sheets may change only at finitely many distinct times, each time by swapping two adjacent entries. Require the order to be single-valued on the circle, accounting for the actual monodromy of the sheets. Choose a nonnegative integer $k$ and an order with exactly
+\[
+ \ell=b+2k
+\]
+swaps. Mark $k$ of them. At each marked swap $e$ let $p_e$ be the point moving from lower to higher rank and $q_e$ the point moving from higher to lower rank. The ranks refer to the increasing real parts of a prospective lift.
+
+\begin{theorem}\label{thm:test}
+A lift exists if and only if there are such data for which \emph{no nonzero} real meromorphic differential $\omega$ on $\widehat M$ satisfies both of the following conditions.
+\begin{enumerate}
+ \item The only allowed poles are simple poles at $p_e,q_e$ for marked swaps. The residues there are $c_e,-c_e$ respectively, with $c_e\ge0$. Zero residues mean no pole.
+ \item At each time other than a swap, write $x_1(t),\ldots,x_d(t)$ in the chosen order. For every $1\le a<d$,
+ \begin{equation}\label{eq:dual}
+ \sum_{i=1}^a \omega_{x_i(t)}\big(x'_i(t)\big)\ \le\ 0 .
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+A mark prescribes a negative crossing. Only the marked signs have to be imposed. The number \eqref{eq:b} forces all other signs once the marked ones hold. For a purely positive order take $k=0$, so the candidate differentials form just the $G$-dimensional real space of holomorphic differentials on the double.
+
+\section{Boundary values and signs}\label{sec:moments}
+
+Choose a real basis $\alpha_1,\ldots,\alpha_G$ of the real holomorphic differentials on $\widehat M$. For each marked swap take a real differential $\eta_e$ with simple poles only at $p_e,q_e$ and residues $1,-1$. Such differentials exist by the theorem on differentials of the third kind, or Riemann--Roch and averaging with the reflected conjugate. Changing the choice adds a real holomorphic differential.
+
+\begin{lemma}\label{lem:periods}
+A real smooth function $u$ on $\partial M$ is the real part of a smooth function $h=u+iv$ holomorphic in $M^\circ$ if and only if
+\begin{equation}\label{eq:period}
+ \int_{\partial M}u\,\alpha_j=0\qquad(1\le j\le G).
+\end{equation}
+When these hold,
+\begin{equation}\label{eq:hilbert}
+ \pi(v(p_e)-v(q_e))=-\operatorname{PV}\int_{\partial M}u\,\eta_e .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Necessity in \eqref{eq:period} follows by integrating $h\alpha_j$ and taking real parts. The $G$ conditions are independent since a real holomorphic differential vanishing along the boundary vanishes identically. Conversely, solve the Dirichlet problem for $u$. The harmonic conjugate exists precisely when its closed differential has zero periods, which imposes at most $G$ real linear conditions. This proves sufficiency by codimension. Smooth boundary regularity gives smoothness up to the boundary.
+
+For \eqref{eq:hilbert} integrate $h\eta_e$ after indenting into the surface by small semicircles at the two poles. Each indentation runs clockwise, so its limiting contribution is $-i\pi$ times the residue of $\eta_e$ times the value of $h$. Thus the principal value integral of $h\eta_e$ equals $i\pi(h(p_e)-h(q_e))$. Taking real parts gives \eqref{eq:hilbert}. Use symmetric cuts in the angular parameter near each pole.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Suppose $h$ is smooth on $M$, holomorphic on its interior, and separates all boundary fibres. Assume the real parts have only transverse pair crossings with distinct times. At such a crossing put $p$ for the upward moving sheet and $q$ for the downward moving one. Count the crossing as negative if $v(p)>v(q)$ and positive otherwise. If $n_-$ is the number of negative crossings, then
+\begin{equation}\label{eq:winding}
+ \ell-2n_-\ \ge\ b ,
+\end{equation}
+with equality precisely when $(f,h)$ is an injective immersion on $M$.
+\end{lemma}
+
+\begin{proof}
+On the base form the holomorphic discriminant
+\[
+ \Delta(z)=\prod_{i<j}(h(x_i)-h(x_j))^2,\qquad f(x_i)=z.
+\]
+It is single-valued and extends across branch values by boundedness. On the boundary it is nonzero. Its winding is the signed number of crossings. To see the sign directly, off crossings take the argument of each difference, ordered larger real part minus smaller, in $(-\pi/2,\pi/2)$. At an upward crossing with $v(p)>v(q)$ the argument jumps from $-\pi/2$ to $\pi/2$. The sum of doubled arguments then jumps by $2\pi$ and one subtracts $2\pi$ for a continuous lift. With the other sign the correction is $+2\pi$. The sorted sum returns to its initial value after one circuit. This proves the count.
+
+At an interior point of local degree $m$ use $z-z_0=s^m$. The $m$ entries $h(\zeta^i s)$, with $\zeta$ a primitive $m$-th root of unity, have differences vanishing at least to order one in $s$. Their squared product over unordered pairs contributes order at least $m-1$ in $z-z_0$. For $m>1$ equality holds exactly when $dh/ds$ is nonzero at zero. Products between distinct source points over $z_0$ contribute extra positive order exactly at coincidences of their $h$-values. These statements can also be read in a common root parameter for all cycles above $z_0$. Summing and applying the argument principle gives \eqref{eq:winding} and its equality condition. On the boundary $f$ is already unramified.
+\end{proof}
+
+\section{Proof of the test}\label{sec:finite}
+
+The map $f$ extends to the double by $f(\tau x)=1/\overline{f(x)}$ as a meromorphic map to the sphere. For every differential $\omega$ in the real span of the $\alpha_j$ and the $\eta_e$ we have
+\begin{equation}\label{eq:trace}
+ \sum_{i=1}^d \omega_{x_i(t)}(x_i'(t))=0
+\end{equation}
+off the swaps. Indeed, the trace of the differential to the sphere is holomorphic at branch values, by summing in a local power coordinate. Its possible simple poles on the circle have zero residue since $p_e,q_e$ lie over the same value with opposite residues. A holomorphic differential on the sphere is zero.
+
+Let $\Omega$ be the vector of differentials $(\alpha_1,\ldots,\alpha_G,(\eta_e)_e)$ and form the real vectors
+\[
+ V_a(t)=\sum_{i=1}^a\Omega_{x_i(t)}(x_i'(t)),\qquad 1\le a<d,
+\]
+off all swap times. If $u$ realizes the prescribed order with equality at the indicated swaps, define
+\[
+ \mathcal M(u)=-\operatorname{PV}\int_{\partial M}u\,\Omega .
+\]
+By \eqref{eq:trace} and summation by parts,
+\begin{equation}\label{eq:gap}
+ \mathcal M(u)=\int_0^{2\pi}\sum_{a=1}^{d-1}
+       \big(u(x_{a+1}(t))-u(x_a(t))\big)V_a(t)\,dt.
+\end{equation}
+The right-hand side is integrable. At a marked crossing the only partial sum which can have an uncancelled pole is the one separating those two adjacent ranks, and their gap vanishes there. For the other partial sums the residues cancel. Thus the formula follows by cutting out the same small angular interval on all sheets and taking the limit.
+
+\begin{proof}[Necessity in Theorem~\ref{thm:test}]
+Given a lift, a small holomorphic perturbation of $h$ makes all the boundary real crossings transverse and at distinct times. Indeed values and first derivatives on a finite set of distinct boundary points can be varied independently by functions holomorphic on a neighbourhood of $M$, by interpolation on a slightly larger open Riemann surface. Vanishing of a real difference and its derivative imposes two real conditions in one variable. Two distinct simultaneous pair equalities impose two independent real conditions, including when they share one point. Ordinary parametric transversality in finitely many sheet charts gives the assertion, since compactness allows finitely many perturbation directions. Embeddedness persists under small $C^1$ perturbations.
+
+By Lemma~\ref{lem:count} we have $\ell=b+2k$ with $k=n_-$. Mark exactly the negative crossings. By Lemma~\ref{lem:periods}, $\mathcal M(u)$ is zero in its first $G$ coordinates and strictly positive in its last $k$. Pair \eqref{eq:gap} with the coefficients of any nonzero differential allowed in the theorem. The left side is nonnegative by the signs of the residues, while the right side is strictly negative. Indeed all the gaps are positive away from the swaps and the partial sums are nonpositive. If they all vanish identically, \eqref{eq:trace} gives vanishing on all the sheets, hence vanishing of the differential. This contradiction proves necessity.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{thm:test}]
+Suppose there is no such differential. The case $G+k=0$ has no linear constraints, so one can use the initial order function constructed below directly. Otherwise the following family of open sets covers the unit sphere of $\RR^{G+k}$, with coordinates written $(\lambda,c)$, with one open set for each of the indicated inequalities.
+\[
+ \{c_e<0\}\quad(1\le e\le k),\qquad
+ \{\langle(\lambda,c),V_a(t)\rangle>0\}\quad(1\le a<d).
+\]
+In fact a point missed by the cover is exactly the coefficient vector of a forbidden differential after normalization. The coefficients are unique by the prescribed residues and the choice of a basis.
+
+Choose a finite subcover. For each selected $V_a(t)$ take a nonnegative smooth bump of integral one on a very small interval about $t$ away from the swaps. Replace the vector by its average $W$ against that bump. The cover persists, since for the finite subcover the maximum of the defining linear functions, including the functions $-c_e$, has a strictly positive minimum on the sphere. Consequently the finitely many averaged vectors $W$ together with the negatives of the last $k$ standard basis vectors $-E_e$ generate all of $\RR^{G+k}$ by nonnegative combinations. Otherwise a supporting or separating hyperplane for their convex hull would contradict the positive maximum property.
+
+\heading{Building the real parts}
+Choose a smooth initial order function $u_0$ on the boundary, taking the rank as value except near the swaps. In a small neighbourhood of each swap smoothly exchange the two adjacent heights with exactly one transverse crossing at the indicated time, remaining between their initial heights. This is consistent globally by the boundary monodromy condition. Each averaged vector $W$ can be added to $\mathcal M(u_0)$ with any nonnegative coefficient, by adding that multiple of the corresponding bump to all sheets of rank greater than $a$ on its supporting interval. This increases just that gap in \eqref{eq:gap}, changes no crossings and leaves the swap neighbourhoods unchanged after shrinking them as necessary.
+
+Express $T-\mathcal M(u_0)$ as a nonnegative combination of the $W$ and $-E_e$, where the first $G$ entries of $T$ are zero and the last $k$ entries are one. Use just the $W$ terms to modify $u_0$. The resulting $u$ has zero moments in the first $G$ entries and moments at least one in the last $k$. This follows by moving the terms $-E_e$ to the other side. If there are no marks the target is the zero vector.
+
+\heading{Recovering the lift}
+By Lemma~\ref{lem:periods} we obtain $h=u+iv$ with the marked crossings strictly negative. At each unmarked crossing, ensure distinct imaginary parts by arbitrarily small holomorphic interpolation on the finite set of crossing points, keeping real parts at those points unchanged and retaining the marked signs. The real crossings stay transverse at the same times and no new ones arise by $C^1$ closeness. Thus the boundary fibres are separated. Lemma~\ref{lem:count} now gives
+\[
+ b\le\ell-2n_-\le\ell-2k=b.
+\]
+Its equality statement proves that $(f,h)$ embeds the whole compact surface.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+For fixed data with $G+k>0$, a successful test can be witnessed by finitely many ordinary times and ranks. It suffices that the convex hull of the corresponding $V_a(t)$ and the $-E_e$ contains zero in its interior in $\RR^{G+k}$.
+\end{corollary}
+\begin{proof}
+This is precisely the finite subcover argument before averaging. The strict condition persists under small changes of the selected times within their order intervals.
+\end{proof}
+
+\section{Applications and scope}\label{sec:scope}
+
+\heading{Degree two}
+Here is a check of the positive-order case. Up to the boundary there is a holomorphic function whose square is $\prod_{\nu=1}^{b}(f-z_\nu)$, where the $z_\nu$ are the branch values. Indeed on the regular base the monodromy of a square root of that polynomial is exactly the monodromy of the double cover, since meridians about the individual values all exchange the sheets. The root on the cover extends at the branch points with simple zeros. Call this function $h$. It gives a lift. The argument of $\prod_\nu(e^{it}-z_\nu)$ increases strictly, as
+\[
+ \frac{d}{dt}\arg(e^{it}-z_\nu)=
+ \operatorname{Re}\frac{e^{it}}{e^{it}-z_\nu}>0 .
+\]
+It follows directly that the real parts of the two roots cross exactly $b$ times, all positively. Thus the data can be taken with $k=0$ and the test involves only holomorphic differentials. This recovers a familiar case. We have no general argument allowing $k=0$ in higher degrees.
+
+\heading{From a bordered piece to an inner projection}
+The following consequence allows the initial projection to be chosen on a slightly larger surface. It concerns an embedding on a neighbourhood of a compact set, which is the input one would like for the bordered embedding theorem of Forstneri\v c and Wold \cite{fw}.
+
+\begin{corollary}\label{cor:border}
+Let $K$ be a connected smoothly bounded compact domain in an open Riemann surface. The following are equivalent.
+\begin{enumerate}
+ \item A neighbourhood of $K$ admits a holomorphic embedding into $\C^2$.
+ \item In every neighbourhood of $K$ there is a compact bordered domain $M$ with $K\subset M^\circ$, analytic boundary and a finite projection $f$ as in Section~\ref{sec:test} passing the test of Theorem~\ref{thm:test} for some boundary data.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The reverse implication follows by restricting the lift. Conversely choose a slightly larger smooth compact bordered domain $L$ in the given neighbourhood and in the embedding neighbourhood, with $K$ Runge in $L^\circ$, by adding short boundary collars. By \cite[Lemma 1.1]{af} one can approximate the embedding on $K$ by an embedding of $L$ with boundary outside a ball of arbitrarily large radius $6R$, taking $R$ so large that the image of $K$ stays within the ball of radius $R/2$. Apply the boundary shear lemma from \cite[Lemma 5]{dd}, close to the identity in the radius-$R$ ball. The first coordinate $F$ then has modulus greater than $R$ on the outer boundary and less than $3R/4$ on $K$.
+
+Choose a regular radius $s$ between $3R/4$ and $R$, and take the closed component of $\{|F|\le s\}$ containing $K$. It lies in $L^\circ$ and has analytic boundary. On it $f=F/s$ is a finite proper projection with the given second coordinate as lift. Theorem~\ref{thm:test} proves the claim.
+\end{proof}
+
+\heading{Connection with infinite projections}
+For a fixed function $f:X\to\C$ satisfying the projection hypotheses of the companion draft \cite{ip}, one may apply the test to compact components above successively larger closed discs with regular boundaries, after rescaling. If the test succeeds on all such pieces in a connected exhaustion, Theorem 1.1 of \cite{ip} gives a global injective holomorphic immersion with first coordinate $f$. With locally finite critical values the result is an embedding. One still needs control of escape in the second coordinate for properness. Section~\ref{sec:fibre} describes how to include that control in the linear tests.
+
+\section{Adding escape on one fibre}\label{sec:fibre}
+
+\heading{Interior differences}
+Let $p,q,y_1,\ldots,y_m$ be distinct points on a common regular interior fibre of the finite map in Section~\ref{sec:test}. For a point $y$ among $q,y_1,\ldots,y_m$ and $\lambda\in\C$, choose a real differential $\beta(y,\lambda)$ on $\widehat M$ with simple poles only at $y,p,\tau y,\tau p$ and residues
+\[
+ \frac{i\lambda}{2\pi},\quad -\frac{i\lambda}{2\pi},
+ \quad \overline{\frac{i\lambda}{2\pi}},\quad
+ -\overline{\frac{i\lambda}{2\pi}}
+\]
+respectively. These sum to zero. Its trace to the sphere is still zero since the residues cancel separately on each of the two fibres. By the ordinary residue theorem on $M$,
+\begin{equation}\label{eq:inside}
+ -\int_{\partial M}u\,\beta(y,\lambda)=
+ \operatorname{Re}\big(\lambda(h(y)-h(p))\big).
+\end{equation}
+
+Fix real numbers $L_i>0$ and complex numbers $\lambda_i$ of modulus one. Enlarge the basis of equality constraints and the list of strict positive constraints as follows.
+\begin{align*}
+ \text{Equalities}\quad &\alpha_1,\ldots,\alpha_G,\quad \beta(q,-i),\\
+ \text{Inequalities}\quad &(\eta_e)_e,\quad \beta(q,1),\quad
+  \big(\beta(y_i,\lambda_i)-L_i\beta(q,1)\big)_{i=1}^m .
+\end{align*}
+Use this combined list in place of $\Omega$ in Section~\ref{sec:finite}, with the negatives of the standard basis vectors for all strict positive constraints.
+
+\begin{proposition}\label{prop:augmented}
+For some order and marks, the enlarged convex hull test succeeds if and only if there is a lift on $M$ such that
+\[
+ h(p)=0,\qquad h(q)=1,\qquad
+ \operatorname{Re}(\lambda_i h(y_i))>L_i\quad(1\le i\le m).
+\]
+\end{proposition}
+
+\begin{proof}
+The enlarged list is real linearly independent. First look at residues at the $y_i$, then the two independent real directions at $q$, then at the marked boundary points and finally at the holomorphic basis. The trace and gap identities still hold. By \eqref{eq:inside} the new constraints make $h(q)-h(p)$ positive real and impose the desired inequalities after subtracting $h(p)$ and dividing by this positive number. The proof in Section~\ref{sec:finite} therefore applies verbatim, with interpolation fixing the designated interior values whenever the real crossings are made generic or the imaginary boundary differences are perturbed. Such interpolation is independent of the prescribed boundary jets. The last positive scaling preserves all orders and signs.
+\end{proof}
+
+\begin{corollary}\label{cor:proper}
+Suppose $f:X\to\C$ is almost proper, of infinite valence, with simple critical points of distinct and locally finite critical values. Enumerate a regular fibre as $p,q,y_1,y_2,\ldots$. Choose a nested connected exhaustion by compact components of inverse images of closed discs about zero with regular boundaries and with $p,q$ in the interior. Then $f$ has a proper lift if and only if there are $L_i>0$ tending to infinity and unit complex numbers $\lambda_i$ such that on every piece the enlarged convex hull test succeeds for some order and marks, using the points of that fibre present in the piece.
+\end{corollary}
+
+\begin{proof}
+A proper lift, normalized on $p,q$, has $|h(y_i)|\to\infty$. Choose $\lambda_i$ making $\lambda_i h(y_i)$ positive real and take $L_i=|h(y_i)|/2$. Each restriction passes the enlarged test. Conversely apply Proposition~\ref{prop:augmented} to each piece, rescaling the first coordinate to the unit disc. For each fixed $A>0$, at most $2+\#\{i:L_i\le A\}$ points of the regular fibre have second coordinate of modulus at most $A$, uniformly on the pieces. Theorem 1.2 of \cite{ip} gives the desired proper lift.
+\end{proof}
+
+\heading{What remains}
+The criterion uses strict convex hull inclusion involving only finitely many evaluations at any one successful stage. It does not bound the necessary number of swaps, supply suitable orders or show that the bounds $L_i$ can be chosen. The existence of a projection satisfying the stated hypotheses, proved in \cite[Proposition 5.1]{ip}, therefore does not settle the embedding problem.
+
+\begin{thebibliography}{9}\small
+\bibitem{fw} F. Forstneri\v c and E. F. Wold, \href{https://arxiv.org/abs/0708.2887}{Bordered Riemann surfaces in $\C^2$}, J. Math. Pures Appl. \textbf{91} (2009), 100--114.
+\bibitem{af} A. Alarc\'on and F. Forstneri\v c, \href{https://arxiv.org/abs/2301.10304}{Embedded complex curves in the affine plane}, Ann. Mat. Pura Appl. \textbf{203} (2024), 1673--1701.
+\bibitem{dd}\emph{Proper plane embeddings after discrete deletions}, companion working draft, 29 December 2026.
+\bibitem{ip}\emph{Compactness for infinite holomorphic projections}, companion working draft, 29 December 2026.
+\end{thebibliography}
+\end{document}
