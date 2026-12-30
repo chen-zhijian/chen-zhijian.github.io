@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dolbeault vanishing and Steinness | Zhijian Chen</title>
+  <meta name="description" content="A research monograph by Zhijian Chen on the converse to Cartan’s theorem B for holomorphic forms. Read the book, browse the chapters or download the sources and original notes.">
+  <meta name="theme-color" content="#f5f7fb">
+  <link rel="canonical" href="https://chen-zhijian.github.io/dolbeault-steinness/">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #243047;
+      --muted: #536079;
+      --blue: #284fbf;
+      --line: #dbe1ed;
+      --paper: #fff;
+      --background: #f5f7fb;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; color: var(--ink); background: var(--background);
+      font: 16px/1.65 Arial, "Microsoft YaHei", sans-serif; -webkit-text-size-adjust: 100%; }
+    a { color: var(--blue); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    p, h1, h2, h3, ul, ol { margin: 0; }
+    p + p { margin-top: .8rem; }
+    .container { width: min(100% - 48px, 960px); margin-inline: auto; }
+    .skip { position: absolute; left: 20px; top: -100px; background: white; padding: 9px; }
+    .skip:focus { top: 8px; }
+    header, nav, footer, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.5rem; }
+    header, footer { justify-content: space-between; padding-block: 1.5rem; }
+    header { border-bottom: 1px solid var(--line); }
+    header a, footer a { text-decoration: none; }
+    .name { color: var(--ink); font-weight: 700; }
+    nav, footer { font-size: .91rem; color: var(--muted); }
+    nav a { color: var(--muted); }
+    header a:hover, footer a:hover { text-decoration: underline; }
+    .opening { padding: clamp(2rem, 6vw, 4rem) 0 2.4rem; }
+    .eyebrow { color: var(--blue); font-size: .78rem; letter-spacing: .105em; text-transform: uppercase; font-weight: 700; }
+    h1, h2, h3 { text-wrap: balance; }
+    h1 { font: 400 clamp(2.25rem, 5.7vw, 3.8rem)/1.12 var(--serif); letter-spacing: -.035em; margin: .7rem 0 .65rem; }
+    .byline { color: var(--muted); }
+    .question { max-width: 45rem; margin-block: 1.7rem 1.4rem; border-left: 3px solid var(--blue);
+      padding: .15rem 0 .15rem 1.35rem; font: 1.25rem/1.48 var(--serif); }
+    .formula { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem 1.7rem;
+      font-size: 1.4rem; margin: .55rem 0 .65rem; }
+    math { font-family: "Cambria Math", "STIX Two Math", math; }
+    .summary { max-width: 53rem; }
+    .actions { margin-top: 1.35rem; font-size: .94rem; }
+    .primary { background: var(--blue); color: white; text-decoration: none;
+      border-radius: 4px; padding: .7rem 1.1rem; font-weight: 700; }
+    .primary:hover { background: #183d9b; }
+    .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 7px;
+      padding: clamp(1.2rem, 4vw, 2.5rem); }
+    h2 { font: 400 clamp(1.75rem, 3.4vw, 2.28rem)/1.2 var(--serif); letter-spacing: -.018em; margin-bottom: .5rem; }
+    .hint, .group p, .page, .fine { color: var(--muted); font-size: .92rem; }
+    .group { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 3rem;
+      border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.5rem; }
+    h3 { font-size: 1rem; line-height: 1.45; margin-bottom: .45rem; }
+    .toc { padding-left: 1.85rem; font-variant-numeric: tabular-nums; }
+    .toc li { padding-left: .25rem; }
+    .toc li::marker { color: var(--muted); font-size: .9375rem; }
+    .toc li + li, .notes li + li { margin-top: .55rem; }
+    .toc a, .references, .notes li { display: flex; align-items: baseline; justify-content: space-between; gap: .85rem; }
+    .toc a, .references, .notes a { text-decoration: none; }
+    .toc a:hover, .references:hover, .notes a:hover { text-decoration: underline; }
+    .references { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.2rem; font-weight: 700; }
+    .page { white-space: nowrap; font-weight: 400; font-variant-numeric: tabular-nums; }
+    .supplement { margin-top: 2.5rem; }
+    .supplement > p { max-width: 52rem; }
+    .downloads { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; margin-top: 1.1rem; }
+    .downloads a { font-weight: 700; }
+    .notes { list-style: none; padding: 0; margin-block: 1.2rem 1.5rem; }
+    .notes li { border-bottom: 1px solid var(--line); padding-bottom: .58rem; }
+    .fine { max-width: 53rem; }
+    #pluripotential { margin: 1.7rem 0 2.6rem; }
+    footer { border-top: 1px solid var(--line); }
+    code { font-size: .95em; }
+    @media (max-width: 740px) {
+      .container { width: calc(100% - 32px); }
+      .group { grid-template-columns: 1fr; gap: .9rem; }
+      header, footer { padding-block: 1.05rem; gap: .45rem .9rem; }
+      nav, .actions { gap: .8rem 1.1rem; }
+      .formula { font-size: 1.28rem; }
+      .question { padding-left: .95rem; font-size: 1.17rem; }
+      .paper { padding: 1.35rem 1rem; }
+      .toc { padding-left: 1.45rem; }
+      .toc a, .notes li { gap: .65rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to the monograph</a>
+  <header class="container">
+    <a class="name" href="/#dolbeault-steinness">Zhijian Chen <span lang="zh-Hans">陈智健</span></a>
+    <nav aria-label="Monograph">
+      <a href="#chapters">Chapters</a>
+      <a href="#source">Source</a>
+      <a href="#notes">Research records</a>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    <section class="opening" aria-labelledby="title">
+      <p class="eyebrow">Research monograph</p>
+      <h1 id="title">Dolbeault vanishing and Steinness</h1>
+      <p class="byline">Zhijian Chen &nbsp;·&nbsp; 16 chapters &nbsp;·&nbsp; 110 pages</p>
+      <div class="question">
+        <p>Let <i>X</i> be a complex manifold. Suppose its sheaves of holomorphic differential forms satisfy</p>
+        <div class="formula">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="H to the q of X with coefficients in the sheaf of holomorphic p-forms equals zero">
+            <msup><mi>H</mi><mi>q</mi></msup><mo>(</mo><mi>X</mi><mo>,</mo><msubsup><mi mathvariant="normal">Ω</mi><mi>X</mi><mi>p</mi></msubsup><mo>)</mo><mo>=</mo><mn>0</mn>
+          </math>
+          <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="for p at least zero and q positive">
+            <mo>(</mo><mi>p</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width=".35em"></mspace><mi>q</mi><mo>&gt;</mo><mn>0</mn><mo>)</mo><mo>.</mo>
+          </math>
+        </div>
+        <p>Must <i>X</i> be Stein?</p>
+      </div>
+      <p class="summary">The book gives an affirmative answer for complex surfaces and for manifolds admitting a holomorphic map to complex Euclidean space with all fibers of dimension at most two. A separate argument treats smooth quasi-projective threefolds under the same analytic vanishing hypothesis.</p>
+      <p class="summary">The general implication remains unresolved here. The first case left by the dimension reduction is a threefold with only constant holomorphic functions.</p>
+      <div class="actions">
+        <a class="primary" href="/papers/dolbeault-steinness.pdf" type="application/pdf">Read the monograph</a>
+        <a href="/papers/dolbeault-steinness.pdf" type="application/pdf" download>Download PDF</a>
+        <a href="https://github.com/chen-zhijian/dolbeault-steinness">GitHub repository</a>
+      </div>
+    </section>
+    <section class="paper" id="chapters" aria-labelledby="guide">
+      <h2 id="guide">Chapter guide</h2>
+      <p class="hint">Each title links to the first page of the chapter in the PDF. Page numbers are included for readers that open at the beginning.</p>
+        <section class="group">
+          <div>
+            <h3>The problem</h3>
+            <p>From the classical converse with coherent sheaves to the restrictions that follow from testing holomorphic forms.</p>
+          </div>
+          <ol start="1" class="toc">
+            <li><a href="/papers/dolbeault-steinness.pdf#page=4"><span>The converse problem</span><span class="page">p. 4</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=10"><span>Cohomology, supports and level spaces</span><span class="page">p. 10</span></a></li>
+          </ol>
+        </section>
+        <section class="group">
+          <div>
+            <h3>Surfaces and fibers</h3>
+            <p>Disc lifting and an estimate for compactly supported currents enter the surface proof. The argument then passes to singular fibers.</p>
+          </div>
+          <ol start="3" class="toc">
+            <li><a href="/papers/dolbeault-steinness.pdf#page=16"><span>A Riemann domain of analytic discs</span><span class="page">p. 16</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=24"><span>Compactly supported currents on surfaces</span><span class="page">p. 24</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=31"><span>Steinness of complex surfaces</span><span class="page">p. 31</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=37"><span>Small fibers and the first dimension gaps</span><span class="page">p. 37</span></a></li>
+          </ol>
+        </section>
+        <section class="group">
+          <div>
+            <h3>Boundary and metric criteria</h3>
+            <p>Bounds for the number of independent sections are compared with interpolation on suitable neighborhoods.</p>
+          </div>
+          <ol start="7" class="toc">
+            <li><a href="/papers/dolbeault-steinness.pdf#page=42"><span>Boundary geometry and confinement in higher codimension</span><span class="page">p. 42</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=46"><span>Counting sections on a level space</span><span class="page">p. 46</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=50"><span>Interpolation under a tangential Levi bound</span><span class="page">p. 50</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=55"><span>Plurisubharmonic exhaustions</span><span class="page">p. 55</span></a></li>
+          </ol>
+        </section>
+        <section class="group">
+          <div>
+            <h3>Divisors and threefolds</h3>
+            <p>A criterion using a Stein divisor and its complement links the analytic problem to intersection theory on a compactification.</p>
+          </div>
+          <ol start="11" class="toc">
+            <li><a href="/papers/dolbeault-steinness.pdf#page=61"><span>Stein divisors and maps to projective space</span><span class="page">p. 61</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=70"><span>Smooth quasi-projective threefolds</span><span class="page">p. 70</span></a></li>
+          </ol>
+        </section>
+        <section class="group">
+          <div>
+            <h3>Group actions and bundles</h3>
+            <p>A representation obstruction for global vector fields precedes the homogeneous case and results for several classes of bundles.</p>
+          </div>
+          <ol start="13" class="toc">
+            <li><a href="/papers/dolbeault-steinness.pdf#page=80"><span>Global vector fields and algebraic targets</span><span class="page">p. 80</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=86"><span>Homogeneous manifolds</span><span class="page">p. 86</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=93"><span>Bundles and smooth quotients</span><span class="page">p. 93</span></a></li>
+            <li><a href="/papers/dolbeault-steinness.pdf#page=98"><span>Principal bundles for a vector group</span><span class="page">p. 98</span></a></li>
+          </ol>
+        </section>
+      <a class="references" href="/papers/dolbeault-steinness.pdf#page=106">References <span class="page">p. 106</span></a>
+    </section>
+    <section class="supplement" id="source" aria-labelledby="source-title">
+      <h2 id="source-title">Source and verification</h2>
+      <p>The source archive includes all sixteen chapters, the bibliography and the build scripts. To typeset the book, use Python and Tectonic as described in the <a href="https://github.com/chen-zhijian/dolbeault-steinness/blob/366e90ff79094b334e1ca64dde863f92bb1f8170/monograph/README.md">build guide</a>.</p>
+      <p>This AI-assisted manuscript has not undergone independent peer review or formal verification. The <a href="https://github.com/chen-zhijian/dolbeault-steinness/blob/366e90ff79094b334e1ca64dde863f92bb1f8170/records/review/literature.md">literature comparison</a> and <a href="https://github.com/chen-zhijian/dolbeault-steinness/blob/366e90ff79094b334e1ca64dde863f92bb1f8170/records/review/proof-checks.md">proof review</a> discuss prior results and the hypotheses of the arguments. No priority is claimed.</p>
+      <div class="downloads">
+        <a href="dolbeault-steinness-source.zip" type="application/zip" download>LaTeX project (ZIP)</a>
+        <a href="https://github.com/chen-zhijian/dolbeault-steinness/blob/366e90ff79094b334e1ca64dde863f92bb1f8170/monograph/src/bibliography.tex">Bibliography</a>
+        <a href="SHA256SUMS.txt">SHA-256 checksums</a>
+      </div>
+    </section>
+    <section class="supplement" id="notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Research records</h2>
+      <p>The archive contains the original eight research notes and their TeX sources, nineteen earlier drafts and fragments, two typesettings of the book, and the review records. The drafts preserve earlier arguments. For the revised results, see the monograph.</p>
+      <div class="downloads">
+        <a href="dolbeault-steinness-records.zip" type="application/zip" download>Original records (ZIP)</a>
+        <a href="https://github.com/chen-zhijian/dolbeault-steinness/tree/366e90ff79094b334e1ca64dde863f92bb1f8170/records">Archive inventory</a>
+      </div>
+      <h3 style="margin-top: 1.85rem">Reading copies of the notes</h3>
+      <p class="fine">The PDFs below have updated links between notes and to three references. Their pages match the originals in the archive.</p>
+      <ul class="notes">
+          <li><a href="notes/dolbeault-and-steinness.pdf" type="application/pdf">Does Dolbeault vanishing imply Steinness?</a> <span class="page">20 pp.</span></li>
+          <li><a href="notes/surface-criterion.pdf" type="application/pdf">Dolbeault vanishing on complex surfaces</a> <span class="page">35 pp.</span></li>
+          <li><a href="notes/positive-case.pdf" type="application/pdf">Growth of sections and the Dolbeault problem</a> <span class="page">32 pp.</span></li>
+          <li><a href="notes/further-criteria.pdf" type="application/pdf">Further criteria for the Dolbeault problem</a> <span class="page">25 pp.</span></li>
+          <li><a href="notes/levi-growth.pdf" type="application/pdf">Levi bounds at infinity and the Dolbeault problem</a> <span class="page">10 pp.</span></li>
+          <li><a href="notes/threefolds.pdf" type="application/pdf">Quasi-projective threefolds and the Dolbeault problem</a> <span class="page">17 pp.</span></li>
+          <li><a href="notes/homogeneous-case.pdf" type="application/pdf">Dolbeault vanishing on homogeneous manifolds</a> <span class="page">33 pp.</span></li>
+          <li><a href="notes/additive-bundles.pdf" type="application/pdf">Additive bundles and the Dolbeault problem</a> <span class="page">16 pp.</span></li>
+      </ul>
+      <aside id="pluripotential" aria-labelledby="pluri-title">
+        <h3 id="pluri-title">A reference in the note on growth of sections</h3>
+        <p class="fine">The original link for F. Bracci and S. Trapani, <cite>Notes on pluripotential theory</cite>, <i>Rendiconti di Matematica e delle sue Applicazioni</i>, series VII, <b>27</b> (2007), 197–264, is no longer reliable. The note cites Theorem 6.6 on maximality. The University of Florence catalogue identifier is <code>hdl:2158/1462233</code>. For the underlying theory, see Bedford and Taylor on the <a href="https://www.math.stonybrook.edu/~ebedford/PapersForM655/BT1.pdf">Dirichlet problem</a> and <a href="https://doi.org/10.1007/BF02392348">capacity</a>.</p>
+      </aside>
+    </section>
+  </main>
+  <footer class="container">
+    <a href="/#dolbeault-steinness">All research projects</a>
+    <a href="https://github.com/chen-zhijian/dolbeault-steinness/commit/366e90ff79094b334e1ca64dde863f92bb1f8170">Source revision</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

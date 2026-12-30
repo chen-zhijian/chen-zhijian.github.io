@@ -2,10 +2,12 @@
 
 [Visit the website](https://chen-zhijian.github.io/)
 
-This responsive academic homepage collects twenty-one mathematical research projects, including a survey and problem collection. It is a static GitHub Pages site: all page content and styling are in `index.html`. No installation or build step is needed to edit or preview it.
+This academic homepage lists twenty-three mathematical research projects, including two monographs and a survey. The GitHub Pages site is static. The homepage is in `index.html`, and the chapter guide and research downloads for *Dolbeault vanishing and Steinness* are in `dolbeault-steinness/`. No build step is required to preview the HTML.
 
 ## Research repositories
 
+- [Dolbeault vanishing and Steinness](https://github.com/chen-zhijian/dolbeault-steinness) · [Chapters and research materials](https://chen-zhijian.github.io/dolbeault-steinness/)
+- [The bidisk corona problem](https://github.com/chen-zhijian/bidisk-corona) · [Monograph](https://chen-zhijian.github.io/bidisk-corona/)
 - [Kobayashi chains](https://github.com/chen-zhijian/kobayashi-chains)
 - [Plurisubharmonic exhaustions](https://github.com/chen-zhijian/psh-exhaustion) — with Bo Xiao · [arXiv](https://arxiv.org/abs/2612.09791) · [Lean 4 (partial)](https://github.com/chen-zhijian/psh-exhaustion/tree/main/verification/lean) · [Proof status](https://github.com/chen-zhijian/psh-exhaustion/blob/main/verification/lean/STATUS.md)
 - [Direct-image descent](https://github.com/chen-zhijian/direct-image-descent) — with Zhuo Liu and Chenghao Qing
@@ -37,10 +39,11 @@ This responsive academic homepage collects twenty-one mathematical research proj
 
 ## Keep the manuscripts and website in sync
 
-For each project, **Read paper** (or **Read survey**) opens the PDF hosted on this website. **PDF** opens the manuscript file in its GitHub repository, and **Repository** opens the repository homepage. The research repositories remain the source of the manuscripts. Website PDF copies are stored under `papers/`; `papers/manifest.json` records their source files and hashes.
+For single papers, **Read paper** (or **Read survey**) opens the PDF hosted on this website. **PDF** opens the manuscript file in its GitHub repository, and **Repository** opens the repository homepage. The research repositories remain the source of the manuscripts. Website PDF copies are stored under `papers/`; `papers/manifest.json` records their source files and hashes.
 
 | Project | Website PDF |
 | --- | --- |
+| Dolbeault vanishing and Steinness | [papers/dolbeault-steinness.pdf](papers/dolbeault-steinness.pdf) |
 | Kobayashi chains | [papers/kobayashi-chains.pdf](papers/kobayashi-chains.pdf) |
 | Plurisubharmonic exhaustions | [papers/psh-exhaustion.pdf](papers/psh-exhaustion.pdf) |
 | Direct-image descent | [papers/direct-image-descent.pdf](papers/direct-image-descent.pdf) |
@@ -62,6 +65,8 @@ For each project, **Read paper** (or **Read survey**) opens the PDF hosted on th
 | Null directions of the Kobayashi metric | [papers/kobayashi-null-directions.pdf](papers/kobayashi-null-directions.pdf) |
 | Local volumes of cones | [papers/cone-volumes.pdf](papers/cone-volumes.pdf) |
 | Growth of Watanabe’s plurigenera | [papers/plurigenus-gap.pdf](papers/plurigenus-gap.pdf) |
+
+For *Dolbeault vanishing and Steinness*, copy the two ZIPs in `downloads/` from the same research revision as the PDF. The research repository’s `tools/web_notes.py` prepares browser-friendly copies of the eight original notes. Update the [chapter guide](dolbeault-steinness/index.html) and [download checksums](dolbeault-steinness/SHA256SUMS.txt) with each edition.
 
 When a manuscript PDF is updated in its research repository, replace the corresponding website copy with that published PDF and refresh its source/hash record in the manifest. Check that the copy matches the source, commit and push the website changes, and verify the direct PDF link after GitHub Pages deploys. Keep the website paths above stable. The website copies do not update merely because a research repository changes.
 
