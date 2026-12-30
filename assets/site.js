@@ -51,8 +51,12 @@
         if (!box.height || box.bottom < ceiling || box.top > window.innerHeight) continue;
         if (getComputedStyle(el).position === "sticky") continue;
         const gap = Math.max(box.top - aim, aim - box.bottom, 0);
-        // When text in both columns straddles the reading line, prefer the
-        // item that starts there (for example, a chapter in the contents).
+        // A guide's overview can share the reading line with several
+        // successive chapters. Anchor to the individual entry in that case.
+        if (gap === 0 && el.matches(".toc li")) {
+          nearest = { el, box };
+          break;
+        }
         if (gap < distance || (gap === distance && Math.abs(box.top - ceiling) < Math.abs(nearest.box.top - ceiling))) {
           nearest = { el, box };
           distance = gap;
