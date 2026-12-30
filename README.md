@@ -2,7 +2,16 @@
 
 [Visit the website](https://chen-zhijian.github.io/)
 
-This academic homepage lists twenty-four mathematical research projects, including three monographs and a survey. The GitHub Pages site is static. The homepage is in `index.html`, and the chapter guide and research downloads for *Dolbeault vanishing and Steinness* are in `dolbeault-steinness/`. The guide, downloads and working drafts for *Proper holomorphic embeddings of open Riemann surfaces in the affine plane* are in `riemann-embeddings/`. No build step is required to preview the HTML.
+This bilingual academic homepage lists twenty-four mathematical works, including three monographs and a survey. GitHub Pages serves the HTML, CSS, JavaScript, SVGs, fonts and downloads directly. There is no build step.
+
+| Page | Source |
+| --- | --- |
+| [Profile and searchable catalogue](https://chen-zhijian.github.io/) | [index.html](index.html) |
+| [Section guide, downloads and working drafts](https://chen-zhijian.github.io/riemann-embeddings/) | [riemann-embeddings/index.html](riemann-embeddings/index.html) |
+| [Chapter guide, downloads and research notes](https://chen-zhijian.github.io/dolbeault-steinness/) | [dolbeault-steinness/index.html](dolbeault-steinness/index.html) |
+| [Guide to the eight volumes](https://chen-zhijian.github.io/bidisk-guide/) | [bidisk-guide/index.html](bidisk-guide/index.html) |
+
+The [English edition of The bidisk corona problem](https://chen-zhijian.github.io/bidisk-corona/) is published separately from the [book repository](https://github.com/chen-zhijian/bidisk-corona). The volume guide in this repository links to its chapter anchors and PDF page numbers.
 
 ## Research repositories
 
@@ -33,14 +42,25 @@ This academic homepage lists twenty-four mathematical research projects, includi
 
 ## Preview and edit locally
 
-1. Open `index.html` in a browser.
-2. Edit the same file in a text editor. Each project is marked by a comment; the colors and layout are in the `<style>` section near the top.
-3. Refresh the browser and check the page at desktop and mobile widths.
-4. Review, commit, and push the website changes to `main`, then check the GitHub Pages deployment and the live page.
+1. From the repository root run `python -m http.server 8000 --bind 127.0.0.1`. Open [the preview](http://127.0.0.1:8000/). Serving the site from the root resolves shared assets and clean directory URLs. Links under `/bidisk-corona/` require the separately hosted edition.
+2. Edit the four HTML files directly. Each work has a permanent article ID. Keep the existing IDs for incoming links. The shared layout and language styles are in [site.css](assets/site.css). Language selection, search, disclosures, the torus detail and navigation are handled by [site.js](assets/site.js).
+3. Run `python _checks/site.py`. Preview in a new browser profile, switch languages in the middle of a long entry, follow a guide, reload, then switch back. Test at phone, tablet and desktop widths. Check the linked PDFs, page numbers and source files whenever an edition changes.
+4. Commit and push the website changes to `main`. Check the GitHub Pages deployment and repeat the browser checks on the [live site](https://chen-zhijian.github.io/).
+
+### Languages and typography
+
+English is the initial HTML language. Only an explicit selection changes it. The preference key is `zhijian-chen.language` and the supported values are `en` and `zh-Hans`. Session storage is a fallback when local storage is unavailable. Without JavaScript the English text, all summaries, chapter links and downloads are visible.
+
+- Pair descriptive text in `<span class="en" lang="en">` and `<span class="zh" lang="zh-Hans">`. Include the corresponding accessible names, figure descriptions and search prompts in both languages.
+- Keep titles, author strings, citation text, journal and book names, volume numbers and bibliographic punctuation in the original English. Use shared `lang="en" translate="no"` elements for formal entries. Preserve the English bookmark beside each Chinese chapter description.
+- Use native MathML for expressions. Check quantifiers, hypotheses, limiting statements and the status of open questions against the cited manuscript when revising either language.
+- The [fonts directory](assets/fonts/) contains the font files and their SIL Open Font Licenses. Newsreader and Source Sans 3 cover Latin text. The Chinese heading and body faces are subsets of Noto Serif SC and Noto Sans SC with system fallbacks for new characters. STIX Two Math supplies the mathematical glyphs.
+
+For consistent terminology, see the Chinese mathematical literature on [several complex variables](https://www.sciengine.com/doi/pdf/F65749D9287C45B18548753C2E70B74F#page=4), [plurisubharmonic exhaustions](https://www.sciengine.com/doi/pdf/4C53C6D77B5D4870A99E34560F97B919#page=7), [multiplier ideals and vanishing](https://www.amss.ac.cn/kyjz1/201806/t20180627_5031604.html) and [positivity of bundles](https://www.sciengine.com/doi/pdf/96C14F18255146E2BC2F2653D54A8D82#page=1).
 
 ## Keep the manuscripts and website in sync
 
-For single papers, **Read paper** (or **Read survey**) opens the PDF hosted on this website. **PDF** opens the manuscript file in its GitHub repository, and **Repository** opens the repository homepage. The research repositories remain the source of the manuscripts. Website PDF copies are stored under `papers/`; `papers/manifest.json` records their source files and hashes.
+For single papers, **Read PDF** opens the PDF hosted on this website. **PDF on GitHub** opens the manuscript file in its GitHub repository, and **Repository** opens the repository homepage. The research repositories remain the source of the manuscripts. Website PDF copies are stored under `papers/`. The [manifest](papers/manifest.json) records their source files and hashes.
 
 | Project | Website PDF |
 | --- | --- |
@@ -82,9 +102,9 @@ When one of these manuscripts changes, the maintenance agent reviews its title, 
 
 Other contributors can follow the research repository's documented build procedure, inspect the PDF, run its verification script, and commit the source, PDF, and build manifest together. Coordinate manuscript revisions with the owner so the original source and repository remain consistent. Refresh and publish the website PDF copy when the manuscript PDF changes, and update the project entry if the corresponding title, author credit, summary, scope, or link path changes. Then check the live page, its research-repository link, and its direct PDF link. A local source edit is not published until the corresponding repository is pushed.
 
-For the Kobayashi project, preserve the existing research-repository PDF path used by the title and **PDF**. The title and **PDF** links for **Regularity of plurisubharmonic exhaustions and related problems** point to `papers/paper_v7.pdf` in the research repository. Its current source is `papers/src/main.tex`. The website serves the same PDF at `papers/psh-exhaustion.pdf`. The research repository retains versions 1 through 6.
+For the Kobayashi project, preserve the existing research-repository PDF path used by the title and **PDF on GitHub**. The title and **PDF on GitHub** links for **Regularity of plurisubharmonic exhaustions and related problems** point to `papers/paper_v7.pdf` in the research repository. Its current source is `papers/src/main.tex`. The website serves the same PDF at `papers/psh-exhaustion.pdf`. The research repository retains versions 1 through 6.
 
-For the complex variables problem collection, keep the current survey at `papers/scv-problem-list.pdf` and its source at `papers/src/scv-problem-list.tex` in the [research repository](https://github.com/chen-zhijian/scv-problem-list). The website hosts the **Read survey** copy at `papers/scv-problem-list.pdf`. **PDF** and **Problem statistics** open their respective files in the research repository. When the survey changes, update its source, PDF, and statistics together, refresh the website PDF copy and manifest, then review the page count, total number of problems, and status counts on this homepage.
+For the complex variables problem collection, keep the current survey at `papers/scv-problem-list.pdf` and its source at `papers/src/scv-problem-list.tex` in the [research repository](https://github.com/chen-zhijian/scv-problem-list). The website hosts the **Read PDF** copy at `papers/scv-problem-list.pdf`. **PDF on GitHub** and **Problem statistics** open their respective files in the research repository. When the survey changes, update its source, PDF, and statistics together, refresh the website PDF copy and manifest, then review the page count, total number of problems, and status counts on this homepage.
 
 ## Research descriptions
 
@@ -96,12 +116,12 @@ For a holomorphic vector bundle $E$ over a compact complex manifold, a $C^r$ or 
 
 Building on Vîjîitu’s work, version 7 proves holomorphic convexity for reduced complex spaces with a possibly discontinuous plurisubharmonic exhaustion and a holomorphic map to a Stein space such that each irreducible component of every reduced fiber is compact or Stein. The corollaries give a higher-dimensional analogue of Ohsawa’s criterion and extend Vîjîitu’s rank criterion to arbitrary plurisubharmonic exhaustions. For the original and modified Grauert examples, the authors answer Tosatti’s bounded-potential question, as reported by Zhang, and strengthen Koike’s obstruction to $C^1$ regularity. Keep the repository PDF, website PDF, page count, and checksum record synchronized.
 
-The direct-image descent entry and its coauthor credits were checked against the v2 source dated 30 October 2026; its title, summary, scope, repository links, and website PDF copies were synchronized with that revision. The Le Potier and Nadel descriptions and their author credits were checked against the supplied manuscript sources on 24 October 2026. The complex variables survey description was checked against the revised TeX and PDF dated 27 October 2026. The Suita inequality attribution places Błocki (online 2012; print 2013) first for bounded planar domains, followed by Guan–Zhou (2012) for open Riemann surfaces. A cited remark explains Błocki's capacity-dependent extension estimate, its planar Suita application, and the sharpened estimates and auxiliary weights used in his proof. The same revision compares the survey with bibliography sources [1]–[4], selectively restores omitted subquestions and broader formulations, records historical prize attributions, and adds precise source citations and five references. The restored material remains within the existing numbered entries.
+The direct-image descent entry and its coauthor credits were checked against the v2 source dated 30 October 2026; its title, summary, scope, repository links, and website PDF copies were synchronized with that revision. The Le Potier and Nadel descriptions and their author credits were checked against the supplied manuscript sources on 24 October 2026. The October 2026 survey description was checked against the TeX and PDF dated 27 October 2026. The current survey is dated 10 December 2026. The Suita inequality attribution places Błocki (online 2012; print 2013) first for bounded planar domains, followed by Guan–Zhou (2012) for open Riemann surfaces. A cited remark explains Błocki's capacity-dependent extension estimate, its planar Suita application, and the sharpened estimates and auxiliary weights used in his proof. The same revision compares the survey with bibliography sources [1]–[4], selectively restores omitted subquestions and broader formulations, records historical prize attributions, and adds precise source citations and five references. The restored material remains within the existing numbered entries.
 
 - The Kobayashi double-logarithmic estimate is specific to its obstruction family; the optimal approximation rate is left open. Its source leaves author metadata unset, so the website does not add a manuscript byline.
 - The direct-image descent manuscript treats prescribed metrics and two extremal product bidegree ranges. Its singular product statements retain multiplier ideals and minimum weighted fiberwise norms. Non-product descent for arbitrary singular semipositive line metrics is restricted to top adjoint degree. The smooth adjoint metric is identified with the Mourougane–Takayama metric, and counterexamples exclude unrestricted degreewise descent. Smooth dual Nakano positivity under infinitesimal triviality remains a complementary result with its stated cohomology hypotheses.
 - The Le Potier manuscript distinguishes weighted canonical results under semipositivity assumptions from unweighted differential-form results for locally free sheaves.
 - The Nadel note derives vanishing from stated analytic inputs and retains the positivity requirements near the singular locus.
-- The complex variables survey has 39 pages, 161 references, and 139 numbered problems in seven subject areas: 36 closed problems, 52 with partial results, and 51 wide-open problems. Counts follow the manuscript's current classifications and treat each numbered Problem as one entry, including entries that combine several source questions. The 25 October literature audit added Oka, logarithmic plurigenera, Griffiths-positivity, and Fano-curve material; the companion Iitaka paper supplies the abundance paper's assumption, and their combined claim is distinguished from independent verification. The full formulation of Problem 6.8 remains open, so the category totals are unchanged.
+- The December 2026 revision of the complex variables survey has 74 pages and 340 references. Of the 139 numbered problems in seven subject areas, 44 are closed, 50 have partial results and 45 are wide open. A separate concordance covers the 152 numbered entries of the 1980 *Sugaku* collection. Counts follow the manuscript's current classifications and treat each numbered Problem as one entry, including entries that combine several source questions. The 25 October literature audit added Oka, logarithmic plurigenera, Griffiths-positivity, and Fano-curve material; the companion Iitaka paper supplies the abundance paper's assumption, and their combined claim is distinguished from independent verification. The October audit left the full formulation of Problem 6.8 open.
 
 The site presents preprints, research drafts, notes, and surveys. Development and review records are linked where available. Some projects have incomplete records of AI interactions. The paper with Bo Xiao includes a [partial Lean 4 formalization](https://github.com/chen-zhijian/psh-exhaustion/tree/main/verification/lean).

@@ -1,557 +1,510 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mathematical research drafts and surveys by Zhijian Chen on invariant distances, plurisubharmonic exhaustions, complex geometry, holomorphic dynamics, and several complex variables.">
-  <meta name="theme-color" content="#f5f7fb">
-  <title>Zhijian Chen (陈智健) | Mathematics</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #243047;
-      --muted: #596579;
-      --blue: #315bd6;
-      --line: #dbe1ed;
-      --paper: #ffffff;
-      --background: #f5f7fb;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 24px; }
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--ink);
-      font: 16px/1.75 Arial, "Microsoft YaHei", sans-serif;
-      -webkit-text-size-adjust: 100%;
-    }
-    a { color: var(--blue); text-underline-offset: 4px; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
-    .container { width: min(100% - 48px, 960px); margin-inline: auto; }
-    .skip-link {
-      position: absolute; top: -80px; left: 24px; z-index: 10;
-      background: var(--paper); padding: 8px 16px;
-    }
-    .skip-link:focus { top: 8px; }
-    .site-header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 24px; padding-block: 26px; border-bottom: 1px solid var(--line);
-    }
-    .site-name { color: var(--ink); font-weight: 700; text-decoration: none; }
-    nav { display: flex; gap: 26px; font-size: 14px; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--blue); text-decoration: underline; }
-    .hero {
-      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      align-items: start; gap: 32px; padding: 72px 0 58px;
-    }
-    .hero-copy { min-width: 0; }
-    .hero-art { margin: 0; }
-    .hero-art img { display: block; width: 100%; height: auto; }
-    .eyebrow {
-      margin: 0 0 18px; color: var(--blue); font-size: 12px;
-      font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-    }
-    h1, h2, h3 { font-family: Georgia, "Times New Roman", "Songti SC", SimSun, serif; font-weight: 400; }
-    h1 { margin: 0 0 24px; font-size: clamp(38px, 6vw, 58px); line-height: 1.2; letter-spacing: -.035em; }
-    .chinese-name { display: inline-block; margin-left: 12px; font-size: .55em; letter-spacing: .04em; color: var(--muted); }
-    .hero-contact { margin: 0 0 24px; font-size: 16px; }
-    .intro { max-width: 680px; margin: 0; font-size: 19px; line-height: 1.75; color: var(--muted); }
-    .interests { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 26px 0 0; }
-    .interests li { padding: 4px 12px; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; color: var(--muted); }
-    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
-    h2 { margin: 0; font-size: 30px; line-height: 1.3; letter-spacing: -.02em; }
-    .section-heading > p { margin: 0; color: var(--muted); font-size: 14px; }
-    .paper {
-      display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 24px;
-      padding: 32px; margin-bottom: 20px; border: 1px solid var(--line);
-      border-radius: 8px; background: var(--paper);
-    }
-    .paper-number { color: var(--blue); font-size: 13px; font-weight: 700; }
-    .paper-number span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; font-weight: 400; }
-    .paper-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
-    .status { background: #edf1fd; color: #284aad; padding: 2px 9px; border-radius: 3px; }
-    h3 { margin: 0; font-size: 26px; line-height: 1.35; letter-spacing: -.015em; }
-    h3 a { color: var(--ink); text-decoration: none; }
-    h3 a:hover { color: var(--blue); text-decoration: underline; }
-    .paper-summary { margin: 18px 0 0; }
-    .open-question { color: var(--muted); margin: 12px 0 0; font-size: 14px; }
-    .math { white-space: nowrap; font-family: Georgia, "Times New Roman", serif; }
-    sup, sub { font-size: .75em; line-height: 0; }
-    .paper-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 24px; font-size: 14px; }
-    .button { display: inline-block; padding: 8px 16px; background: var(--blue); color: white; border-radius: 4px; text-decoration: none; font-weight: 700; }
-    .button:hover { background: #2549b5; text-decoration: underline; }
-    .research-note { max-width: 780px; margin: 24px 0 0; color: var(--muted); font-size: 13px; }
-    .about { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 56px; padding: 40px 0; border-top: 1px solid var(--line); }
-    .about p { margin: 0 0 16px; }
-    .about p:last-child { margin-bottom: 0; }
-    .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid var(--line); padding: 22px 0 32px; font-size: 12px; color: var(--muted); }
-    .site-footer p { margin: 0; }
-    @media (max-width: 800px) {
-      .hero { grid-template-columns: 1fr; gap: 28px; }
-      .hero-art { width: min(100%, 420px); justify-self: center; }
-    }
-    @media (max-width: 640px) {
-      .container { width: calc(100% - 32px); }
-      .site-header { align-items: flex-start; flex-direction: column; gap: 12px; padding-block: 20px; }
-      nav { gap: 24px; }
-      .hero { padding: 44px 0 40px; }
-      .chinese-name { display: block; margin: 12px 0 0; }
-      .intro { font-size: 17px; }
-      .section-heading { margin-bottom: 18px; }
-      h2 { font-size: 27px; }
-      .paper { grid-template-columns: 1fr; gap: 14px; padding: 24px; }
-      .paper-number { display: flex; align-items: baseline; gap: 12px; }
-      .paper-number span { margin: 0; }
-      h3 { font-size: 24px; }
-      .about { grid-template-columns: 1fr; gap: 20px; margin-top: 40px; padding: 32px 0; }
-    }
-    @media print {
-      body { background: white; font-size: 11pt; }
-      .container { width: 100%; }
-      .site-header, .skip-link, .interests { display: none; }
-      .hero { padding: 0 0 24px; }
-      h1 { font-size: 32pt; }
-      .paper { break-inside: avoid; padding: 20px; }
-      .button { color: var(--blue); background: none; padding: 0; }
-      .about { margin-top: 24px; padding: 24px 0; }
-    }
-  </style>
+  <title data-zh="陈智健（Zhijian Chen）｜数学研究">Zhijian Chen (陈智健) | Mathematics</title>
+  <meta name="description" content="Mathematical research drafts and surveys by Zhijian Chen on invariant distances, plurisubharmonic exhaustions, complex geometry, holomorphic dynamics, and several complex variables." data-zh="陈智健的数学研究主页，收录多复变、复几何、全纯动力系统等方向的专著、预印本、研究手稿与综述。">
+  <meta name="theme-color" content="#fcfbf7">
+  <link rel="canonical" href="https://chen-zhijian.github.io/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header container">
-    <a class="site-name" href="#main">Zhijian Chen</a>
-    <nav aria-label="Main navigation">
-      <a href="#research">Research</a>
-      <a href="#about">About</a>
-      <a href="https://github.com/chen-zhijian">GitHub</a>
-    </nav>
-  </header>
-
-  <main id="main" class="container">
-    <section class="hero" aria-labelledby="name">
-      <div class="hero-copy">
-        <p class="eyebrow">Mathematics &amp; human–AI collaboration</p>
-        <h1 id="name">Zhijian Chen <span class="chinese-name" lang="zh-Hans">陈智健</span></h1>
-        <p class="hero-contact">Email: <a href="mailto:chenzhijian@amss.ac.cn">chenzhijian@amss.ac.cn</a></p>
-        <p class="intro">Exploring questions in several complex variables and complex geometry, alongside mathematical formalization and AI-assisted theorem proving.</p>
-        <ul class="interests" aria-label="Research interests">
-          <li>Several complex variables</li>
-          <li>Complex geometry</li>
-          <li>Human–AI collaborative mathematics</li>
-        </ul>
+<body id="top" class="home">
+  <a class="skip" href="#main" tabindex="0"><span class="en" lang="en">Skip to content</span><span class="zh" lang="zh-Hans">跳至正文</span></a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="2.75" y="4.75" width="18.5" height="14.5" rx="2"/><path d="m3.5 6 8.5 6.5L20.5 6"/></symbol>
+    <symbol id="ic-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 1.3a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.14c-3.06.65-3.7-1.28-3.7-1.28-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.69 2.58 1.2 3.21.91.1-.71.39-1.19.7-1.46-2.44-.28-5.02-1.23-5.02-5.44 0-1.2.44-2.18 1.13-2.95-.11-.28-.48-1.4.11-2.91 0 0 .92-.29 3.02 1.13A10.4 10.4 0 0 1 12 6.55a10.4 10.4 0 0 1 2.76.37c2.1-1.42 3.02-1.13 3.02-1.13.59 1.51.22 2.63.11 2.91.69.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.16-5.02 5.44.4.34.75 1 .75 2.02v3.1c0 .29.19.63.75.53A11 11 0 0 0 12 1.3Z"/></symbol>
+    <symbol id="ic-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="ic-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6v15c-3-2.2-6-2.2-10-2V4c4-.2 7-.2 10 2Zm0 0c3-2.2 6-2.2 10-2v15c-4-.2-7-.2-10 2"/></symbol>
+    <symbol id="ic-file" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1.5-1.5Zm7.5.5v5h5M8.5 12H15m-6.5 4H15"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.15" ry="9.25"/><path d="M3 12h18"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 2.5V15m-5-5 5 5 5-5M4 15.5v4h16v-4"/></symbol>
+    <symbol id="ic-down" viewBox="0 0 24 24"><path d="m5.5 9 6.5 6.5L18.5 9"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="ic-expand" viewBox="0 0 24 24"><path d="M4 10V4h6M20 14v6h-6M4 14v6h6M20 10V4h-6"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wrap header-row">
+      <a class="mark" href="#main" aria-label="Zhijian Chen, home" data-en-aria-label="Zhijian Chen, home" data-zh-aria-label="陈智健，首页">
+        <img src="/assets/mark.svg" width="44" height="44" alt="">
+      </a>
+      <nav aria-label="Main navigation" data-en-aria-label="Main navigation" data-zh-aria-label="主导航">
+        <a href="#main"><span class="en" lang="en">Home</span><span class="zh" lang="zh-Hans">首页</span></a>
+        <a href="#research"><span class="en" lang="en">Research</span><span class="zh" lang="zh-Hans">研究</span></a>
+        <a href="#about"><span class="en" lang="en">About</span><span class="zh" lang="zh-Hans">关于</span></a>
+      </nav>
+      <div class="languages enhanced" role="group" aria-label="Language / 语言" translate="no">
+        <svg class="icon ico-globe" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>
+        <button lang="en" data-language="en" aria-label="EN (English)" title="English" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button lang="zh-Hans" data-language="zh-Hans" aria-label="简体中文" title="简体中文" aria-pressed="false">中文</button>
       </div>
-      <figure class="hero-art">
-        <img src="assets/complex-torus-formulas.svg" width="864" height="576"
-          alt="Complex torus C^g/Lambda with Hodge numbers h^{p,q} = binom(g,p) binom(g,q) and Betti numbers b_k = binom(2g,k)."
-          decoding="async" fetchpriority="high">
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow"><span class="en" lang="en">Mathematics &amp; human–AI collaboration</span><span class="zh" lang="zh-Hans">数学研究与人机协作</span></p>
+        <h1 id="name" translate="no"><span lang="en">Zhijian Chen</span> <span lang="zh-Hans">陈智健</span></h1>
+        <p class="bio"><span class="en" lang="en">I study several complex variables and complex geometry. My interests also include mathematical formalization and AI-assisted theorem proving.</span><span class="zh" lang="zh-Hans">我的研究方向是多复变与复几何。我也关注数学形式化，以及如何借助人工智能证明定理。</span></p>
+        <div class="contact">
+          <a href="mailto:chenzhijian@amss.ac.cn"><svg class="icon ico-mail" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-mail"></use></svg>chenzhijian@amss.ac.cn</a>
+          <a href="https://github.com/chen-zhijian"><svg class="icon ico-github" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-github"></use></svg>GitHub<svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+        </div>
+      </div>
+
+      <figure class="torus">
+        <div class="diagram">
+          <img src="/assets/torus.svg" width="500" height="315" fetchpriority="high" alt="Two cycles a and b intersecting once on a torus." data-en-alt="Two cycles a and b intersecting once on a torus." data-zh-alt="环面上的两条闭曲线 a 和 b 相交于一点。">
+          <button class="zoom enhanced" type="button" aria-haspopup="dialog" aria-controls="torus-detail" aria-label="Enlarge the torus and its formulas" data-en-aria-label="Enlarge the torus and its formulas" data-zh-aria-label="放大环面图及公式"><svg class="icon ico-expand" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-expand"></use></svg></button>
+        </div>
+        <figcaption>
+          <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="The Hodge number h p q of the complex torus C to the g modulo Lambda equals g choose p times g choose q" data-en-aria-label="The Hodge number h p q of the complex torus C to the g modulo Lambda equals g choose p times g choose q" data-zh-aria-label="复环面 ℂ 的 g 次方模 Λ 的 Hodge 数 h 上标 p、q，等于从 g 中选 p 和从 g 中选 q 的两个组合数的乘积" displaystyle="true"><msup><mi>h</mi><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow></msup><mrow><mo>(</mo><msup><mi>ℂ</mi><mi>g</mi></msup><mo>/</mo><mi>Λ</mi><mo>)</mo></mrow><mo>=</mo><mo>(</mo><mfrac linethickness="0"><mi>g</mi><mi>p</mi></mfrac><mo>)</mo><mo>(</mo><mfrac linethickness="0"><mi>g</mi><mi>q</mi></mfrac><mo>)</mo></math>
+          <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="The Betti number b k of the complex torus C to the g modulo Lambda equals two g choose k" data-en-aria-label="The Betti number b k of the complex torus C to the g modulo Lambda equals two g choose k" data-zh-aria-label="复环面 ℂ 的 g 次方模 Λ 的第 k 个 Betti 数等于从 2g 中选 k 的组合数" displaystyle="true"><msub><mi>b</mi><mi>k</mi></msub><mrow><mo>(</mo><msup><mi>ℂ</mi><mi>g</mi></msup><mo>/</mo><mi>Λ</mi><mo>)</mo></mrow><mo>=</mo><mo>(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>g</mi></mrow><mi>k</mi></mfrac><mo>)</mo></math>
+          <noscript><a href="/assets/complex-torus-formulas.svg">Original illustration (SVG)</a></noscript>
+        </figcaption>
       </figure>
+      <dialog id="torus-detail" aria-labelledby="torus-title">
+        <form method="dialog"><button aria-label="Close figure" data-en-aria-label="Close figure" data-zh-aria-label="关闭插图"><svg class="icon ico-x" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-x"></use></svg></button></form>
+        <h2 id="torus-title"><span class="en" lang="en">The complex torus</span><span class="zh" lang="zh-Hans">复环面</span></h2>
+        <img src="/assets/torus.svg" width="500" height="315" alt="">
+        <p><span class="en" lang="en">The two cycles shown here generate the first homology of a one-dimensional complex torus. For a complex torus <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi><mo>=</mo><msup><mi>ℂ</mi><mi>g</mi></msup><mo>/</mo><mi>Λ</mi></math> of dimension <i>g</i>, the Hodge and Betti numbers are</span><span class="zh" lang="zh-Hans">图中的两条闭曲线生成一维复环面的一阶同调群。对于 <i>g</i> 维复环面 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi><mo>=</mo><msup><mi>ℂ</mi><mi>g</mi></msup><mo>/</mo><mi>Λ</mi></math>，其 Hodge 数与 Betti 数分别为</span></p>
+        <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><msup><mi>h</mi><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow></msup><mrow><mo>(</mo><mi>T</mi><mo>)</mo></mrow><mo>=</mo><mo>(</mo><mfrac linethickness="0"><mi>g</mi><mi>p</mi></mfrac><mo>)</mo><mo>(</mo><mfrac linethickness="0"><mi>g</mi><mi>q</mi></mfrac><mo>)</mo></math> <math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><msub><mi>b</mi><mi>k</mi></msub><mrow><mo>(</mo><mi>T</mi><mo>)</mo></mrow><mo>=</mo><mo>(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>g</mi></mrow><mi>k</mi></mfrac><mo>)</mo></math></div>
+        <a href="/assets/complex-torus-formulas.svg"><span class="en" lang="en">Original illustration (SVG)</span><span class="zh" lang="zh-Hans">原图（SVG）</span><svg class="icon ico-arrow" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-arrow"></use></svg></a>
+      </dialog>
     </section>
 
     <section id="research" aria-labelledby="research-heading">
-      <div class="section-heading">
-        <h2 id="research-heading">Research manuscripts and surveys</h2>
-        <p>2026</p>
+      <div class="catalogue">
+        <h2 id="research-heading"><span class="en" lang="en">Research</span><span class="zh" lang="zh-Hans">研究成果</span> <span class="count" aria-hidden="true">24</span></h2>
+        <div class="tools enhanced">
+          <div class="filters" role="group" aria-label="Filter research by type" data-en-aria-label="Filter research by type" data-zh-aria-label="按文献类型筛选">
+            <button type="button" data-filter="all" aria-pressed="true" aria-controls="works"><span class="en" lang="en">All</span><span class="zh" lang="zh-Hans">全部</span></button>
+            <button type="button" data-filter="book" aria-pressed="false" aria-controls="works"><span class="en" lang="en">Monographs</span><span class="zh" lang="zh-Hans">专著</span></button>
+            <button type="button" data-filter="paper" aria-pressed="false" aria-controls="works"><span class="en" lang="en">Papers</span><span class="zh" lang="zh-Hans">论文</span></button>
+            <button type="button" data-filter="survey" aria-pressed="false" aria-controls="works"><span class="en" lang="en">Surveys</span><span class="zh" lang="zh-Hans">综述</span></button>
+          </div>
+          <div class="search" role="search">
+            <svg class="icon ico-search" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-search"></use></svg>
+            <input type="search" aria-controls="works" aria-label="Search titles, authors and summaries" data-en-aria-label="Search titles, authors and summaries" data-zh-aria-label="搜索题名、作者或摘要" placeholder="Search research" data-en-placeholder="Search research" data-zh-placeholder="搜索研究成果" autocomplete="off" spellcheck="false">
+            <button type="button" hidden aria-label="Clear search" data-en-aria-label="Clear search" data-zh-aria-label="清除搜索内容"><svg class="icon ico-x" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-x"></use></svg></button>
+          </div>
+        </div>
       </div>
-
-      <!-- Project 1. Proper holomorphic embeddings of open Riemann surfaces. -->
-      <article id="riemann-embeddings" class="paper" aria-labelledby="riemann-embeddings-title">
-        <div class="paper-number" aria-hidden="true">01 <span>154 pp.</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Monograph</span><span>Zhijian Chen</span><time datetime="2026-12-30">30 December 2026</time></div>
-          <h3 id="riemann-embeddings-title"><a href="/riemann-embeddings/">Proper holomorphic embeddings of open Riemann surfaces in the affine plane</a></h3>
-          <p class="paper-summary">Does every open Riemann surface, with its given complex structure, admit a proper holomorphic embedding into&nbsp;<span class="math">ℂ<sup>2</sup></span>?</p>
-          <p class="paper-summary">The monograph constructs embeddings after deleting a closed discrete subset chosen in any prescribed dense set. It also treats surfaces with accumulating holes, gives a test for prescribed punctures and studies restrictions on projections at isolated ends. The general question remains open. The AI-assisted arguments await independent review.</p>
-          <div class="paper-links" aria-label="Riemann surface embedding resources">
-            <a class="button" href="/papers/riemann-embeddings.pdf" type="application/pdf">Read the monograph</a>
-            <a href="/riemann-embeddings/">Section guide</a>
-            <a href="/riemann-embeddings/monograph-source.zip" type="application/zip" download>LaTeX source</a>
-            <a href="/riemann-embeddings/#notes">Research records</a>
-            <a href="https://github.com/chen-zhijian/riemann-embeddings">Repository</a>
+      <p class="sr-only" id="results-status" role="status" aria-atomic="true"></p>
+      <div id="works">
+        <article class="work" id="riemann-embeddings" data-type="book" aria-labelledby="riemann-embeddings-title">
+          <span class="index" aria-hidden="true">01</span>
+          <h3 id="riemann-embeddings-title" lang="en" translate="no"><a href="/riemann-embeddings/">Proper holomorphic embeddings of open Riemann surfaces in the affine plane</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Monograph</span><span class="zh" lang="zh-Hans">专著</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">154 pages</span><span class="zh" lang="zh-Hans">154 页</span></span><span><time datetime="2026-12-30"><span class="en" lang="en">30 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 30 日</span></time></span></span></p>
+          <p class="prompt"><span class="en" lang="en">Does every open Riemann surface, with its given complex structure, admit a proper holomorphic embedding into <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>ℂ</mi><mn>2</mn></msup></math>?</span><span class="zh" lang="zh-Hans">任给一张开黎曼面，能否在保持其复结构不变的条件下将它逆紧全纯嵌入 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>ℂ</mi><mn>2</mn></msup></math>？</span></p>
+          <a aria-describedby="riemann-embeddings-title" class="read" href="/papers/riemann-embeddings.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="riemann-embeddings-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="riemann-embeddings-title" aria-controls="riemann-embeddings-abstract"><span class="en" lang="en">Summary</span><span class="zh" lang="zh-Hans">内容提要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="/riemann-embeddings/"><span class="en" lang="en">Section guide</span><span class="zh" lang="zh-Hans">分节导读</span></a>
+            <a href="/riemann-embeddings/monograph-source.zip" download type="application/zip"><span class="en" lang="en">LaTeX source</span><span class="zh" lang="zh-Hans">LaTeX 源文件</span><svg class="icon ico-download" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-download"></use></svg></a>
+            <a href="/riemann-embeddings/#notes"><span class="en" lang="en">Research records</span><span class="zh" lang="zh-Hans">研究档案</span></a>
+            <a href="https://github.com/chen-zhijian/riemann-embeddings"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 2: Dolbeault vanishing and Steinness. -->
-      <article id="dolbeault-steinness" class="paper" aria-labelledby="dolbeault-steinness-title">
-        <div class="paper-number" aria-hidden="true">02 <span>110 pp.</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Monograph</span><span>Zhijian Chen</span><time datetime="2026-12-30">30 December 2026</time></div>
-          <h3 id="dolbeault-steinness-title"><a href="/dolbeault-steinness/">Dolbeault vanishing and Steinness</a></h3>
-          <p class="paper-summary">If <span class="math"><i>H</i><sup><i>q</i></sup>(<i>X</i>, Ω<sub><i>X</i></sub><sup><i>p</i></sup>) = 0</span> for every <span class="math"><i>p</i> ≥ 0</span> and <span class="math"><i>q</i> &gt; 0</span>, must the complex manifold <i>X</i> be Stein?</p>
-          <p class="paper-summary">The monograph gives affirmative results for surfaces, for holomorphic maps to complex Euclidean space with fibers of dimension at most two, and for smooth quasi-projective threefolds. The general question remains unresolved here. The AI-assisted proofs await independent review.</p>
-          <div class="paper-links" aria-label="Dolbeault vanishing and Steinness resources">
-            <a class="button" href="/papers/dolbeault-steinness.pdf" type="application/pdf">Read the monograph</a>
-            <a href="/dolbeault-steinness/">Chapter guide</a>
-            <a href="/dolbeault-steinness/dolbeault-steinness-source.zip" type="application/zip" download>LaTeX source</a>
-            <a href="/dolbeault-steinness/#notes">Research records</a>
-            <a href="https://github.com/chen-zhijian/dolbeault-steinness">Repository</a>
+          <div class="abstract" id="riemann-embeddings-abstract">
+            <p><span class="en" lang="en">The monograph constructs embeddings after deleting a closed discrete subset chosen in any prescribed dense set. It also treats surfaces with accumulating holes, gives a test for prescribed punctures and studies restrictions on projections at isolated ends. The general question remains open. The AI-assisted arguments await independent review.</span><span class="zh" lang="zh-Hans">本书证明，对曲面上的任意稠密子集，都可从中选出一个在曲面上闭且离散的点集，使得删去这些点后，余下的曲面可以这样嵌入。书中还讨论了孔洞有聚积现象的曲面，给出了穿孔集预先指定时的判别条件，并研究了孤立端处投影所受的限制。一般情形仍未解决。证明在人工智能辅助下完成，尚待独立审查。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article id="bidisk-corona" class="paper" aria-labelledby="bidisk-corona-title">
-        <div class="paper-number" aria-hidden="true">03 <span>8 vols.</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Monograph</span><span>Several complex variables</span></div>
-          <h3 id="bidisk-corona-title"><a href="/bidisk-corona/">The bidisk corona problem</a></h3>
-          <p class="paper-summary">Does every holomorphic row <i>F</i> with <span class="math">0 &lt; δ ≤ |<i>F</i>| ≤ 1</span> on the bidisk admit a holomorphic right inverse whose norm is bounded in terms of δ and the row length alone?</p>
-          <p class="paper-summary">The general question remains open. The monograph relates uniform inversion to a strict quadratic error bound, proves division estimates for restricted data and measures, and describes the constraints a failure of uniformity would impose on extremal measures and finite models.</p>
-          <div class="paper-links" aria-label="Bidisk corona resources">
-            <a class="button" href="/bidisk-corona/">Read the monograph</a>
-            <a href="/bidisk-corona/books/extremal-laws.pdf" type="application/pdf">Volume I (PDF)</a>
-            <a href="/bidisk-corona/results.html">Index of results</a>
-            <a href="/bidisk-corona/sections/the-uniform-bound-and-tests-for-failure.html">Open problems</a>
-            <a href="/bidisk-corona/downloads.html">Downloads</a>
-            <a href="https://github.com/chen-zhijian/bidisk-corona">Repository</a>
+        <article class="work" id="dolbeault-steinness" data-type="book" aria-labelledby="dolbeault-steinness-title">
+          <span class="index" aria-hidden="true">02</span>
+          <h3 id="dolbeault-steinness-title" lang="en" translate="no"><a href="/dolbeault-steinness/">Dolbeault vanishing and Steinness</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Monograph</span><span class="zh" lang="zh-Hans">专著</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">110 pages</span><span class="zh" lang="zh-Hans">110 页</span></span><span><time datetime="2026-12-30"><span class="en" lang="en">30 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 30 日</span></time></span></span></p>
+          <p class="prompt"><span class="en" lang="en">If <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>H</mi><mi>q</mi></msup><mo>(</mo><mi>X</mi><mo>,</mo><msubsup><mi mathvariant="normal">Ω</mi><mi>X</mi><mi>p</mi></msubsup><mo>)</mo><mo>=</mo><mn>0</mn></math> for every <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>≥</mo><mn>0</mn></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo>&gt;</mo><mn>0</mn></math>, must the complex manifold <i>X</i> be Stein?</span><span class="zh" lang="zh-Hans">设 <i>X</i> 为复流形。若对所有 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>≥</mo><mn>0</mn></math> 和 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo>&gt;</mo><mn>0</mn></math> 都有 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>H</mi><mi>q</mi></msup><mo>(</mo><mi>X</mi><mo>,</mo><msubsup><mi mathvariant="normal">Ω</mi><mi>X</mi><mi>p</mi></msubsup><mo>)</mo><mo>=</mo><mn>0</mn></math>，则 <i>X</i> 是否必为 Stein 流形？</span></p>
+          <a aria-describedby="dolbeault-steinness-title" class="read" href="/papers/dolbeault-steinness.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="dolbeault-steinness-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="dolbeault-steinness-title" aria-controls="dolbeault-steinness-abstract"><span class="en" lang="en">Summary</span><span class="zh" lang="zh-Hans">内容提要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="/dolbeault-steinness/"><span class="en" lang="en">Chapter guide</span><span class="zh" lang="zh-Hans">分章导读</span></a>
+            <a href="/dolbeault-steinness/dolbeault-steinness-source.zip" download type="application/zip"><span class="en" lang="en">LaTeX source</span><span class="zh" lang="zh-Hans">LaTeX 源文件</span><svg class="icon ico-download" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-download"></use></svg></a>
+            <a href="/dolbeault-steinness/#notes"><span class="en" lang="en">Research records</span><span class="zh" lang="zh-Hans">研究档案</span></a>
+            <a href="https://github.com/chen-zhijian/dolbeault-steinness"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 4: update the description and links here when the manuscript changes. -->
-      <article class="paper" aria-labelledby="kobayashi-title">
-        <div class="paper-number" aria-hidden="true">04 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-10">10 December 2026</time></div>
-          <h3 id="kobayashi-title"><a href="https://github.com/chen-zhijian/kobayashi-chains/blob/main/preprints/001-kobayashi-chains/paper.pdf">Exact and approximate Kobayashi chains on strongly pseudoconvex domains</a></h3>
-          <p class="paper-summary">In every complex dimension at least two, Chen constructs a smooth bounded strongly pseudoconvex domain in which every positive integer occurs as the minimum number of discs realizing a Kobayashi distance. On one real geodesic, arbitrarily close points admit no finite minimizing chain. The example can be chosen to give any prescribed rate of approximation on a compact family of endpoint pairs.</p>
-          <p class="paper-summary">On each bounded strongly pseudoconvex domain with <span class="math">C<sup>2</sup></span> boundary, the error using at most <i>m</i> discs is <span class="math">O(1/<i>m</i>)</span>, uniformly in the endpoints. The same order holds for finite products of such domains.</p>
-          <p class="open-question">Is the all-pairs bound of order <span class="math">1/<i>m</i></span> optimal over this class of domains?</p>
-          <div class="paper-links" aria-label="Kobayashi chains resources">
-            <a class="button" href="/papers/kobayashi-chains.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/kobayashi-chains">Repository</a>
-            <a href="https://github.com/chen-zhijian/kobayashi-chains/blob/main/preprints/001-kobayashi-chains/paper.pdf">PDF</a>
+          <div class="abstract" id="dolbeault-steinness-abstract">
+            <p><span class="en" lang="en">The monograph gives affirmative results for surfaces, for holomorphic maps to complex Euclidean space with fibers of dimension at most two, and for smooth quasi-projective threefolds. The general question remains unresolved here. The AI-assisted proofs await independent review.</span><span class="zh" lang="zh-Hans">本书对复曲面和光滑拟射影三维簇给出了肯定回答。若 <i>X</i> 存在到复欧氏空间的全纯映射，且该映射的每条纤维的维数均不超过二，答案也是肯定的。一般情形仍未解决。证明在人工智能辅助下完成，尚待独立审查。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Project 5: preserve the coauthor credit and the scope of the surface results. -->
-      <article id="psh-exhaustion" class="paper" aria-labelledby="psh-title">
-        <div class="paper-number" aria-hidden="true">05 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Preprint</span><span>With Bo Xiao</span><span>Repository v7 · 36 pages · 4 December 2026</span></div>
-          <h3 id="psh-title"><a href="https://github.com/chen-zhijian/psh-exhaustion/blob/main/papers/paper_v7.pdf">Regularity of plurisubharmonic exhaustions and related problems</a></h3>
-          <p class="paper-summary">Chen and Xiao construct quasi-projective and non-Kähler threefolds that admit locally Lipschitz plurisubharmonic exhaustions but no <span class="math">C<sup>1</sup></span> plurisubharmonic exhaustion. On a connected normal complex surface, every plurisubharmonic exhaustion, even a discontinuous one, can be replaced by a smooth one. It suffices that some proper resolution admit a plurisubharmonic exhaustion. Near each singular point the new exhaustion is the real part of a holomorphic function.</p>
-          <p class="paper-summary">For a holomorphic vector bundle over a compact complex manifold, the authors characterize plurisubharmonic exhaustions of the dual total space by semipositive metrics on <span class="math"><i>O</i>(1)</span> over the projectivized dual. The criterion preserves <span class="math">C<sup>r</sup></span> and local Hölder regularity. Building on Vîjîitu’s work, they also prove holomorphic convexity for reduced complex spaces admitting a possibly discontinuous plurisubharmonic exhaustion and a holomorphic map to a Stein space such that each irreducible component of every reduced fiber is compact or Stein.</p>
-          <div class="paper-links" aria-label="Plurisubharmonic exhaustion resources">
-            <a class="button" href="/papers/psh-exhaustion.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/psh-exhaustion">Repository</a>
-            <a href="https://github.com/chen-zhijian/psh-exhaustion/blob/main/papers/paper_v7.pdf">PDF</a>
-            <a href="https://arxiv.org/abs/2612.09791">arXiv:2612.09791</a>
-            <a href="https://github.com/chen-zhijian/psh-exhaustion/tree/main/verification/lean">Lean 4 (partial)</a>
-            <a href="https://github.com/chen-zhijian/psh-exhaustion/blob/main/verification/lean/STATUS.md">Proof status</a>
+        <article class="work" id="bidisk-corona" data-type="book" aria-labelledby="bidisk-corona-title">
+          <span class="index" aria-hidden="true">03</span>
+          <h3 id="bidisk-corona-title" lang="en" translate="no"><a href="/bidisk-corona/">The bidisk corona problem</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Monograph</span><span class="zh" lang="zh-Hans">专著</span></span><span class="facts"><span><span class="en" lang="en">Several complex variables</span><span class="zh" lang="zh-Hans">多复变</span></span><span><span class="en" lang="en">8 vols.</span><span class="zh" lang="zh-Hans">8 卷</span></span><span>2026</span></span></p>
+          <p class="prompt"><span class="en" lang="en">Does every holomorphic row <i>F</i> with <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>&lt;</mo><mi>δ</mi><mo>≤</mo><mrow><mo lspace="0" rspace="0" stretchy="false">|</mo><mi>F</mi><mo lspace="0" rspace="0" stretchy="false">|</mo></mrow><mo>≤</mo><mn>1</mn></math> on the bidisk admit a holomorphic right inverse whose norm is bounded in terms of δ and the row length alone?</span><span class="zh" lang="zh-Hans">设全纯行向量 <i>F</i> 在单位双圆盘上满足 <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>&lt;</mo><mi>δ</mi><mo>≤</mo><mrow><mo lspace="0" rspace="0" stretchy="false">|</mo><mi>F</mi><mo lspace="0" rspace="0" stretchy="false">|</mo></mrow><mo>≤</mo><mn>1</mn></math>。是否总存在全纯右逆，其范数上界仅依赖于 δ 和 <i>F</i> 的分量个数？</span></p>
+          <a aria-describedby="bidisk-corona-title" class="read" href="/bidisk-corona/"><svg class="icon ico-book" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-book"></use></svg><span class="en" lang="en">Read online</span><span class="zh" lang="zh-Hans">在线阅读（英文）</span></a>
+          <div class="actions" role="group" aria-labelledby="bidisk-corona-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="bidisk-corona-title" aria-controls="bidisk-corona-abstract"><span class="en" lang="en">Summary</span><span class="zh" lang="zh-Hans">内容提要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="/bidisk-guide/"><span class="en" lang="en">Volume guide</span><span class="zh" lang="zh-Hans">分卷导读</span></a>
+            <a href="/bidisk-corona/books/extremal-laws.pdf" type="application/pdf"><span class="en" lang="en">Volume I (PDF)</span><span class="zh" lang="zh-Hans">第一卷（PDF）</span></a>
+            <a href="/bidisk-corona/results.html"><span class="en" lang="en">Index of results</span><span class="zh" lang="zh-Hans">结果索引</span></a>
+            <a href="/bidisk-corona/sections/the-uniform-bound-and-tests-for-failure.html"><span class="en" lang="en">Open problems</span><span class="zh" lang="zh-Hans">公开问题</span></a>
+            <a href="/bidisk-corona/downloads.html"><span class="en" lang="en">Downloads</span><span class="zh" lang="zh-Hans">下载</span></a>
+            <a href="https://github.com/chen-zhijian/bidisk-corona"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 6: preserve the coauthor credit and the top-adjoint-degree scope of singular non-product descent. -->
-      <article class="paper" aria-labelledby="direct-images-title">
-        <div class="paper-number" aria-hidden="true">06 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>With Zhuo Liu and Chenghao Qing</span></div>
-          <h3 id="direct-images-title"><a href="https://github.com/chen-zhijian/direct-image-descent/blob/main/papers/paper_v2.pdf">Optimal estimates for direct images: product descent and top-degree rigidity</a></h3>
-          <p class="paper-summary">The manuscript proves product descent of optimal <span class="math">L<sup>2</sup></span> estimates for prescribed direct-image metrics in two extremal bidegree ranges, including singular semipositive product metrics with multiplier ideals and minimum weighted fiberwise norms. For arbitrary singular semipositive line metrics, a rigidity theorem gives non-product adjoint descent in top fiber degree <span class="math">q = n</span>. It also identifies the smooth adjoint metric with the Mourougane–Takayama metric.</p>
-          <p class="open-question">Counterexamples exclude unrestricted degreewise descent. The singular non-product result is specific to top adjoint degree; the stated geometric and metric hypotheses remain part of each theorem.</p>
-          <div class="paper-links" aria-label="Direct-image descent resources">
-            <a class="button" href="/papers/direct-image-descent.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/direct-image-descent">Repository</a>
-            <a href="https://github.com/chen-zhijian/direct-image-descent/blob/main/papers/paper_v2.pdf">PDF</a>
+          <div class="abstract" id="bidisk-corona-abstract">
+            <p><span class="en" lang="en">The general question remains open. The monograph relates uniform inversion to a strict quadratic error bound, proves division estimates for restricted data and measures, and describes the constraints a failure of uniformity would impose on extremal measures and finite models.</span><span class="zh" lang="zh-Hans">一般情形仍未解决。本书建立了一致可逆性与平方误差严格上界之间的联系，证明了数据和测度满足一定限制时的除法估计，并考察了一致估计若不成立，极值测度和有限模型必然具备哪些性质。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Project 7: distinguish the weighted canonical and unweighted differential-form results. -->
-      <article class="paper" aria-labelledby="le-potier-title">
-        <div class="paper-number" aria-hidden="true">07 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>With Zhuo Liu and Chenghao Qing</span></div>
-          <h3 id="le-potier-title"><a href="https://github.com/chen-zhijian/le-potier-isomorphisms/blob/main/papers/paper_v1.pdf">Le Potier isomorphisms for coherent sheaves on complex spaces</a></h3>
-          <p class="paper-summary">This manuscript develops a weighted canonical Le Potier isomorphism for coherent sheaves on reduced irreducible complex spaces, under semipositivity assumptions on a locally free modification. It also establishes the classical unweighted differential-form isomorphism for locally free sheaves over arbitrary complex spaces, including nonreduced bases.</p>
-          <p class="open-question">Examples identify obstructions for general coherent sheaves and show why weighted differential-form formulas need additional hypotheses.</p>
-          <div class="paper-links" aria-label="Le Potier isomorphisms resources">
-            <a class="button" href="/papers/le-potier-isomorphisms.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/le-potier-isomorphisms">Repository</a>
-            <a href="https://github.com/chen-zhijian/le-potier-isomorphisms/blob/main/papers/paper_v1.pdf">PDF</a>
+        <article class="work" id="kobayashi-chains" data-type="paper" aria-labelledby="kobayashi-title">
+          <span class="index" aria-hidden="true">04</span>
+          <h3 id="kobayashi-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/kobayashi-chains/blob/main/preprints/001-kobayashi-chains/paper.pdf">Exact and approximate Kobayashi chains on strongly pseudoconvex domains</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">13 pages</span><span class="zh" lang="zh-Hans">13 页</span></span><span><time datetime="2026-12-10"><span class="en" lang="en">10 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 10 日</span></time></span></span></p>
+          <a aria-describedby="kobayashi-title" class="read" href="/papers/kobayashi-chains.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="kobayashi-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="kobayashi-title" aria-controls="kobayashi-chains-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/kobayashi-chains"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/kobayashi-chains/blob/main/preprints/001-kobayashi-chains/paper.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 8: the analytic inputs and singular-locus positivity are part of the stated scope. -->
-      <article class="paper" aria-labelledby="nadel-title">
-        <div class="paper-number" aria-hidden="true">08 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research note</span><span>Zhijian Chen</span></div>
-          <h3 id="nadel-title"><a href="https://github.com/chen-zhijian/nadel/blob/main/papers/paper_v1.pdf">Nadel Vanishing on Singular Complex Spaces via the Grauert–Riemenschneider Canonical Sheaf</a></h3>
-          <p class="paper-summary">This note formulates Nadel vanishing on reduced, pure-dimensional, weakly pseudoconvex Kähler complex spaces using the weighted Grauert–Riemenschneider canonical sheaf. It describes the sheaf on a resolution and derives vanishing from stated weighted <span class="math">L<sup>2</sup></span>-Dolbeault and global ∂̄ estimates.</p>
-          <p class="open-question">The proof retains positivity requirements near the singular locus. A cusp example explains the failure of a naive tensor-product formulation.</p>
-          <div class="paper-links" aria-label="Nadel vanishing resources">
-            <a class="button" href="/papers/nadel.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/nadel">Repository</a>
-            <a href="https://github.com/chen-zhijian/nadel/blob/main/papers/paper_v1.pdf">PDF</a>
+          <div class="abstract" id="kobayashi-chains-abstract">
+            <p><span class="en" lang="en">In every complex dimension at least two, Chen constructs a smooth bounded strongly pseudoconvex domain in which every positive integer occurs as the minimum number of discs realizing a Kobayashi distance. On one real geodesic, arbitrarily close points admit no finite minimizing chain. The example can be chosen to give any prescribed rate of approximation on a compact family of endpoint pairs.</span><span class="zh" lang="zh-Hans">对每个不小于二的复维数，陈智健都构造了一个边界光滑的有界强拟凸域。在该域中，实现两点间 Kobayashi 距离所需的最少解析圆盘数可以取遍所有正整数。甚至在同一条实测地线上，也存在任意接近的两点，其距离不能由任何有限圆盘链实现。还可适当选取这样的域，使有限圆盘链在由端点对组成的某个紧集上达到预先指定的逼近速率。</span></p>
+            <p><span class="en" lang="en">On each bounded strongly pseudoconvex domain with <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>C</mi><mn>2</mn></msup></math> boundary, the error using at most <i>m</i> discs is <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi><mo>(</mo><mn>1</mn><mo>/</mo><mi>m</mi><mo>)</mo></math>, uniformly in the endpoints. The same order holds for finite products of such domains.</span><span class="zh" lang="zh-Hans">对每个具有 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>C</mi><mn>2</mn></msup></math> 边界的有界强拟凸域，至多用 <i>m</i> 个解析圆盘逼近 Kobayashi 距离，误差为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi><mo>(</mo><mn>1</mn><mo>/</mo><mi>m</mi><mo>)</mo></math>，且估计对所有端点对一致成立。这类域的有限乘积也有同阶估计。</span></p>
+            <p class="scope"><span class="en" lang="en">Is the all-pairs bound of order <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>/</mo><mi>m</mi></math> optimal over this class of domains?</span><span class="zh" lang="zh-Hans">在这类域上，对所有端点对一致成立的 <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>/</mo><mi>m</mi></math> 阶误差估计是否最优？</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Project 9: keep the problem counts aligned with the survey's current classification. -->
-      <article class="paper" aria-labelledby="scv-problems-title">
-        <div class="paper-number" aria-hidden="true">09 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Survey / Problem collection</span><span>Zhijian Chen</span></div>
-          <h3 id="scv-problems-title"><a href="https://github.com/chen-zhijian/scv-problem-list/blob/main/papers/scv-problem-list.pdf">Some problems in complex variables</a></h3>
-          <p class="paper-summary">The 74-page survey covers 139 problems in several complex variables and complex geometry. The December 2026 revision adds all 152 numbered entries from the 1980 <em>Sugaku</em> collection, with the original contributors and numbering. It records recent results on the Levi problem, plurisubharmonic exhaustions, invariant metrics, and Bloom’s conjecture.</p>
-          <p class="open-question">The seven thematic sections contain 44 closed problems, 50 with partial results, and 45 wide-open. The Sugaku entries have separate status notes and cross-references to related thematic problems.</p>
-          <div class="paper-links" aria-label="Complex variables problem collection resources">
-            <a class="button" href="/papers/scv-problem-list.pdf" type="application/pdf">Read survey</a>
-            <a href="https://github.com/chen-zhijian/scv-problem-list">Repository</a>
-            <a href="https://github.com/chen-zhijian/scv-problem-list/blob/main/papers/scv-problem-list.pdf">PDF</a>
-            <a href="https://github.com/chen-zhijian/scv-problem-list/blob/main/statistics.md">Problem statistics</a>
+        <article class="work" id="psh-exhaustion" data-type="paper" aria-labelledby="psh-title">
+          <span class="index" aria-hidden="true">05</span>
+          <h3 id="psh-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/psh-exhaustion/blob/main/papers/paper_v7.pdf">Regularity of plurisubharmonic exhaustions and related problems</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Preprint</span><span class="zh" lang="zh-Hans">预印本</span></span><span class="facts"><span><span class="en" lang="en">With </span><span class="zh" lang="zh-Hans">与 </span><span lang="en" translate="no">Bo Xiao</span><span class="zh" lang="zh-Hans"> 合作</span></span><span><span class="en" lang="en">Repository v7</span><span class="zh" lang="zh-Hans">仓库版本 v7</span></span><span><span class="en" lang="en">36 pages</span><span class="zh" lang="zh-Hans">36 页</span></span><span><time datetime="2026-12-04"><span class="en" lang="en">4 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 4 日</span></time></span></span></p>
+          <a aria-describedby="psh-title" class="read" href="/papers/psh-exhaustion.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="psh-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="psh-title" aria-controls="psh-exhaustion-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/psh-exhaustion"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/psh-exhaustion/blob/main/papers/paper_v7.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://arxiv.org/abs/2612.09791"><span lang="en" translate="no">arXiv:2612.09791</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/psh-exhaustion/tree/main/verification/lean"><span class="en" lang="en">Lean 4 (partial)</span><span class="zh" lang="zh-Hans">Lean 4（部分形式化）</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/psh-exhaustion/blob/main/verification/lean/STATUS.md"><span class="en" lang="en">Proof status</span><span class="zh" lang="zh-Hans">形式化进展</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 10: Finite maps and the Carathéodory distance. -->
-      <article id="finite-maps-caratheodory" class="paper" aria-labelledby="finite-maps-caratheodory-title">
-        <div class="paper-number" aria-hidden="true">10 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span></div>
-          <h3 id="finite-maps-caratheodory-title"><a href="https://github.com/chen-zhijian/finite-maps-caratheodory/blob/main/papers/paper_v1.pdf">Carathéodory completeness and the distance between fibers of a finite holomorphic map</a></h3>
-          <p class="paper-summary">A proper holomorphic map between bounded domains of the same dimension preserves Carathéodory completeness in both directions. For a map of degree <i>d</i>, the Hausdorff distance between two fibers differs from the Carathéodory distance between their images by at most log&nbsp;<i>d</i>. In the pseudohyperbolic normalization, the fibers vary Hölder continuously with optimal exponent 1/<i>d</i>.</p>
-          <div class="paper-links" aria-label="Finite maps and the Carathéodory distance resources">
-            <a class="button" href="/papers/finite-maps-caratheodory.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/finite-maps-caratheodory">Repository</a>
-            <a href="https://github.com/chen-zhijian/finite-maps-caratheodory/blob/main/papers/paper_v1.pdf">PDF</a>
+          <div class="abstract" id="psh-exhaustion-abstract">
+            <p><span class="en" lang="en">Chen and Xiao construct quasi-projective and non-Kähler threefolds that admit locally Lipschitz plurisubharmonic exhaustions but no <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>C</mi><mn>1</mn></msup></math> plurisubharmonic exhaustion. On a connected normal complex surface, every plurisubharmonic exhaustion, even a discontinuous one, can be replaced by a smooth one. It suffices that some proper resolution admit a plurisubharmonic exhaustion. Near each singular point the new exhaustion is the real part of a holomorphic function.</span><span class="zh" lang="zh-Hans">陈智健与肖博构造了拟射影三维簇和非 Kähler 三维复流形的例子。这些空间都具有局部 Lipschitz 连续的多次调和穷竭函数，但都没有 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>C</mi><mn>1</mn></msup></math> 类的多次调和穷竭函数。对于连通正规复曲面，只要存在多次调和穷竭函数，即使它不连续，也能另取一个光滑的多次调和穷竭函数。事实上，只需在曲面的某个逆紧解消上存在多次调和穷竭函数即可。新函数在每个奇点附近都是某个全纯函数的实部。</span></p>
+            <p><span class="en" lang="en">For a holomorphic vector bundle over a compact complex manifold, the authors characterize plurisubharmonic exhaustions of the dual total space by semipositive metrics on <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>𝒪</mi><mo>(</mo><mn>1</mn><mo>)</mo></math> over the projectivized dual. The criterion preserves <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>C</mi><mi>r</mi></msup></math> and local Hölder regularity. Without a regularity assumption on the exhaustion, the equivalent condition is the existence of a metric with locally bounded plurisubharmonic weights.</span><span class="zh" lang="zh-Hans">设 <i>E</i> 是紧复流形上的全纯向量丛。其对偶丛的全空间上存在 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>C</mi><mi>r</mi></msup></math> 类或局部 Hölder 连续的多次调和穷竭函数，当且仅当对偶丛射影化上的线丛 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>𝒪</mi><mo>(</mo><mn>1</mn><mo>)</mo></math> 具有同等正则性的半正定 Hermite 度量。若不对穷竭函数的正则性作要求，则等价条件是该线丛具有一个度量，其局部权函数是局部有界的多次调和函数。</span></p>
+            <p><span class="en" lang="en">Building on Vîjîitu’s work, they also prove holomorphic convexity for reduced complex spaces admitting a possibly discontinuous plurisubharmonic exhaustion and a holomorphic map to a Stein space such that each irreducible component of every reduced fiber is compact or Stein.</span><span class="zh" lang="zh-Hans">在 Vîjîitu 的工作基础上，作者还证明，若既约复空间具有一个多次调和穷竭函数（可不连续），且存在到某个 Stein 空间的全纯映射，使每条纤维既约化后的每个不可约分支或为紧空间，或为 Stein 空间，则原空间全纯凸。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Project 11: Grauert contractions. -->
-      <article id="grauert-contractions" class="paper" aria-labelledby="grauert-contractions-title">
-        <div class="paper-number" aria-hidden="true">11 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span></div>
-          <h3 id="grauert-contractions-title"><a href="https://github.com/chen-zhijian/grauert-contractions/blob/main/papers/paper_v1.pdf">Grauert contractions with a very ample first effective power</a></h3>
-          <p class="paper-summary">On every smooth plane curve of even degree <i>d</i> ≥ 6, Chen constructs an ample line bundle whose square embeds the curve and whose odd powers below <i>d</i> − 1 have no sections. The ordinary blow-up of the associated Grauert contraction has transverse equation <i>v</i><sup>2</sup> = <i>u</i><sup><i>d</i>−3</sup> along its exceptional curve, answering a question of Deng, Li, Liu and Zhou.</p>
-          <div class="paper-links" aria-label="Grauert contractions resources">
-            <a class="button" href="/papers/grauert-contractions.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/grauert-contractions">Repository</a>
-            <a href="https://github.com/chen-zhijian/grauert-contractions/blob/main/papers/paper_v1.pdf">PDF</a>
+        <article class="work" id="direct-images" data-type="paper" aria-labelledby="direct-images-title">
+          <span class="index" aria-hidden="true">06</span>
+          <h3 id="direct-images-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/direct-image-descent/blob/main/papers/paper_v2.pdf">Optimal estimates for direct images: product descent and top-degree rigidity</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span class="en" lang="en">With </span><span class="zh" lang="zh-Hans">与 </span><span lang="en" translate="no">Zhuo Liu</span><span class="en" lang="en"> and </span><span class="zh" lang="zh-Hans">、</span><span lang="en" translate="no">Chenghao Qing</span><span class="zh" lang="zh-Hans"> 合作</span></span><span><span class="en" lang="en">35 pages</span><span class="zh" lang="zh-Hans">35 页</span></span><span>2026</span></span></p>
+          <a aria-describedby="direct-images-title" class="read" href="/papers/direct-image-descent.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="direct-images-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="direct-images-title" aria-controls="direct-images-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/direct-image-descent"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/direct-image-descent/blob/main/papers/paper_v2.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 12: Bergman distance at a Hartogs end. -->
-      <article id="hartogs-bergman-distance" class="paper" aria-labelledby="hartogs-bergman-distance-title">
-        <div class="paper-number" aria-hidden="true">12 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span></div>
-          <h3 id="hartogs-bergman-distance-title"><a href="https://github.com/chen-zhijian/hartogs-bergman-distance/blob/main/papers/paper_v1.pdf">Bergman distance at a rapidly thinning Hartogs end</a></h3>
-          <p class="paper-summary">For the Hartogs domains of Chen and Xiong and their higher-dimensional analogues, let <i>L</i> = log(<i>e</i>/(1 − <i>r</i><sup>2</sup>)). When the <i>m</i>-dimensional ball fiber has radius exp(−<i>L</i><sup>α</sup>) with α &gt; 1, the Bergman distance from the origin to (<i>r</i>, 0) is asymptotic to √(2<i>m</i>α) <i>L</i><sup>(α+1)/2</sup>/(α + 1) as <i>r</i> tends to 1. The paper also gives an integral asymptotic for more general radial profiles.</p>
-          <div class="paper-links" aria-label="Bergman distance at a Hartogs end resources">
-            <a class="button" href="/papers/hartogs-bergman-distance.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/hartogs-bergman-distance">Repository</a>
-            <a href="https://github.com/chen-zhijian/hartogs-bergman-distance/blob/main/papers/paper_v1.pdf">PDF</a>
+          <div class="abstract" id="direct-images-abstract">
+            <p><span class="en" lang="en">The manuscript proves product descent of optimal <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>L</mi><mn>2</mn></msup></math> estimates for prescribed direct-image metrics in two extremal bidegree ranges, including singular semipositive product metrics with multiplier ideals and minimum weighted fiberwise norms. For arbitrary singular semipositive line metrics, a rigidity theorem gives non-product adjoint descent in top fiber degree <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo>=</mo><mi>n</mi></math>. It also identifies the smooth adjoint metric with the Mourougane–Takayama metric.</span><span class="zh" lang="zh-Hans">在乘积情形下，本文证明，对处于两个极端范围内的双次数，最优 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>L</mi><mn>2</mn></msup></math> 估计可下降到赋有指定度量的直接像。结论涵盖奇异半正定乘积度量，此时需计入乘子理想层，并在各条纤维上取代表元的最小加权范数。对于任意奇异半正定线丛度量，作者借助刚性定理，在纤维最高次数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo>=</mo><mi>n</mi></math> 证明了非乘积情形下的伴随型下降定理，并证明光滑情形下的伴随度量就是 Mourougane–Takayama 度量。</span></p>
+            <p class="scope"><span class="en" lang="en">Counterexamples exclude unrestricted degreewise descent. The singular non-product result is specific to top adjoint degree; the stated geometric and metric hypotheses remain part of each theorem.</span><span class="zh" lang="zh-Hans">反例表明，不能在每个次数上无条件地得到下降定理。奇异非乘积情形的结论仅适用于伴随型的最高次数，各定理仍须满足相应的几何和度量假设。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Project 13: Pluriharmonic functions and ends. -->
-      <article id="pluriharmonic-ends" class="paper" aria-labelledby="pluriharmonic-ends-title">
-        <div class="paper-number" aria-hidden="true">13 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="pluriharmonic-ends-title"><a href="https://github.com/chen-zhijian/pluriharmonic-ends/blob/main/papers/paper_v2.pdf">Pluriharmonic functions and the ends of complex surfaces</a></h3>
-          <p class="paper-summary">A connected complex surface exhausted by domains with smooth Levi-flat boundary has at most two ends if it contains no local holomorphic family of compact curves. A proper pluriharmonic function with connected fibers exists on the whole surface in the two-ended case and outside a compact domain in the one-ended case. Every plurisubharmonic function on that domain other than the constant −∞ is a finite convex function of this coordinate. Section 5 applies a theorem of Yuan Liu to show that every connected linear regular covering of a compact Kähler surface admits a smooth plurisubharmonic exhaustion. If the covering is not holomorphically convex, it has two ends.</p>
-          <div class="paper-links" aria-label="Pluriharmonic functions and ends resources">
-            <a class="button" href="/papers/pluriharmonic-ends.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/pluriharmonic-ends">Repository</a>
-            <a href="https://github.com/chen-zhijian/pluriharmonic-ends/blob/main/papers/paper_v2.pdf">PDF</a>
+        <article class="work" id="le-potier" data-type="paper" aria-labelledby="le-potier-title">
+          <span class="index" aria-hidden="true">07</span>
+          <h3 id="le-potier-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/le-potier-isomorphisms/blob/main/papers/paper_v1.pdf">Le Potier isomorphisms for coherent sheaves on complex spaces</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span class="en" lang="en">With </span><span class="zh" lang="zh-Hans">与 </span><span lang="en" translate="no">Zhuo Liu</span><span class="en" lang="en"> and </span><span class="zh" lang="zh-Hans">、</span><span lang="en" translate="no">Chenghao Qing</span><span class="zh" lang="zh-Hans"> 合作</span></span><span><span class="en" lang="en">19 pages</span><span class="zh" lang="zh-Hans">19 页</span></span><span>2026</span></span></p>
+          <a aria-describedby="le-potier-title" class="read" href="/papers/le-potier-isomorphisms.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="le-potier-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="le-potier-title" aria-controls="le-potier-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/le-potier-isomorphisms"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/le-potier-isomorphisms/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 14: Transverse growth of Siu-type metrics. -->
-      <article id="siu-weights" class="paper" aria-labelledby="siu-weights-title">
-        <div class="paper-number" aria-hidden="true">14 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span></div>
-          <h3 id="siu-weights-title"><a href="https://github.com/chen-zhijian/siu-weights/blob/main/papers/paper_v1.pdf">Transverse growth of Siu-type metrics on a ruled surface</a></h3>
-          <p class="paper-summary">For a big and nef line bundle on an elliptic ruled surface, Chen varies the coefficients in Siu-type weights built from the full spaces of sections. Writing <i>t</i> = −log|<i>w</i>|<sup>2</sup> transverse to the fixed section, a weight can agree with −<i>t</i><sup>α</sup> up to bounded error precisely when 0 &lt; α ≤ 2/3 among exponents 0 &lt; α &lt; 1. The paper also gives the optimal error order for 2/3 &lt; α &lt; 1.</p>
-          <div class="paper-links" aria-label="Transverse growth of Siu-type metrics resources">
-            <a class="button" href="/papers/siu-weights.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/siu-weights">Repository</a>
-            <a href="https://github.com/chen-zhijian/siu-weights/blob/main/papers/paper_v1.pdf">PDF</a>
+          <div class="abstract" id="le-potier-abstract">
+            <p><span class="en" lang="en">This manuscript develops a weighted canonical Le Potier isomorphism for coherent sheaves on reduced irreducible complex spaces, under semipositivity assumptions on a locally free modification. It also establishes the classical unweighted differential-form isomorphism for locally free sheaves over arbitrary complex spaces, including nonreduced bases.</span><span class="zh" lang="zh-Hans">对于既约不可约复空间上的凝聚层，本文在相应的局部自由修正满足半正性假设时建立了加权典则型 Le Potier 同构。对于任意复空间上的局部自由层，本文还证明了经典的不带权微分形式型同构，底空间无需既约。</span></p>
+            <p class="scope"><span class="en" lang="en">Examples identify obstructions for general coherent sheaves and show why weighted differential-form formulas need additional hypotheses.</span><span class="zh" lang="zh-Hans">文中通过例子指出了将上述同构推广到一般凝聚层时遇到的障碍，并说明了加权微分形式型公式为何需要附加条件。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Project 15: Sup norm estimates for the d-bar equation. -->
-      <article id="dbar-dimension" class="paper" aria-labelledby="dbar-dimension-title">
-        <div class="paper-number" aria-hidden="true">15 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="dbar-dimension-title"><a href="https://github.com/chen-zhijian/dbar-dimension/blob/main/papers/paper_v1.pdf">Logarithmic lower bounds for sup norm estimates for ∂̄ on finite-dimensional balls</a></h3>
-          <p class="paper-summary">For the ∂̄ equation on the unit ball of ℓᵖ in dimension <i>N</i>, the best sup norm constant is at least (log <i>N</i>)/<i>p</i> for every positive integer <i>p</i> when forms are measured in the dual norm. The paper also gives logarithmic lower bounds for real <i>p</i> greater than one, with uniform control of first derivatives.</p>
-          <div class="paper-links" aria-label="Sup norm estimates for the d-bar equation resources">
-            <a class="button" href="/papers/dbar-dimension.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/dbar-dimension">Repository</a>
-            <a href="https://github.com/chen-zhijian/dbar-dimension/blob/main/papers/paper_v1.pdf">PDF</a>
+        <article class="work" id="nadel" data-type="paper" aria-labelledby="nadel-title">
+          <span class="index" aria-hidden="true">08</span>
+          <h3 id="nadel-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/nadel/blob/main/papers/paper_v1.pdf">Nadel Vanishing on Singular Complex Spaces via the Grauert–Riemenschneider Canonical Sheaf</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research note</span><span class="zh" lang="zh-Hans">研究札记</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">6 pages</span><span class="zh" lang="zh-Hans">6 页</span></span><span>2026</span></span></p>
+          <a aria-describedby="nadel-title" class="read" href="/papers/nadel.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="nadel-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="nadel-title" aria-controls="nadel-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/nadel"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/nadel/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 16: Submean inequalities on Kobayashi balls. -->
-      <article id="kobayashi-ball-means" class="paper" aria-labelledby="kobayashi-ball-means-title">
-        <div class="paper-number" aria-hidden="true">16 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="kobayashi-ball-means-title"><a href="https://github.com/chen-zhijian/kobayashi-ball-means/blob/main/papers/paper_v1.pdf">Submean inequalities on Kobayashi balls</a></h3>
-          <p class="paper-summary">On a bounded contractible complete hyperbolic domain in ℂ², a single holomorphic function violates the Euclidean submean estimate for every positive exponent and radius. On the punctured disc the estimate holds uniformly for small radii exactly when <i>p</i> ≥ 4. Hyperbolic area gives a uniform estimate on every hyperbolic Riemann surface.</p>
-          <div class="paper-links" aria-label="Submean inequalities on Kobayashi balls resources">
-            <a class="button" href="/papers/kobayashi-ball-means.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/kobayashi-ball-means">Repository</a>
-            <a href="https://github.com/chen-zhijian/kobayashi-ball-means/blob/main/papers/paper_v1.pdf">PDF</a>
+          <div class="abstract" id="nadel-abstract">
+            <p><span class="en" lang="en">This note formulates Nadel vanishing on reduced, pure-dimensional, weakly pseudoconvex Kähler complex spaces using the weighted Grauert–Riemenschneider canonical sheaf. It describes the sheaf on a resolution and derives vanishing from stated weighted <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>L</mi><mn>2</mn></msup></math>-Dolbeault and global <math xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mo>∂</mo><mo>¯</mo></mover></math> estimates.</span><span class="zh" lang="zh-Hans">本文借助加权 Grauert–Riemenschneider 典则层，给出了既约、纯维的弱拟凸 Kähler 复空间上 Nadel 消没定理的表述。文中在奇点解消上刻画了这一层，并以所列的加权 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>L</mi><mn>2</mn></msup></math> Dolbeault 解消及整体 <math xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mo>∂</mo><mo>¯</mo></mover></math> 估计为前提，推出消没结论。</span></p>
+            <p class="scope"><span class="en" lang="en">The proof retains positivity requirements near the singular locus. A cusp example explains the failure of a naive tensor-product formulation.</span><span class="zh" lang="zh-Hans">证明仍要求奇异集附近满足相应的正性条件。一个尖点的例子说明了直接采用张量积的表述为何会失效。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Project 17: Local convexification at finite-type points. -->
-      <article id="local-convexification" class="paper" aria-labelledby="local-convexification-title">
-        <div class="paper-number" aria-hidden="true">17 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="local-convexification-title"><a href="https://github.com/chen-zhijian/local-convexification/blob/main/papers/paper_v1.pdf">Local convexification at finite-type points in ℂ²</a></h3>
-          <p class="paper-summary">A homogeneous finite-type model in ℂ² is biholomorphic to a convex domain exactly when adding a homogeneous harmonic polynomial makes its defining polynomial convex. This criterion also obstructs local convexification of bounded domains without any assumption on the boundary regularity of the map.</p>
-          <div class="paper-links" aria-label="Local convexification at finite-type points resources">
-            <a class="button" href="/papers/local-convexification.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/local-convexification">Repository</a>
-            <a href="https://github.com/chen-zhijian/local-convexification/blob/main/papers/paper_v1.pdf">PDF</a>
+        <article class="work" id="scv-problems" data-type="survey" aria-labelledby="scv-problems-title">
+          <span class="index" aria-hidden="true">09</span>
+          <h3 id="scv-problems-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/scv-problem-list/blob/main/papers/scv-problem-list.pdf">Some problems in complex variables</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Survey / Problem collection</span><span class="zh" lang="zh-Hans">综述与问题集</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">74 pages</span><span class="zh" lang="zh-Hans">74 页</span></span><span>2026</span></span></p>
+          <a aria-describedby="scv-problems-title" class="read" href="/papers/scv-problem-list.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="scv-problems-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="scv-problems-title" aria-controls="scv-problems-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/scv-problem-list"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/scv-problem-list/blob/main/papers/scv-problem-list.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/scv-problem-list/blob/main/statistics.md"><span class="en" lang="en">Problem statistics</span><span class="zh" lang="zh-Hans">问题统计</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 18: Analytic continuation at the complex locus. -->
-      <article id="continuation-complex-locus" class="paper" aria-labelledby="continuation-complex-locus-title">
-        <div class="paper-number" aria-hidden="true">18 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="continuation-complex-locus-title"><a href="https://github.com/chen-zhijian/continuation-complex-locus/blob/main/papers/paper_v1.pdf">Analytic continuation at the complex locus of a real-analytic hypersurface</a></h3>
-          <p class="paper-summary">A local biholomorphism takes a strictly pseudoconvex piece of a real-analytic hypersurface into a compact, simply connected, nowhere spherical strictly pseudoconvex boundary. Along every path in that piece approaching the complex locus, the images accumulate on a full circle. Varying the angular speeds gives higher-dimensional tori as cluster sets.</p>
-          <div class="paper-links" aria-label="Analytic continuation at the complex locus resources">
-            <a class="button" href="/papers/continuation-complex-locus.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/continuation-complex-locus">Repository</a>
-            <a href="https://github.com/chen-zhijian/continuation-complex-locus/blob/main/papers/paper_v1.pdf">PDF</a>
+          <div class="abstract" id="scv-problems-abstract">
+            <p><span class="en" lang="en">The 74-page survey covers 139 problems in several complex variables and complex geometry. The December 2026 revision adds all 152 numbered entries from the 1980 <em lang="en" translate="no">Sugaku</em> collection, with the original contributors and numbering. It records recent results on the Levi problem, plurisubharmonic exhaustions, invariant metrics, and Bloom’s conjecture.</span><span class="zh" lang="zh-Hans">这篇 74 页的综述收录了多复变与复几何中的 139 个问题。2026 年 12 月修订时，增收了 1980 年 <em lang="en" translate="no">Sugaku</em> 问题集中全部 152 个编号条目，保留原编号和提问者姓名。文中还介绍了 Levi 问题、多次调和穷竭函数、不变度量及 Bloom 猜想的近期进展。</span></p>
+            <p class="scope"><span class="en" lang="en">The seven thematic sections contain 44 closed problems, 50 with partial results, and 45 wide-open. The <span lang="en" translate="no">Sugaku</span> entries have separate status notes and cross-references to related thematic problems.</span><span class="zh" lang="zh-Hans">在七个专题中，44 个问题已解决，50 个已有部分结果，另有 45 个仍完全开放。<span lang="en" translate="no">Sugaku</span> 的条目另附研究现状说明，并与相关专题问题相互参照。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Project 19: Moving targets for complex Hénon maps. -->
-      <article id="moving-targets" class="paper" aria-labelledby="moving-targets-title">
-        <div class="paper-number" aria-hidden="true">19 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="moving-targets-title"><a href="https://github.com/chen-zhijian/moving-targets/blob/main/papers/paper_v1.pdf">Avoiding moving targets under coordinate projections of complex Hénon maps</a></h3>
-          <p class="paper-summary">For any complex Hénon map and any sequence of complex targets, there are orbits whose first coordinate stays uniformly separated from the corresponding target at every integer time. The set of such initial points has positive Hausdorff dimension in every nonempty relatively open subset of the support of the measure of maximal entropy.</p>
-          <div class="paper-links" aria-label="Moving targets for complex Hénon maps resources">
-            <a class="button" href="/papers/moving-targets.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/moving-targets">Repository</a>
-            <a href="https://github.com/chen-zhijian/moving-targets/blob/main/papers/paper_v1.pdf">PDF</a>
+        <article class="work" id="finite-maps-caratheodory" data-type="paper" aria-labelledby="finite-maps-caratheodory-title">
+          <span class="index" aria-hidden="true">10</span>
+          <h3 id="finite-maps-caratheodory-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/finite-maps-caratheodory/blob/main/papers/paper_v1.pdf">Carathéodory completeness and the distance between fibers of a finite holomorphic map</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">6 pages</span><span class="zh" lang="zh-Hans">6 页</span></span><span>2026</span></span></p>
+          <a aria-describedby="finite-maps-caratheodory-title" class="read" href="/papers/finite-maps-caratheodory.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="finite-maps-caratheodory-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="finite-maps-caratheodory-title" aria-controls="finite-maps-caratheodory-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/finite-maps-caratheodory"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/finite-maps-caratheodory/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 20: Real trajectories of holomorphic Hamiltonians. -->
-      <article id="polynomial-hamiltonians" class="paper" aria-labelledby="polynomial-hamiltonians-title">
-        <div class="paper-number" aria-hidden="true">20 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="polynomial-hamiltonians-title"><a href="https://github.com/chen-zhijian/polynomial-hamiltonians/blob/main/papers/paper_v1.pdf">Unbounded real trajectories of holomorphic Hamiltonian vector fields</a></h3>
-          <p class="paper-summary">For almost every complex polynomial Hamiltonian of a fixed positive degree bound and almost every initial point, the real trajectory is unbounded in both time directions on its maximal interval of existence. The paper also estimates the size of the exceptional set of phase rotations on regular energy levels.</p>
-          <div class="paper-links" aria-label="Real trajectories of holomorphic Hamiltonians resources">
-            <a class="button" href="/papers/polynomial-hamiltonians.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/polynomial-hamiltonians">Repository</a>
-            <a href="https://github.com/chen-zhijian/polynomial-hamiltonians/blob/main/papers/paper_v1.pdf">PDF</a>
+          <div class="abstract" id="finite-maps-caratheodory-abstract">
+            <p><span class="en" lang="en">A proper holomorphic map between bounded domains of the same dimension preserves Carathéodory completeness in both directions. For a map of degree <i>d</i>, the Hausdorff distance between two fibers differs from the Carathéodory distance between their images by at most <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">log</mi><mspace width="0.16em"/><mi>d</mi></math>. In the pseudohyperbolic normalization, the fibers vary Hölder continuously with optimal exponent <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>/</mo><mi>d</mi></math>.</span><span class="zh" lang="zh-Hans">对于同维有界域之间的逆紧全纯映射，定义域关于 Carathéodory 距离完备，当且仅当目标域也关于这一距离完备。若映射的次数为 <i>d</i>，则两条纤维间的 Hausdorff 距离与相应两个像点间的 Carathéodory 距离之差的绝对值不超过 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">log</mi><mspace width="0.16em"/><mi>d</mi></math>。采用伪双曲距离归一化后，纤维随像点 Hölder 连续变化，最优指数为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>/</mo><mi>d</mi></math>。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Project 21: Intrinsic diameters of projective hypersurfaces. -->
-      <article id="intrinsic-diameter" class="paper" aria-labelledby="intrinsic-diameter-title">
-        <div class="paper-number" aria-hidden="true">21 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="intrinsic-diameter-title"><a href="https://github.com/chen-zhijian/intrinsic-diameter/blob/main/papers/paper_v1.pdf">Intrinsic diameters of smooth projective hypersurfaces</a></h3>
-          <p class="paper-summary">In every complex projective space of dimension at least two, smooth hypersurfaces of every sufficiently large degree <i>d</i> can have intrinsic Fubini–Study diameter at least a positive constant times √(log <i>d</i>). On polarized manifolds the construction allows a prescribed jet at a smooth point of the divisor.</p>
-          <div class="paper-links" aria-label="Intrinsic diameters of projective hypersurfaces resources">
-            <a class="button" href="/papers/intrinsic-diameter.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/intrinsic-diameter">Repository</a>
-            <a href="https://github.com/chen-zhijian/intrinsic-diameter/blob/main/papers/paper_v1.pdf">PDF</a>
+        <article class="work" id="grauert-contractions" data-type="paper" aria-labelledby="grauert-contractions-title">
+          <span class="index" aria-hidden="true">11</span>
+          <h3 id="grauert-contractions-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/grauert-contractions/blob/main/papers/paper_v1.pdf">Grauert contractions with a very ample first effective power</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">6 pages</span><span class="zh" lang="zh-Hans">6 页</span></span><span>2026</span></span></p>
+          <a aria-describedby="grauert-contractions-title" class="read" href="/papers/grauert-contractions.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="grauert-contractions-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="grauert-contractions-title" aria-controls="grauert-contractions-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/grauert-contractions"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/grauert-contractions/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 22: Null directions of the Kobayashi metric. -->
-      <article id="kobayashi-null-directions" class="paper" aria-labelledby="kobayashi-null-directions-title">
-        <div class="paper-number" aria-hidden="true">22 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="kobayashi-null-directions-title"><a href="https://github.com/chen-zhijian/kobayashi-null-directions/blob/main/papers/paper_v1.pdf">Null directions of the Kobayashi metric and tangents to entire curves</a></h3>
-          <p class="paper-summary">On a smooth projective threefold a nonzero tangent vector can have zero infinitesimal Kobayashi metric while no entire curve through the point is tangent to it. Higher-dimensional examples give an explicit metric and a prescribed dimension for the space of velocities of entire curves.</p>
-          <div class="paper-links" aria-label="Null directions of the Kobayashi metric resources">
-            <a class="button" href="/papers/kobayashi-null-directions.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/kobayashi-null-directions">Repository</a>
-            <a href="https://github.com/chen-zhijian/kobayashi-null-directions/blob/main/papers/paper_v1.pdf">PDF</a>
+          <div class="abstract" id="grauert-contractions-abstract">
+            <p><span class="en" lang="en">On every smooth plane curve of even degree <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mo>≥</mo><mn>6</mn></math>, Chen constructs an ample line bundle whose square embeds the curve and whose odd powers below <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mo>−</mo><mn>1</mn></math> have no sections. The ordinary blow-up of the associated Grauert contraction has transverse equation <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><msup><mi>u</mi><mrow><mi>d</mi><mo>−</mo><mn>3</mn></mrow></msup></math> along its exceptional curve, answering a question of Deng, Li, Liu and Zhou.</span><span class="zh" lang="zh-Hans">设光滑平面曲线的次数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mo>≥</mo><mn>6</mn></math> 为偶数。陈智健在每条这样的曲线上都构造了一个丰沛线丛，其二次张量幂给出曲线的嵌入，而指数小于 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mo>−</mo><mn>1</mn></math> 的各个正奇次张量幂都没有非零全纯截面。对相应的 Grauert 收缩所得的顶点作普通爆破，沿例外曲线的横截方程为 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><msup><mi>u</mi><mrow><mi>d</mi><mo>−</mo><mn>3</mn></mrow></msup></math>。这回答了 Deng、Li、Liu 和 Zhou 提出的问题。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Project 23: Local volumes of cones. -->
-      <article id="cone-volumes" class="paper" aria-labelledby="cone-volumes-title">
-        <div class="paper-number" aria-hidden="true">23 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="cone-volumes-title"><a href="https://github.com/chen-zhijian/cone-volumes/blob/main/papers/paper_v1.pdf">Local volumes of cones over double covers of Hirzebruch surfaces</a></h3>
-          <p class="paper-summary">For cones over double covers of Hirzebruch surfaces, the leading coefficient of Watanabe’s local plurigenera varies by an explicit piecewise cubic formula. In one smooth polarized family it jumps from 5 to 41/8 while the Chern classes and the Hilbert function stay fixed.</p>
-          <div class="paper-links" aria-label="Local volumes of cones resources">
-            <a class="button" href="/papers/cone-volumes.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/cone-volumes">Repository</a>
-            <a href="https://github.com/chen-zhijian/cone-volumes/blob/main/papers/paper_v1.pdf">PDF</a>
+        <article class="work" id="hartogs-bergman-distance" data-type="paper" aria-labelledby="hartogs-bergman-distance-title">
+          <span class="index" aria-hidden="true">12</span>
+          <h3 id="hartogs-bergman-distance-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/hartogs-bergman-distance/blob/main/papers/paper_v1.pdf">Bergman distance at a rapidly thinning Hartogs end</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">7 pages</span><span class="zh" lang="zh-Hans">7 页</span></span><span>2026</span></span></p>
+          <a aria-describedby="hartogs-bergman-distance-title" class="read" href="/papers/hartogs-bergman-distance.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="hartogs-bergman-distance-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="hartogs-bergman-distance-title" aria-controls="hartogs-bergman-distance-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/hartogs-bergman-distance"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/hartogs-bergman-distance/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
           </div>
-        </div>
-      </article>
-
-      <!-- Project 24: Growth of Watanabe’s plurigenera. -->
-      <article id="plurigenus-gap" class="paper" aria-labelledby="plurigenus-gap-title">
-        <div class="paper-number" aria-hidden="true">24 <span>2026</span></div>
-        <div>
-          <div class="paper-meta"><span class="status">Research draft</span><span>Zhijian Chen</span><time datetime="2026-12-12">12 December 2026</time></div>
-          <h3 id="plurigenus-gap-title"><a href="https://github.com/chen-zhijian/plurigenus-gap/blob/main/papers/paper_v1.pdf">A gap in the growth of Watanabe’s plurigenera</a></h3>
-          <p class="paper-summary">The paper gives a direct proof of the growth gap in Ishii’s classification of Watanabe’s plurigenera for isolated normal complex singularities. In the submaximal case it determines the form of the leading term along arithmetic progressions and gives examples realizing every exponent below the gap.</p>
-          <div class="paper-links" aria-label="Growth of Watanabe’s plurigenera resources">
-            <a class="button" href="/papers/plurigenus-gap.pdf" type="application/pdf">Read paper</a>
-            <a href="https://github.com/chen-zhijian/plurigenus-gap">Repository</a>
-            <a href="https://github.com/chen-zhijian/plurigenus-gap/blob/main/papers/paper_v1.pdf">PDF</a>
+          <div class="abstract" id="hartogs-bergman-distance-abstract">
+            <p><span class="en" lang="en">For the Hartogs domains of Chen and Xiong and their higher-dimensional analogues, let <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi></mrow><mo>(</mo><mi>e</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo>)</mo><mo>)</mo></math>. When the <i>m</i>-dimensional ball fiber has radius <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">exp</mi><mo>(</mo><mo>−</mo><msup><mi>L</mi><mi>α</mi></msup><mo>)</mo></math> with <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi><mo>&gt;</mo><mn>1</mn></math>, the Bergman distance from the origin to <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>(</mo><mi>r</mi><mo>,</mo><mn>0</mn><mo>)</mo></math> is asymptotic to <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn><mi>m</mi><mi>α</mi></msqrt><msup><mi>L</mi><mrow><mo>(</mo><mi>α</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>2</mn></mrow></msup><mo>/</mo><mo>(</mo><mi>α</mi><mo>+</mo><mn>1</mn><mo>)</mo></math> as <i>r</i> tends to 1. The paper also gives an integral asymptotic for more general radial profiles.</span><span class="zh" lang="zh-Hans">考虑 Chen 和 Xiong 研究的 Hartogs 域及其高维推广。记 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi></mrow><mo>(</mo><mi>e</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo>)</mo><mo>)</mo></math>。若 <i>m</i> 维球纤维的半径为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">exp</mi><mo>(</mo><mo>−</mo><msup><mi>L</mi><mi>α</mi></msup><mo>)</mo></math>，其中 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi><mo>&gt;</mo><mn>1</mn></math>，则当 <i>r</i> 趋于 1 时，从原点到 <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>(</mo><mi>r</mi><mo>,</mo><mn>0</mn><mo>)</mo></math> 的 Bergman 距离渐近等价于 <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn><mi>m</mi><mi>α</mi></msqrt><msup><mi>L</mi><mrow><mo>(</mo><mi>α</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>2</mn></mrow></msup><mo>/</mo><mo>(</mo><mi>α</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>。当纤维半径按更一般的径向函数变化时，文中还给出了积分形式的渐近公式。</span></p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <p class="research-note">These preprints, research drafts, notes, and surveys are part of my work on human–AI collaborative mathematics. The repositories provide manuscript sources and PDFs, with development and review records where available. Some projects lack a complete history of AI interactions. A partial Lean 4 formalization accompanies my <a href="#psh-exhaustion">paper with Bo Xiao on plurisubharmonic exhaustions</a>. The <a href="https://github.com/chen-zhijian/psh-exhaustion/blob/main/verification/lean/STATUS.md">proof status report</a> lists the assumptions that remain to be proved.</p>
+        <article class="work" id="pluriharmonic-ends" data-type="paper" aria-labelledby="pluriharmonic-ends-title">
+          <span class="index" aria-hidden="true">13</span>
+          <h3 id="pluriharmonic-ends-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/pluriharmonic-ends/blob/main/papers/paper_v2.pdf">Pluriharmonic functions and the ends of complex surfaces</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">9 pages</span><span class="zh" lang="zh-Hans">9 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="pluriharmonic-ends-title" class="read" href="/papers/pluriharmonic-ends.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="pluriharmonic-ends-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="pluriharmonic-ends-title" aria-controls="pluriharmonic-ends-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/pluriharmonic-ends"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/pluriharmonic-ends/blob/main/papers/paper_v2.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="pluriharmonic-ends-abstract">
+            <p><span class="en" lang="en">A connected complex surface exhausted by domains with smooth Levi-flat boundary has at most two ends if it contains no local holomorphic family of compact curves. A proper pluriharmonic function with connected fibers exists on the whole surface in the two-ended case and outside a compact domain in the one-ended case. Every plurisubharmonic function on that domain other than the constant −∞ is a finite convex function of this coordinate. Section 5 applies a theorem of Yuan Liu to show that every connected linear regular covering of a compact Kähler surface admits a smooth plurisubharmonic exhaustion. If the covering is not holomorphically convex, it has two ends.</span><span class="zh" lang="zh-Hans">设连通复曲面可由具有光滑 Levi 平坦边界的域穷竭。若曲面上不存在紧曲线的局部全纯族，则它至多有两个端。若有两个端，则整个曲面上存在纤维连通的逆紧多重调和函数（pluriharmonic function）。若只有一个端，则在某个紧区域之外存在这样的函数。在该函数的定义域上，任何不恒为 −∞ 的多次调和函数都是以这一多重调和函数为自变量的有限值凸函数。第 5 节应用 Yuan Liu 的定理，证明了紧 Kähler 曲面的每个连通线性正规覆叠都具有光滑多次调和穷竭函数。若该覆叠空间不全纯凸，则它有两个端。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="siu-weights" data-type="paper" aria-labelledby="siu-weights-title">
+          <span class="index" aria-hidden="true">14</span>
+          <h3 id="siu-weights-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/siu-weights/blob/main/papers/paper_v1.pdf">Transverse growth of Siu-type metrics on a ruled surface</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">6 pages</span><span class="zh" lang="zh-Hans">6 页</span></span><span>2026</span></span></p>
+          <a aria-describedby="siu-weights-title" class="read" href="/papers/siu-weights.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="siu-weights-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="siu-weights-title" aria-controls="siu-weights-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/siu-weights"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/siu-weights/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="siu-weights-abstract">
+            <p><span class="en" lang="en">For a big and nef line bundle on an elliptic ruled surface, Chen varies the coefficients in Siu-type weights built from the full spaces of sections. Writing <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">log</mi><msup><mrow><mrow><mo lspace="0" rspace="0" stretchy="false">|</mo><mi>w</mi><mo lspace="0" rspace="0" stretchy="false">|</mo></mrow></mrow><mn>2</mn></msup></math> transverse to the fixed section, a weight can agree with <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><msup><mi>t</mi><mi>α</mi></msup></math> up to bounded error precisely when <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>≤</mo><mn>2</mn><mo>/</mo><mn>3</mn></math> among exponents <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></math>. The paper also gives the optimal error order for <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mo>/</mo><mn>3</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></math>.</span><span class="zh" lang="zh-Hans">在以椭圆曲线为底的直纹曲面上，陈智健考察了一个既大又数值有效（nef）的线丛，利用各次幂的全部截面空间构造 Siu 型权函数，并改变其中的系数。沿固定截面的横向取坐标 <i>w</i>，记 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">log</mi><msup><mrow><mrow><mo lspace="0" rspace="0" stretchy="false">|</mo><mi>w</mi><mo lspace="0" rspace="0" stretchy="false">|</mo></mrow></mrow><mn>2</mn></msup></math>。在 <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></math> 的范围内，存在与 <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><msup><mi>t</mi><mi>α</mi></msup></math> 之差有界的这类权函数，当且仅当 <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>≤</mo><mn>2</mn><mo>/</mo><mn>3</mn></math>。文中还给出了 <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mo>/</mo><mn>3</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></math> 时的最优误差阶。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="dbar-dimension" data-type="paper" aria-labelledby="dbar-dimension-title">
+          <span class="index" aria-hidden="true">15</span>
+          <h3 id="dbar-dimension-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/dbar-dimension/blob/main/papers/paper_v1.pdf">Logarithmic lower bounds for sup norm estimates for <span class="notation">∂̄</span> on finite-dimensional balls</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">7 pages</span><span class="zh" lang="zh-Hans">7 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="dbar-dimension-title" class="read" href="/papers/dbar-dimension.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="dbar-dimension-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="dbar-dimension-title" aria-controls="dbar-dimension-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/dbar-dimension"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/dbar-dimension/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="dbar-dimension-abstract">
+            <p><span class="en" lang="en">For the <math xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mo>∂</mo><mo>¯</mo></mover></math> equation on the unit ball of <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>ℓ</mi><mi>p</mi></msup></math> in dimension <i>N</i>, the best sup norm constant is at least <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>(</mo><mi mathvariant="normal">log</mi><mspace width="0.16em"/><mi>N</mi><mo>)</mo><mo>/</mo><mi>p</mi></math> for every positive integer <i>p</i> when forms are measured in the dual norm. The paper also gives logarithmic lower bounds for real <i>p</i> greater than one, with uniform control of first derivatives.</span><span class="zh" lang="zh-Hans">考虑 <i>N</i> 维 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>ℓ</mi><mi>p</mi></msup></math> 空间单位球上的 <math xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mo>∂</mo><mo>¯</mo></mover></math> 方程。用对偶范数衡量微分形式的大小时，对每个正整数 <i>p</i>，上确界范数估计的最优常数都不小于 <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>(</mo><mi mathvariant="normal">log</mi><mspace width="0.16em"/><mi>N</mi><mo>)</mo><mo>/</mo><mi>p</mi></math>。对于大于 1 的实数 <i>p</i>，文中还在一阶导数一致有界的条件下给出了对数阶下界。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="kobayashi-ball-means" data-type="paper" aria-labelledby="kobayashi-ball-means-title">
+          <span class="index" aria-hidden="true">16</span>
+          <h3 id="kobayashi-ball-means-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/kobayashi-ball-means/blob/main/papers/paper_v1.pdf">Submean inequalities on Kobayashi balls</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">5 pages</span><span class="zh" lang="zh-Hans">5 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="kobayashi-ball-means-title" class="read" href="/papers/kobayashi-ball-means.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="kobayashi-ball-means-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="kobayashi-ball-means-title" aria-controls="kobayashi-ball-means-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/kobayashi-ball-means"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/kobayashi-ball-means/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="kobayashi-ball-means-abstract">
+            <p><span class="en" lang="en">On a bounded contractible complete hyperbolic domain in <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>ℂ</mi><mn>2</mn></msup></math>, a single holomorphic function violates the Euclidean submean estimate for every positive exponent and radius. On the punctured disc the estimate holds uniformly for small radii exactly when <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>≥</mo><mn>4</mn></math>. Hyperbolic area gives a uniform estimate on every hyperbolic Riemann surface.</span><span class="zh" lang="zh-Hans">在 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>ℂ</mi><mn>2</mn></msup></math> 中的某个有界、可缩的完备双曲域上，存在同一个全纯函数，使关于欧氏体积的次平均值不等式对任意正指数和任意正半径都不成立。在穿孔圆盘上，小半径下的一致估计成立当且仅当 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>≥</mo><mn>4</mn></math>。改用双曲面积后，在任意双曲黎曼面上都能得到一致估计。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="local-convexification" data-type="paper" aria-labelledby="local-convexification-title">
+          <span class="index" aria-hidden="true">17</span>
+          <h3 id="local-convexification-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/local-convexification/blob/main/papers/paper_v1.pdf">Local convexification at finite-type points in <span class="notation">ℂ²</span></a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">9 pages</span><span class="zh" lang="zh-Hans">9 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="local-convexification-title" class="read" href="/papers/local-convexification.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="local-convexification-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="local-convexification-title" aria-controls="local-convexification-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/local-convexification"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/local-convexification/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="local-convexification-abstract">
+            <p><span class="en" lang="en">A homogeneous finite-type model in <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>ℂ</mi><mn>2</mn></msup></math> is biholomorphic to a convex domain exactly when adding a homogeneous harmonic polynomial makes its defining polynomial convex. This criterion also obstructs local convexification of bounded domains without any assumption on the boundary regularity of the map.</span><span class="zh" lang="zh-Hans"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>ℂ</mi><mn>2</mn></msup></math> 中的齐次有限型模型与某个凸域双全纯等价，当且仅当其定义多项式加上某个齐次调和多项式后成为凸函数。这个条件也是相应有界域可局部凸化的必要条件，无须对双全纯映射的边界正则性作任何假设。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="continuation-complex-locus" data-type="paper" aria-labelledby="continuation-complex-locus-title">
+          <span class="index" aria-hidden="true">18</span>
+          <h3 id="continuation-complex-locus-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/continuation-complex-locus/blob/main/papers/paper_v1.pdf">Analytic continuation at the complex locus of a real-analytic hypersurface</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">4 pages</span><span class="zh" lang="zh-Hans">4 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="continuation-complex-locus-title" class="read" href="/papers/continuation-complex-locus.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="continuation-complex-locus-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="continuation-complex-locus-title" aria-controls="continuation-complex-locus-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/continuation-complex-locus"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/continuation-complex-locus/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="continuation-complex-locus-abstract">
+            <p><span class="en" lang="en">A local biholomorphism takes a strictly pseudoconvex piece of a real-analytic hypersurface into a compact, simply connected, nowhere spherical strictly pseudoconvex boundary. Along every path in that piece approaching the complex locus, the images accumulate on a full circle. Varying the angular speeds gives higher-dimensional tori as cluster sets.</span><span class="zh" lang="zh-Hans">文中构造了局部双全纯映射，将实解析超曲面的一块严格拟凸部分映入一个紧、单连通且处处非球形的严格拟凸边界。沿该部分中任意趋近于源超曲面所含复超曲面（complex locus）的路径，像的聚值集都是一整条圆周。改变角速度后，还可得到以高维环面为聚值集的例子。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="moving-targets" data-type="paper" aria-labelledby="moving-targets-title">
+          <span class="index" aria-hidden="true">19</span>
+          <h3 id="moving-targets-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/moving-targets/blob/main/papers/paper_v1.pdf">Avoiding moving targets under coordinate projections of complex Hénon maps</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">5 pages</span><span class="zh" lang="zh-Hans">5 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="moving-targets-title" class="read" href="/papers/moving-targets.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="moving-targets-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="moving-targets-title" aria-controls="moving-targets-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/moving-targets"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/moving-targets/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="moving-targets-abstract">
+            <p><span class="en" lang="en">For any complex Hénon map and any sequence of complex targets, there are orbits whose first coordinate stays uniformly separated from the corresponding target at every integer time. The set of such initial points has positive Hausdorff dimension in every nonempty relatively open subset of the support of the measure of maximal entropy.</span><span class="zh" lang="zh-Hans">任给复 Hénon 映射和一列复数作为移动目标，总能找到一条轨道，使其第一坐标与相应目标之间的距离在所有整数时刻都有一致的正下界。在最大熵测度的支集的每个非空相对开子集中，满足这一条件的初值所成的集合都具有正的 Hausdorff 维数。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="polynomial-hamiltonians" data-type="paper" aria-labelledby="polynomial-hamiltonians-title">
+          <span class="index" aria-hidden="true">20</span>
+          <h3 id="polynomial-hamiltonians-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/polynomial-hamiltonians/blob/main/papers/paper_v1.pdf">Unbounded real trajectories of holomorphic Hamiltonian vector fields</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">5 pages</span><span class="zh" lang="zh-Hans">5 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="polynomial-hamiltonians-title" class="read" href="/papers/polynomial-hamiltonians.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="polynomial-hamiltonians-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="polynomial-hamiltonians-title" aria-controls="polynomial-hamiltonians-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/polynomial-hamiltonians"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/polynomial-hamiltonians/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="polynomial-hamiltonians-abstract">
+            <p><span class="en" lang="en">For almost every complex polynomial Hamiltonian of a fixed positive degree bound and almost every initial point, the real trajectory is unbounded in both time directions on its maximal interval of existence. The paper also estimates the size of the exceptional set of phase rotations on regular energy levels.</span><span class="zh" lang="zh-Hans">固定一个正整数作为次数上界。对几乎所有次数不超过该上界的复多项式 Hamilton 函数，以及几乎所有初值，相应的实轨道在最大存在区间内沿正、负两个时间方向均无界。文中还估计了正则能级面上使这一性质失效的相位旋转所成集合的大小。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="intrinsic-diameter" data-type="paper" aria-labelledby="intrinsic-diameter-title">
+          <span class="index" aria-hidden="true">21</span>
+          <h3 id="intrinsic-diameter-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/intrinsic-diameter/blob/main/papers/paper_v1.pdf">Intrinsic diameters of smooth projective hypersurfaces</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">5 pages</span><span class="zh" lang="zh-Hans">5 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="intrinsic-diameter-title" class="read" href="/papers/intrinsic-diameter.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="intrinsic-diameter-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="intrinsic-diameter-title" aria-controls="intrinsic-diameter-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/intrinsic-diameter"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/intrinsic-diameter/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="intrinsic-diameter-abstract">
+            <p><span class="en" lang="en">In every complex projective space of dimension at least two, smooth hypersurfaces of every sufficiently large degree <i>d</i> can have intrinsic Fubini–Study diameter at least a positive constant times <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi mathvariant="normal">log</mi><mspace width="0.16em"/><mi>d</mi></msqrt></math>. On polarized manifolds the construction allows a prescribed jet at a smooth point of the divisor.</span><span class="zh" lang="zh-Hans">在复维数至少为二的任意复射影空间中，对每个充分大的整数 <i>d</i>，都存在次数为 <i>d</i> 的光滑超曲面，使其内蕴 Fubini–Study 直径不小于 <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi mathvariant="normal">log</mi><mspace width="0.16em"/><mi>d</mi></msqrt></math> 的某个正常数倍。在极化流形上作这一构造时，还可在除子的一个光滑点预先指定其有限阶泰勒展开（jet）。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="kobayashi-null-directions" data-type="paper" aria-labelledby="kobayashi-null-directions-title">
+          <span class="index" aria-hidden="true">22</span>
+          <h3 id="kobayashi-null-directions-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/kobayashi-null-directions/blob/main/papers/paper_v1.pdf">Null directions of the Kobayashi metric and tangents to entire curves</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">7 pages</span><span class="zh" lang="zh-Hans">7 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="kobayashi-null-directions-title" class="read" href="/papers/kobayashi-null-directions.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="kobayashi-null-directions-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="kobayashi-null-directions-title" aria-controls="kobayashi-null-directions-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/kobayashi-null-directions"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/kobayashi-null-directions/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="kobayashi-null-directions-abstract">
+            <p><span class="en" lang="en">On a smooth projective threefold a nonzero tangent vector can have zero infinitesimal Kobayashi metric while no entire curve through the point is tangent to it. Higher-dimensional examples give an explicit metric and a prescribed dimension for the space of velocities of entire curves.</span><span class="zh" lang="zh-Hans">在某个光滑射影三维簇上，存在一个非零切向量，其无穷小 Kobayashi 度量为零，却没有经过该点且与之相切的整曲线。文中还构造了更高维的例子，给出度量的显式公式，并使整曲线的速度向量所成空间具有预先指定的维数。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="cone-volumes" data-type="paper" aria-labelledby="cone-volumes-title">
+          <span class="index" aria-hidden="true">23</span>
+          <h3 id="cone-volumes-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/cone-volumes/blob/main/papers/paper_v1.pdf">Local volumes of cones over double covers of Hirzebruch surfaces</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">9 pages</span><span class="zh" lang="zh-Hans">9 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="cone-volumes-title" class="read" href="/papers/cone-volumes.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="cone-volumes-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="cone-volumes-title" aria-controls="cone-volumes-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/cone-volumes"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/cone-volumes/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="cone-volumes-abstract">
+            <p><span class="en" lang="en">For cones over double covers of Hirzebruch surfaces, the leading coefficient of Watanabe’s local plurigenera varies by an explicit piecewise cubic formula. In one smooth polarized family it jumps from 5 to <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>41</mn><mo>/</mo><mn>8</mn></math> while the Chern classes and the Hilbert function stay fixed.</span><span class="zh" lang="zh-Hans">本文研究以 Hirzebruch 曲面的二重覆叠为底的锥，用显式的分段三次公式描述 Watanabe 局部多重亏格（local plurigenera）增长的首项系数如何变化。在一个光滑极化族中，尽管陈类和 Hilbert 函数均保持不变，这个系数却从 5 跳至 <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>41</mn><mo>/</mo><mn>8</mn></math>。</span></p>
+          </div>
+        </article>
+
+        <article class="work" id="plurigenus-gap" data-type="paper" aria-labelledby="plurigenus-gap-title">
+          <span class="index" aria-hidden="true">24</span>
+          <h3 id="plurigenus-gap-title" lang="en" translate="no"><a href="https://github.com/chen-zhijian/plurigenus-gap/blob/main/papers/paper_v1.pdf">A gap in the growth of Watanabe’s plurigenera</a></h3>
+          <p class="meta"><span class="kind"><span class="en" lang="en">Research draft</span><span class="zh" lang="zh-Hans">研究手稿</span></span><span class="facts"><span><span lang="en" translate="no">Zhijian Chen</span></span><span><span class="en" lang="en">9 pages</span><span class="zh" lang="zh-Hans">9 页</span></span><span><time datetime="2026-12-12"><span class="en" lang="en">12 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 12 日</span></time></span></span></p>
+          <a aria-describedby="plurigenus-gap-title" class="read" href="/papers/plurigenus-gap.pdf" type="application/pdf"><svg class="icon ico-file" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span class="en" lang="en">Read PDF</span><span class="zh" lang="zh-Hans">阅读 PDF</span></a>
+          <div class="actions" role="group" aria-labelledby="plurigenus-gap-title">
+            <button type="button" class="toggle enhanced" aria-expanded="false" aria-describedby="plurigenus-gap-title" aria-controls="plurigenus-gap-abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-Hans">摘要</span><svg class="icon ico-down" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+            <a href="https://github.com/chen-zhijian/plurigenus-gap"><span class="en" lang="en">Repository</span><span class="zh" lang="zh-Hans">项目仓库</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+            <a href="https://github.com/chen-zhijian/plurigenus-gap/blob/main/papers/paper_v1.pdf"><span class="en" lang="en">PDF on GitHub</span><span class="zh" lang="zh-Hans">GitHub 上的 PDF</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+          </div>
+          <div class="abstract" id="plurigenus-gap-abstract">
+            <p><span class="en" lang="en">The paper gives a direct proof of the growth gap in Ishii’s classification of Watanabe’s plurigenera for isolated normal complex singularities. In the submaximal case it determines the form of the leading term along arithmetic progressions and gives examples realizing every exponent below the gap.</span><span class="zh" lang="zh-Hans">Ishii 关于孤立正规复奇点的分类表明，Watanabe 多重亏格的增长阶存在间隙。本文给出这一结论的直接证明。在增长阶低于最大值时，本文确定了沿等差数列取值的渐近首项的形式，并逐一构造例子，实现间隙以下的每个可能指数。</span></p>
+          </div>
+        </article>
+      </div>
+      <div class="empty" hidden>
+        <p><span class="en" lang="en">No works match your search.</span><span class="zh" lang="zh-Hans">未找到符合条件的文献。</span></p>
+        <button type="button"><span class="en" lang="en">Show all research</span><span class="zh" lang="zh-Hans">显示全部研究成果</span></button>
+      </div>
     </section>
 
     <section id="about" class="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About this work</h2>
-      <div>
-        <p>I am interested in mathematical formalization, AI-assisted theorem proving, and human–AI collaborative mathematics. This website brings together my current mathematical projects, with links to the manuscripts and the repositories documenting their development.</p>
-        <p><a href="https://github.com/chen-zhijian">Find me on GitHub</a></p>
-        <p>Email: <a href="mailto:chenzhijian@amss.ac.cn">chenzhijian@amss.ac.cn</a></p>
+      <h2 id="about-heading"><span class="en" lang="en">About this work</span><span class="zh" lang="zh-Hans">关于本站</span></h2>
+      <div class="prose">
+        <p><span class="en" lang="en">I am interested in mathematical formalization, AI-assisted theorem proving, and human–AI collaborative mathematics. This website brings together my current mathematical projects, with links to the manuscripts and the repositories documenting their development.</span><span class="zh" lang="zh-Hans">我关注数学形式化与人工智能辅助的定理证明，也在探索人与人工智能如何协作开展数学研究。这里汇集了我目前的研究项目，读者可由此查阅手稿和项目仓库中的研究记录。</span></p>
+        <p><span class="en" lang="en">These preprints, research drafts, notes, and surveys are part of my work on human–AI collaborative mathematics. The repositories provide manuscript sources and PDFs, with development and review records where available. Some projects lack a complete history of AI interactions. A partial Lean 4 formalization accompanies my <a href="#psh-exhaustion">paper with Bo Xiao on plurisubharmonic exhaustions</a>. The <a href="https://github.com/chen-zhijian/psh-exhaustion/blob/main/verification/lean/STATUS.md">proof status report</a> lists the assumptions that remain to be proved.</span><span class="zh" lang="zh-Hans">这些预印本、研究手稿、札记与综述均出自上述探索。各项目仓库提供手稿源文件和 PDF，部分仓库还收录了研究过程及核查记录。有些项目未能完整保留与人工智能的交互记录。<a href="#psh-exhaustion">我与肖博合写的多次调和穷竭函数研究论文</a>已在 Lean 4 中完成部分形式化。<a href="https://github.com/chen-zhijian/psh-exhaustion/blob/main/verification/lean/STATUS.md">形式化进展报告</a>列出了尚待证明的假设。</span></p>
+        <div class="contact">
+          <a href="mailto:chenzhijian@amss.ac.cn"><svg class="icon ico-mail" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-mail"></use></svg>chenzhijian@amss.ac.cn</a>
+          <a href="https://github.com/chen-zhijian"><svg class="icon ico-github" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-github"></use></svg><span class="en" lang="en">Find me on GitHub</span><span class="zh" lang="zh-Hans">我的 GitHub 主页</span><svg class="icon ico-out" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-out"></use></svg></a>
+        </div>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer container">
-    <p>Zhijian Chen <span lang="zh-Hans">陈智健</span></p>
-    <p>Updated <time datetime="2026-12-30">30 December 2026</time></p>
+  <footer class="wrap footer">
+    <p lang="en" translate="no">Zhijian Chen <span lang="zh-Hans">陈智健</span></p>
+      <p><span class="en" lang="en">Updated</span><span class="zh" lang="zh-Hans">更新于</span> <time datetime="2026-12-30"><span class="en" lang="en">30 December 2026</span><span class="zh" lang="zh-Hans">2026 年 12 月 30 日</span></time></p>
+    <a href="#top"><span class="en" lang="en">Back to top</span><span class="zh" lang="zh-Hans">回到页首</span><svg class="icon ico-up" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ic-up"></use></svg></a>
   </footer>
 </body>
 </html>
