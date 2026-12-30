@@ -123,6 +123,7 @@ img { display: block; max-width: 100%; height: auto; }
 .icon.ico-out { width: .82em; height: .82em; stroke-width: 1.9; }
 .icon.ico-download { width: .96em; height: .96em; }
 math { font-family: var(--math); font-size: 1.03em; color: var(--ink); white-space: nowrap; }
+.math-unit { display: inline-block; white-space: nowrap; }
 i { font-family: Georgia, "Times New Roman", serif; }
 i[lang="en"], cite, em { font-family: Georgia, "Times New Roman", serif; font-size: .94em; }
 code { font: .89em/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
