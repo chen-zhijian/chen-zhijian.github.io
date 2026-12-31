@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "purpose": "Full manuscript PDFs served directly by the personal website. Source revisions are recorded for maintenance.",
   "files": [
     {
@@ -183,13 +183,13 @@
     {
       "site_path": "papers/kobayashi-ball-means.pdf",
       "source_repository": "chen-zhijian/kobayashi-ball-means",
-      "source_path": "papers/paper_v1.pdf",
-      "source_commit": "731d0472b1c77e62ee5dbb4c17d5a767b12099c5",
-      "source_url": "https://raw.githubusercontent.com/chen-zhijian/kobayashi-ball-means/731d0472b1c77e62ee5dbb4c17d5a767b12099c5/papers/paper_v1.pdf",
-      "size_bytes": 358957,
-      "sha256": "24a1b9be5561dba8e1e660f3d4b5f3005d3cfc5e333be8c928c0a9e6f4f53cd4",
-      "git_blob_sha": "e9b6daaa2516f0fbaf4347d46de9cc87528f23cc",
-      "pages": 5
+      "source_path": "papers/paper_v2.pdf",
+      "source_commit": "2e353eb722b365dbc79e31596467bcf83f001b77",
+      "source_url": "https://raw.githubusercontent.com/chen-zhijian/kobayashi-ball-means/2e353eb722b365dbc79e31596467bcf83f001b77/papers/paper_v2.pdf",
+      "size_bytes": 375452,
+      "sha256": "2f8b11e7aa83b6095564228e4d395f582b02ceaf86fda9c5190b88f671f0e0e9",
+      "git_blob_sha": "42c2c6712e1d091bb4f2449cd26b193f28e554d5",
+      "pages": 9
     },
     {
       "site_path": "papers/local-convexification.pdf",
