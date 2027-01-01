@@ -2,22 +2,18 @@
 
 [Visit the website](https://chen-zhijian.github.io/)
 
-This bilingual academic homepage lists twenty-four mathematical works, including three monographs and a survey. GitHub Pages serves the HTML, CSS, JavaScript, SVGs, fonts and downloads directly. There is no build step.
+This bilingual academic homepage lists twenty-three mathematical works, including two monographs and a survey. GitHub Pages serves the HTML, CSS, JavaScript, SVGs, fonts and downloads directly. There is no build step.
 
 | Page | Source |
 | --- | --- |
 | [Profile and searchable catalogue](https://chen-zhijian.github.io/) | [index.html](index.html) |
 | [Section guide, downloads and working drafts](https://chen-zhijian.github.io/riemann-embeddings/) | [riemann-embeddings/index.html](riemann-embeddings/index.html) |
 | [Chapter guide, downloads and research notes](https://chen-zhijian.github.io/dolbeault-steinness/) | [dolbeault-steinness/index.html](dolbeault-steinness/index.html) |
-| [Guide to the eight volumes](https://chen-zhijian.github.io/bidisk-guide/) | [bidisk-guide/index.html](bidisk-guide/index.html) |
-
-The [English edition of The bidisk corona problem](https://chen-zhijian.github.io/bidisk-corona/) is published separately from the [book repository](https://github.com/chen-zhijian/bidisk-corona). The volume guide in this repository links to its chapter anchors and PDF page numbers.
 
 ## Research repositories
 
 - [Proper holomorphic embeddings of open Riemann surfaces in the affine plane](https://github.com/chen-zhijian/riemann-embeddings) · [Sections and research records](https://chen-zhijian.github.io/riemann-embeddings/)
 - [Dolbeault vanishing and Steinness](https://github.com/chen-zhijian/dolbeault-steinness) · [Chapters and research materials](https://chen-zhijian.github.io/dolbeault-steinness/)
-- [The bidisk corona problem](https://github.com/chen-zhijian/bidisk-corona) · [Monograph](https://chen-zhijian.github.io/bidisk-corona/)
 - [Kobayashi chains](https://github.com/chen-zhijian/kobayashi-chains)
 - [Plurisubharmonic exhaustions](https://github.com/chen-zhijian/psh-exhaustion) — with Bo Xiao · [arXiv](https://arxiv.org/abs/2612.09791) · [Lean 4 (partial)](https://github.com/chen-zhijian/psh-exhaustion/tree/main/verification/lean) · [Proof status](https://github.com/chen-zhijian/psh-exhaustion/blob/main/verification/lean/STATUS.md)
 - [Direct-image descent](https://github.com/chen-zhijian/direct-image-descent) — with Zhuo Liu and Chenghao Qing
